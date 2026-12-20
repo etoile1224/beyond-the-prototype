@@ -1,0 +1,3336 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Beyond the Prototype — AI 네이티브 개발 플레이북</title><style>
+:root{--bg:#faf7f1;--fg:#26231e;--mut:#6f685d;--line:#e2dbcd;--code:#f1ecdf;--acc:#8a4b2a}
+@media(prefers-color-scheme:dark){:root{--bg:#1b1a17;--fg:#e8e3d8;--mut:#a39b8c;--line:#38352e;--code:#26241f;--acc:#d9a27e}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 -apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;word-break:normal}
+nav{position:fixed;top:0;left:0;bottom:0;width:280px;overflow:auto;padding:28px 20px;border-right:1px solid var(--line);font-size:14px;line-height:1.5}
+nav a{display:block;color:var(--fg);text-decoration:none;padding:5px 8px;border-radius:6px}nav a:hover{background:var(--code)}
+nav a.file{font:12.5px/1.5 ui-monospace,Menlo,monospace;color:var(--mut)}
+.toc-h{margin:18px 8px 6px;font-size:12px;color:var(--mut);letter-spacing:.04em}.toc-h:first-child{margin-top:0}
+main{margin-left:280px;padding:48px 40px 120px}main>section{max-width:760px;margin:0 auto}
+.chapter,.part{padding-bottom:56px;margin-bottom:56px!important;border-bottom:1px solid var(--line)}
+h1{font-size:30px;line-height:1.35;margin:0 0 24px}h2{font-size:21px;margin:44px 0 12px}h3{font-size:17.5px;margin:30px 0 8px}
+p,li{margin:0 0 12px}ul,ol{padding-left:24px}a{color:var(--acc)}strong{font-weight:650}
+code{font:.86em ui-monospace,Menlo,monospace;background:var(--code);padding:2px 5px;border-radius:4px;word-break:break-all}
+pre{background:var(--code);padding:16px 18px;border-radius:8px;overflow:auto;font-size:13.5px;line-height:1.6}pre code{background:none;padding:0;font-size:inherit;word-break:normal;white-space:pre}
+.chapter pre code,.tplmd pre code{white-space:pre-wrap}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6;margin:16px 0 24px;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid var(--line);padding:9px 12px 9px 0;text-align:left;vertical-align:top}th{font-weight:650;color:var(--mut);font-size:13.5px}
+blockquote{margin:16px 0;padding:2px 18px;border-left:3px solid var(--line);color:var(--mut)}hr{border:0;border-top:1px solid var(--line);margin:32px 0}
+.tpl{margin-bottom:48px!important}.path{font:13px ui-monospace,Menlo,monospace;color:var(--acc);margin:0 0 10px}
+.tplmd{border:1px solid var(--line);border-radius:10px;padding:8px 26px 14px}.tplmd h1{font-size:22px;margin-top:18px}.tplmd h2{font-size:18px;margin-top:30px}.tplmd h3{font-size:16px}
+@media(max-width:900px){nav{position:static;width:auto;border-right:0;border-bottom:1px solid var(--line)}main{margin-left:0;padding:28px 20px 80px}}
+@media print{nav{display:none}main{margin:0}}/*print-fix*/@media print{:root{--bg:#fff;--fg:#26231e;--mut:#6f685d;--line:#e2dbcd;--code:#f4f0e6;--acc:#8a4b2a}pre,pre code{white-space:pre-wrap!important;overflow-wrap:anywhere;word-break:break-all;overflow:visible}pre{font-size:12px;line-height:1.5}table{display:table;overflow:visible}section.chapter,section.part{break-before:page}section.chapter:first-of-type{break-before:auto}h1,h2,h3{break-after:avoid}tr,blockquote{break-inside:avoid}.chapter,.part{border-bottom:0;margin-bottom:0!important;padding-bottom:0}}</style><link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../read.css"></head><body><header><a href="../?lang=ko"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 28h4c10 0 5-20 15-20h4M11 28c10 0 7-6 18-6"/><circle cx="6" cy="28" r="3" fill="currentColor"/><circle cx="29" cy="22" r="3" fill="currentColor"/><circle cx="29" cy="8" r="4" fill="#de562e" stroke="none"/></svg><strong>Beyond the Prototype</strong></a><button aria-controls="toc" aria-expanded="false">목차</button><a id="switch" href="../en/">EN</a><a href="https://github.com/etoile1224/beyond-the-prototype/releases/download/v1.1/Beyond-the-Prototype-v1.1-KO.pdf">PDF ↓</a><a href="https://github.com/etoile1224/beyond-the-prototype/releases/download/v1.1/Beyond-the-Prototype-v1.1-KO.zip">ZIP ↓</a></header><nav id="toc"><p class="toc-h">본문</p><a href="#ks0">먼저 읽기</a><a href="#krights">이용 조건</a><a href="#ks1">0. 프로토타입에서 첫 게이트까지</a><a href="#ks2">1. 에이전트 규율 설계</a><a href="#ks3">2. 문서 체계</a><a href="#ks4">3. 작업 흐름</a><a href="#ks5">4. 반복 절차를 skill로</a><a href="#ks6">5. 품질 관리</a><a href="#ks7">6. 사례 — Branchy Studio</a><a href="#ks8">7. 두 번째 사례 — 웹 서비스를 만든 방법으로 게임 만들기</a><p class="toc-h">템플릿</p><a href="#kmit">MIT License</a><a href="#ks9" class="file">CLAUDE.md</a><a href="#ks10" class="file">memory/feedback-template.md</a><a href="#ks11" class="file">docs/DEVLOG.md</a><a href="#ks12" class="file">docs/OWNER_CHECKLIST.md</a><a href="#ks13" class="file">docs/ARCHITECTURE.md</a><a href="#ks14" class="file">docs/FULLSTACK_TABLE.md</a><a href="#ks15" class="file">docs/SERVICES.md</a><a href="#ks16" class="file">docs/DISASTER_RECOVERY.md</a><a href="#ks17" class="file">docs/ROADMAP_TEMPLATE.md</a><a href="#ks18" class="file">docs/REVIEW_RESPONSE_TEMPLATE.md</a><a href="#ks19" class="file">docs/DESIGN_BRIEF.md</a><a href="#ks20" class="file">docs/ASSETS.md</a><a href="#ks21" class="file">docs/PLAYBOOK_METRICS.md</a><a href="#ks22" class="file">prompts/kickoff-prompts.md</a><a href="#ks23" class="file">prompts/cross-model-review.md</a><a href="#ks24" class="file">skills/finish-task/SKILL.md</a><a href="#ks25" class="file">skills/db-migration/SKILL.md</a><a href="#ks26" class="file">skills/i18n-copy/SKILL.md</a><a href="#ks27" class="file">guards/README.md</a><a href="#ks28" class="file">guards/guard-skeleton.mjs</a><a href="#ks29" class="file">guards/examples/typescript-drizzle/sql-where-guard.test.ts</a><a href="#ks30" class="file">scripts/sync-agents.mjs</a><a href="#ks31" class="file">tests/agents-sync.test.mjs</a><a href="#ks32" class="file">scripts/check-secret-shape.mjs</a><a href="#ks33" class="file">secret-shapes.example.json</a><a href="#ks34" class="file">scripts/check-i18n-parity.mjs</a><a href="#ks35" class="file">scripts/check-i18n-usage.mjs</a><a href="#ks36" class="file">scripts/playbook.mjs</a><a href="#ks37" class="file">scripts/playbook-report.mjs</a><a href="#ks38" class="file">tests/playbook.test.mjs</a></nav><main><section id="ks0" class="chapter"><h1>Beyond the Prototype — AI 네이티브 개발 플레이북 (한국어판)</h1>
+<p>© 2026 etoile1224 · 본문과 사례 연구 <strong>CC BY-NC 4.0</strong> · 템플릿과 코드 <strong>MIT</strong> · <a href="#krights">이용 조건</a></p>
+<p>대본 편집기에서 작가가 한 줄을 고칩니다. 내 화면에는 새 대사가 보입니다. 같은 대본을 열어 둔 동료에게도 그 문장이 보일까요?</p>
+<p>Branchy Studio는 한 작가가 Google Sheets에서 시작한 분기형 게임 대본 도구입니다. 여러 사람이 함께 쓰는 웹 서비스로 옮기면서, 한 화면에서 확인할 수 있던 일도 브라우저 두 개를 열어 봐야 알 수 있게 됐습니다. 이 책은 그렇게 제품이 달라질 때 에이전트에게 무엇을 구현하고 어떻게 확인해 달라고 할지 다룹니다.</p>
+<p>6장에서는 작가가 대본의 연결을 보존하는 방법을 설계한 과정과 에이전트가 구현한 결과를 어떻게 검증했는지 살펴봅니다. 7장에서는 같은 작가가 Branchy로 쓴 대본을 Unity 게임에서 재생합니다. 이번에는 대사가 어느 갈래로 이어지는지와 함께 녹화본에 캐릭터의 움직임이 담겼는지도 확인합니다.</p>
+<p><strong>1.1판 · 2026년 12월 20일</strong>  이번 판에는 같은 작가가 Branchy Studio에서 쓰던 작업 절차를 Unity 게임에 적용한 첫 이틀의 기록을 담았습니다. 7장에서 출시 전 게임에 어떤 절차를 그대로 썼고, 어떤 검사를 새로 마련했는지 살펴봅니다.</p>
+<h2>누가 읽으면 좋은가</h2>
+<p>작동하는 프로토타입이 있고 코딩 에이전트와 다음 버전을 준비하는 분을 위한 책입니다. 기획과 구현을 어떻게 나눌지, 결과를 어떤 근거로 검수할지에 따라 필요한 장부터 읽으셔도 됩니다. 실습에는 터미널에서 실행하는 짧은 명령이 몇 가지 나옵니다.</p>
+<h2>어디서부터 읽을까</h2>
+<ul>
+<li><strong>테스트도 없고 에이전트용 규칙 파일도 없다면</strong> 0장부터 읽으세요. 첫날 할 일만 짧게 추려 두었고, 아래 ‘처음 적용하는 순서’로 언제 넘어오면 되는지도 알려 줍니다.</li>
+<li><strong>정적 검사, 테스트, CI를 이미 갖췄다면</strong> 아래 ‘처음 적용하는 순서’를 따라 한 뒤 1장부터 차례로 읽으세요.</li>
+</ul>
+<h2>자주 나오는 말</h2>
+<table>
+<thead>
+<tr>
+<th>말</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>오너</td>
+<td>제품을 책임지는 사람, 곧 이 글을 읽는 분입니다. 무엇을 만들지 정하고 결과물을 검수합니다.</td>
+</tr>
+<tr>
+<td>에이전트</td>
+<td>코드를 읽고 고쳐 주는 AI 코딩 도구입니다. 이 글의 예시는 Claude Code를 기준으로 합니다.</td>
+</tr>
+<tr>
+<td>세션</td>
+<td>에이전트와 한 번 나누는 대화입니다. 새 세션은 지난 세션을 기억하지 못합니다.</td>
+</tr>
+<tr>
+<td>지침서</td>
+<td>에이전트가 세션을 시작할 때마다 읽는 파일(<code>CLAUDE.md</code>)입니다.</td>
+</tr>
+<tr>
+<td>게이트</td>
+<td>작업을 끝냈다고 말하려면 반드시 통과해야 하는 검사입니다. 정적 검사와 테스트가 대표적입니다.</td>
+</tr>
+<tr>
+<td>정적 검사</td>
+<td>코드를 실행하지 않고 읽기만 해서 서로 맞지 않는 부분을 찾아 주는 자동 검사입니다. 쓰는 언어에 따라 타입 검사기, 컴파일러, 린터가 이 일을 합니다.</td>
+</tr>
+<tr>
+<td>단위 테스트, E2E 테스트</td>
+<td>단위 테스트는 함수 하나가 제대로 동작하는지 봅니다. E2E 테스트는 실제 제품을 사용자처럼 조작해 봅니다. 웹 앱이라면 브라우저에서 합니다.</td>
+</tr>
+<tr>
+<td>CI</td>
+<td>코드를 공용 저장소에 올릴(푸시할) 때마다 게이트를 자동으로 돌려 주는 서비스입니다.</td>
+</tr>
+<tr>
+<td>가드</td>
+<td>코드 전체를 훑어 특정한 종류의 실수를 찾아내는 테스트입니다(5장).</td>
+</tr>
+<tr>
+<td>skill</td>
+<td>절차를 적어 둔 파일입니다. 에이전트가 필요할 때만 꺼내 읽습니다(4장).</td>
+</tr>
+</tbody>
+</table>
+<h2>구성</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>장</th>
+<th>이런 질문에 답합니다</th>
+<th>템플릿</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><a href="#ks1">프로토타입에서 첫 게이트까지</a></td>
+<td>프로토타입이 돌아간 첫 주에 무엇부터 해야 하나?</td>
+<td>첫 주 프롬프트, 비밀값 모양 확인</td>
+</tr>
+<tr>
+<td>1</td>
+<td><a href="#ks2">에이전트 규율 설계</a></td>
+<td>지켜보지 않아도 에이전트가 규칙을 지키게 하려면?</td>
+<td><code>CLAUDE.md</code>, AGENTS 생성 스크립트와 테스트, 메모리 파일</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="#ks3">문서 체계</a></td>
+<td>어떤 문서를 남기고, 어떻게 낡지 않게 관리하나?</td>
+<td>아키텍처, 풀스택 표, 개발 일지, 외부 서비스, 장애 복구</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="#ks4">작업 흐름</a></td>
+<td>‘대본이 더 많이 보인다’를 어떻게 검수 기준으로 바꿀까?</td>
+<td>기대 결과표, 리뷰 대응, 오너 체크리스트, 프롬프트, <code>check-secret-shape.mjs</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="#ks5">반복 절차를 skill로</a></td>
+<td>같은 절차를 매번 다시 설명하지 않으려면?</td>
+<td><code>finish-task</code>, <code>db-migration</code>, <code>i18n-copy</code>, i18n 검사 스크립트 2종</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="#ks6">품질 관리</a></td>
+<td>자동 검사가 통과한 뒤에도 무엇을 확인해야 할까?</td>
+<td>가드 뼈대, TypeScript 예제, 다른 모델 리뷰 프롬프트</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="#ks7">사례</a></td>
+<td>Branchy Studio에서는 실제로 어떤 일이 있었나?</td>
+<td>—</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="#ks8">두 번째 사례</a></td>
+<td>같은 방법이 전혀 다른 제품(Unity 게임)에서도 통했나?</td>
+<td>기획 요약, 에셋 목록, 관찰 기록 도구</td>
+</tr>
+</tbody>
+</table>
+<h2>처음 적용하는 순서 (정적 검사·테스트·CI가 이미 있는 프로젝트)</h2>
+<ol>
+<li><code>templates/CLAUDE.md</code>를 저장소 맨 위에 복사하고 1·6·7절과 3절의 자리표시자를 채웁니다. 쓰지 않는 규칙과 해당 skill 행은 함께 뺍니다.</li>
+<li><code>templates/docs/</code>에서 필요한 문서를 <code>docs/</code>로 복사합니다. 개발 일지와 아키텍처부터 시작합니다(2장). 기획안이나 원본 자료가 있으면 <code>DESIGN_BRIEF.md</code>와 <code>ASSETS.md</code>를 포함합니다. 두 문서를 생략하면 3-12와 7절의 해당 두 줄, 3-10에서 3-12를 가리키는 문장을 뺍니다. 관찰 기록은 별도 선택 사항입니다. 사용하려면 <code>templates/docs/PLAYBOOK_METRICS.md</code>의 설치 순서를 따릅니다.</li>
+<li>필요한 skill을 <code>templates/skills/</code>에서 <code>.claude/skills/</code>로 복사하고 명령을 채웁니다. 규칙 3-9의 검사 스크립트와 <code>secret-shapes.json</code>은 0장의 ‘첫날 복사할 것’에 따라 준비합니다.</li>
+<li><code>templates/scripts/sync-agents.mjs</code>를 <code>scripts/</code>에, <code>templates/tests/agents-sync.test.mjs</code>를 <code>tests/</code>에 복사합니다. 지침서를 모두 편집한 뒤 <code>node scripts/sync-agents.mjs</code>와 <code>node --test tests/agents-sync.test.mjs</code>를 차례로 실행합니다.</li>
+<li><code>templates/prompts/kickoff-prompts.md</code>의 첫 요청문으로 다음 작업을 맡깁니다.</li>
+</ol>
+<p>0장을 거쳐 온 경우에는 이 다섯 단계를 한꺼번에 하지 마세요. 무엇을 언제 더하면 되는지 0장의 표에 정리해 두었습니다.</p>
+<h2>이 글이 아닌 것</h2>
+<ul>
+<li>프롬프트 모음집이 아닙니다. 필요한 맥락을 파일에 담아 두기 때문에 프롬프트는 짧습니다.</li>
+<li>특정 에이전트 전용이 아닙니다. 파일 이름은 Claude Code의 관례를 따랐지만, 내용물은 평범한 마크다운 파일과 별도 설치가 필요 없는 Node 스크립트입니다.</li>
+<li>특정 프로그래밍 언어나 프레임워크 전용도 아닙니다. 본문의 방법과 마크다운 템플릿은 어떤 언어도 전제하지 않습니다. 특정 스택이 필요한 예제에는 어느 스택의 것인지 적어 두었습니다.</li>
+</ul>
+<h2>준비물</h2>
+<p><strong>프로젝트는 어떤 언어로 만들었든 상관없습니다.</strong> 본문과 마크다운 템플릿은 특정 언어를 전제하지 않습니다. ‘정적 검사’, ‘테스트’, ‘마이그레이션’이라고만 적어 두었으니, 그 자리에 내 스택에서 쓰는 명령을 넣으면 됩니다.</p>
+<p><strong>스크립트를 돌리려면 Node 18 이상이 도구로 필요합니다.</strong> AGENTS 생성 스크립트, 비밀값 모양 확인 스크립트, i18n 검사 스크립트 2종, 가드 뼈대, 관찰 기록 도구가 들어 있습니다. 모두 추가 설치 없이 돌아가고, 파일을 텍스트로 읽기 때문에 프로젝트의 언어를 가리지 않습니다. Python이나 Go로 만든 프로젝트라도 내 컴퓨터와 CI에 Node만 설치되어 있으면 쓸 수 있습니다. 스크립트가 출력하는 메시지는 영어입니다. 관찰 기록 도구의 보고서만 한국어로 나옵니다.</p>
+<p><strong>한 가지 스택에서 가져온 예제에는 예제라고 표시했습니다.</strong> Branchy Studio는 SQL 데이터베이스를 쓰는 TypeScript·React 웹 애플리케이션이고, 몇몇 파일은 일부러 그 스택의 모습을 그대로 보여 줍니다.</p>
+<ul>
+<li><code>templates/guards/examples/typescript-drizzle/</code>은 TypeScript 파서로 특정 쿼리 빌더를 검사하는 가드입니다. 파서를 쓰는 가드가 어떻게 생겼는지 보여 주는 용도이고, 다른 스택에 복사해 쓰라고 둔 것이 아닙니다. 어느 스택에서나 출발점으로 쓸 수 있는 파일은 <code>templates/guards/guard-skeleton.mjs</code>입니다.</li>
+<li><code>i18n-copy</code> skill의 ‘번역 검증 사례’는 JavaScript 번역 라이브러리에서 가져왔습니다. 사용 중인 도구에서 확인한 사례를 더해 두면 다음 번역 때 참고할 수 있습니다.</li>
+<li><code>db-migration</code> skill의 예시는 SQL로 적었습니다. 단계의 순서는 어떤 데이터베이스에서나 같습니다.</li>
+</ul>
+</section><section class="part" id="krights"><h1>이용 조건</h1>
+<p><strong>Beyond the Prototype · © 2026 etoile1224</strong></p>
+<h2>본문과 사례 연구 · CC BY-NC 4.0</h2>
+<p>README의 해설과 0~7장, 사례 연구에는 <a href="https://creativecommons.org/licenses/by-nc/4.0/">크리에이티브 커먼즈 저작자표시-비영리 4.0 국제 라이선스</a>가 적용됩니다. HTML과 PDF에서도 같은 범위에 적용됩니다.</p>
+<p>비영리 목적으로 공유하거나 수정할 수 있습니다. 공유할 때는 저작자와 작품명, 제공된 원문 링크와 고지를 유지하고 라이선스 링크를 포함해 주세요. 수정한 경우 변경 사실과 기존 변경 표시를 남겨 주세요. 본문을 전자책으로 판매하는 등 상업적으로 이용하려면 법에서 별도로 허용하는 경우를 제외하고 권리자의 허락이 필요합니다.</p>
+<blockquote>
+<p>출처 표시 예시 · etoile1224, 《Beyond the Prototype》 1.1판, <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. 3장 일부를 발췌해 요약했습니다.</p>
+</blockquote>
+<h2>템플릿과 코드 · MIT</h2>
+<p><code>templates/</code>의 문서 양식, 프롬프트, Skills, 스크립트, 가드, 설정 예시, 테스트 코드는 <a href="#kmit">MIT 라이선스</a>를 따릅니다. HTML과 PDF의 템플릿 부분에 실린 동일한 자료도 포함됩니다.</p>
+<p>유료 게임이나 SaaS 개발에 사용하고 수정·재배포·판매할 수 있습니다. 사본이나 상당 부분을 배포할 때는 저작권 표시와 허가 고지를 포함하세요. 파일을 따로 가져갈 때도 <code>templates/LICENSE</code>를 함께 보관하면 고지를 유지할 수 있습니다.</p>
+</section><section id="ks1" class="chapter"><h1>0. 프로토타입에서 첫 게이트까지</h1>
+<p>© 2026 etoile1224 · Beyond the Prototype · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p>
+<p>프로토타입이 막 돌아가기 시작했을 때 읽는 장입니다. 앱 빌더 서비스 안에서든, 채팅 창에서든, 내 노트북에서든 일단 돌아가기는 합니다. 하지만 테스트가 없고, 에이전트에게 읽힐 규칙 파일도 없고, 코드를 내 손에 갖고 있지 않을 수도 있습니다. 1~5장은 정적 검사와 테스트 명령, 지침서를 이미 갖춘 프로젝트를 기준으로 썼습니다. 그래서 이 장에서 먼저 그 상태를 만듭니다.</p>
+<p>’게이트’는 작업을 끝냈다고 말하려면 반드시 통과해야 하는 검사입니다. 이 장에서는 첫 게이트를 세우고, 나머지 게이트를 어떤 순서로 더해 갈지 정합니다.</p>
+<p><strong>이 장에서 쓰는 템플릿</strong>: <code>templates/CLAUDE.md</code> · <code>templates/docs/DEVLOG.md</code> · <code>templates/scripts/check-secret-shape.mjs</code> · <code>templates/docs/OWNER_CHECKLIST.md</code> · <code>templates/secret-shapes.example.json</code></p>
+<h2>Branchy Studio의 개발 과정</h2>
+<p>Branchy Studio의 커밋 이력을 따라 기능과 검사가 어떻게 늘어났는지 정리했습니다. 커밋은 변경 내용을 저장소에 기록하는 단위입니다. 표의 타입 검사는 TypeScript 프로젝트에서 쓰는 정적 검사이고, 브라우저 두 개를 사용하는 테스트는 두 사람이 함께 편집하는 상황을 재현하는 E2E 테스트입니다.</p>
+<table>
+<thead>
+<tr>
+<th>언제</th>
+<th>무엇을 했나</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-04-20 22:02</td>
+<td>작가의 저장소에 첫 커밋. 호스팅 플랫폼에서 내보낸 코드 그대로였고, <strong>지침서가 이미 들어 있었음</strong>(267줄, 제품 소개로 시작). 개발 일지와 테스트 파일 5개도 포함.</td>
+<td>테스트 파일 5개</td>
+</tr>
+<tr>
+<td>04-20 23:01</td>
+<td>환경 파일과 로그인 경로를 조정해 로컬에서 실행</td>
+<td>노트북에서 실행됨</td>
+</tr>
+<tr>
+<td>04-21</td>
+<td>커밋 41개 중 대부분은 디자인 시안을 화면에 반영한 작업</td>
+<td>테스트 파일 5개</td>
+</tr>
+<tr>
+<td>04-22~30</td>
+<td>요금제, 과금, 결제사 연동. 4월 한 달 커밋은 모두 106개.</td>
+<td>테스트 파일 5개</td>
+</tr>
+<tr>
+<td>05-02</td>
+<td>자체 호스팅 환경에 처음으로 운영 배포.</td>
+<td>테스트 파일 5개</td>
+</tr>
+<tr>
+<td>05-03</td>
+<td>대본 검증, 요금제 한도, 표현식 파서 테스트와 번역 키 일치 검사 추가</td>
+<td>테스트 파일 증가</td>
+</tr>
+<tr>
+<td>05-11</td>
+<td>푸시마다 타입 검사와 테스트를 실행하는 CI 도입. 이날 셸의 접속 설정을 따라 스크립트가 운영 DB에서 실행됨.</td>
+<td></td>
+</tr>
+<tr>
+<td>05-12</td>
+<td>메모리 DB 테스트 환경 마련. 저장 관련 코드를 실제처럼 테스트할 수 있게 됨.</td>
+<td>5월 31일 기준 23개</td>
+</tr>
+<tr>
+<td>10-24</td>
+<td>브라우저 두 개로 협업 기능을 확인하는 E2E 테스트 도입</td>
+<td>10월 31일 기준 80개</td>
+</tr>
+<tr>
+<td>12-11</td>
+<td></td>
+<td>테스트 파일 108개, 테스트 959개, E2E 시나리오 39개</td>
+</tr>
+</tbody>
+</table>
+<p>이 기록을 바탕으로 새 프로젝트에서는 검사 순서를 조금 바꿔 볼 수 있습니다.</p>
+<p><strong>첫 테스트는 대본의 연결부터.</strong> Branchy에서는 화면을 띄우지 않고도 대본 검증 로직을 시험할 수 있었습니다. 예를 들어 노드 번호를 바꾸기 전과 후의 대본을 비교하면 각 선택지가 여전히 같은 장면을 가리키는지 알 수 있습니다.</p>
+<p><strong>협업 기능을 만들 때는 두 화면을 함께.</strong> 브라우저 두 개로 테스트를 시작하자 단위 테스트를 통과했던 협업 기능에서 결함이 드러났습니다. 한쪽에서 저장한 대사를 다른 쪽에서도 볼 수 있는지는 두 사용자의 세션을 함께 열어 확인합니다.</p>
+<h2>권하는 순서</h2>
+<p><strong>1. 코드를 내 저장소로 가져옵니다.</strong> 앱 빌더에서 코드를 내보낸 뒤, 그 폴더에서 <code>git init</code>을 실행하고 첫 커밋을 만듭니다. 이 단계를 거쳐야 이력을 남길 수 있고, 잘못됐을 때 되돌릴 수 있고, 두 번째 에이전트나 CI도 붙일 수 있습니다. 첫 커밋을 만들기 전에 파일 안에 비밀값이 섞여 있지 않은지 꼭 확인하세요. 앱 빌더는 키를 프로젝트 안에 넣어 두는 경우가 많습니다.</p>
+<p><strong>2. 두 번째 작업을 맡기기 전에 지침서부터 씁니다.</strong> <code>templates/CLAUDE.md</code>의 1절(어떤 제품인지, 어디서 실행되는지, 무엇이 아닌지)을 채우고, 6절에는 지금 쓸 수 있는 명령만 적습니다. 나머지는 비워 둬도 됩니다. 에이전트가 제품을 잘못 이해한 채로 시작하면 그 뒤의 판단이 전부 조금씩 어긋납니다.</p>
+<p><strong>3. 내 컴퓨터에서 실행되게 만듭니다.</strong> 필요한 환경 변수의 이름을 모두 적은 예시 환경 파일과, 앱을 실행하는 명령 하나를 마련합니다. 에이전트가 실행 방법을 알아낼 때마다 짧은 로컬 개발 문서에 적어 두게 하세요. 노트북을 바꾸는 날 그 문서가 다시 필요합니다.</p>
+<p><strong>4. 첫 작업부터 개발 일지를 남깁니다.</strong> 에이전트가 작업을 마칠 때 변경 이유와 확인한 결과, 아직 확인하지 못한 부분을 함께 적습니다. 다음 세션에서는 이 기록을 보고 어디서 이어 갈지 정할 수 있습니다.</p>
+<p><strong>5. 정적 검사를 첫 게이트로 삼습니다.</strong> 프로젝트에 맞는 타입 검사기, 컴파일러 또는 린터로 코드를 실행하기 전에 문제를 찾습니다. 첫 검사에서 발견한 문제는 별도 작업으로 정리하고, 이후에는 같은 검사로 새 변경을 확인합니다.</p>
+<p><strong>6. 첫 테스트는 제품의 고유한 로직에 씁니다.</strong> 화면보다 규칙, 계산, 파서, 검증처럼 이 제품에만 있는 부분이 먼저입니다. 다음 프롬프트를 쓰면 됩니다.</p>
+<pre><code>화면이나 네트워크 없이 입력과 출력으로 확인할 수 있는 함수를 찾아 주세요.
+결과가 달라져도 알아채기 어렵고 영향이 큰 순서로 정리해 주세요.
+상위 다섯 개에 테스트를 추가하고, 결과를 일부러 바꿨을 때 실패하는지도 보여 주세요.
+</code></pre>
+<p>마지막 단계에서 에이전트가 일부러 결과를 바꿔 봅니다. 그때 테스트가 실패해야 나중에 같은 문제가 생겨도 알아낼 수 있습니다.</p>
+<p><strong>7. 첫 배포 전에 게이트를 CI에 올립니다.</strong> 정적 검사와 테스트, 이 두 가지를 돌리는 워크플로 하나면 됩니다. 그러면 누가 챙겨 보지 않아도, 둘 중 하나를 깨뜨린 푸시는 바로 드러납니다.</p>
+<p><strong>8. 운영 DB를 만들 때 개발용·테스트용 연결을 분리합니다.</strong> 에이전트가 각 환경의 접속 대상을 확인하고, 개발 서버나 테스트가 운영 DB를 가리키면 실행을 중단하도록 설정합니다. <code>check-secret-shape.mjs</code>의 <code>hostMustNotContain</code>으로 접속 문자열을 검사할 수도 있습니다. 6장에서는 Branchy가 개발 서버와 테스트를 시작할 때 접속 대상을 확인하게 된 계기를 소개합니다.</p>
+<p><strong>9. 중요한 저장 코드를 처음 쓸 때 테스트 전용 DB를 마련합니다.</strong> 메모리에서 도는 DB든 쓰고 버리는 로컬 DB든 상관없고, 테스트를 돌릴 때마다 깨끗한 상태에서 시작하기만 하면 됩니다. 트랜잭션, 권한, 삭제를 다루는 코드가 여기에 해당합니다.</p>
+<p><strong>10. 두 사용자의 작업이 서로 영향을 주는 기능에는 E2E 테스트를 추가합니다.</strong> 예를 들어 브라우저 두 개에서 같은 대본을 열고, 한쪽에서 저장한 대사가 다른 쪽에도 보이는지 확인합니다.</p>
+<h2>템플릿을 들고 시작하면 순서가 어떻게 달라지나</h2>
+<p>위의 표는 템플릿 없이 시작한 프로젝트의 기록입니다. 두 번째 프로젝트(7장의 Unity 게임)는 이 플레이북의 템플릿을 복사해서 시작했고, 순서가 눈에 띄게 당겨졌습니다.</p>
+<table>
+<thead>
+<tr>
+<th>언제</th>
+<th>무엇이 있었나</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-19 16:53</td>
+<td>첫 커밋. 지침서, 문서 뼈대, AGENTS 생성 스크립트와 테스트, 마무리 절차 skill이 들어 있었음. 데이터베이스와 번역에 관한 skill과 스크립트는 가리킬 대상이 없어서 뺌.</td>
+</tr>
+<tr>
+<td>같은 날 18:48</td>
+<td>게임 코드의 테스트가 처음 생김(에디터 테스트 5개. 생성 문서를 검사하는 Node 테스트 2개는 첫 커밋부터 있었음).</td>
+</tr>
+<tr>
+<td>12-20 01:37</td>
+<td>에디터 테스트 29개, Node 테스트 7개. 열세 번째 커밋.</td>
+</tr>
+</tbody>
+</table>
+<p>첫 커밋에 지침서와 개발 일지, 마무리 절차가 있어 첫 작업부터 확인한 범위와 남은 검사를 구분해 적을 수 있었습니다. 원격 저장소가 생기면 그때 로컬에서 실행하던 검사를 CI에 연결할 수 있습니다.</p>
+<h2>아직 필요 없는 것</h2>
+<p>Branchy에서는 여러 달 동안 지침서에 적어 쓰던 절차를 개발 여덟 달째에 별도 skill로 정리했습니다. Unity 게임은 그중 작업 마무리 절차(<code>finish-task</code>)를 첫날부터 썼습니다. 이렇게 이미 쓰던 절차는 새 프로젝트에 바로 가져올 수 있습니다. 어떤 절차를 skill로 정리할지는 4장, 언제 가드를 추가할지는 5장에서 살펴봅니다.</p>
+<h2>첫날 복사할 것, 그리고 거기서 덜어 낼 것</h2>
+<p><code>templates/</code> 안의 <code>CLAUDE.md</code>, <code>docs/DEVLOG.md</code>, <code>docs/OWNER_CHECKLIST.md</code>, <code>scripts/check-secret-shape.mjs</code>를 프로젝트 루트부터 같은 경로로 복사합니다. <code>templates/secret-shapes.example.json</code>은 프로젝트 루트에 <code>secret-shapes.json</code>으로 복사하고 변수 이름과 형식을 프로젝트에 맞춥니다. 실제 비밀값은 넣지 않습니다.</p>
+<p>지침서 템플릿은 모든 것을 갖춘 프로젝트를 기준으로 쓰여 있습니다. 그대로 두면 아직 없는 파일을 참조하게 되므로, 에이전트에게 읽히기 전에 다음과 같이 줄입니다.</p>
+<ul>
+<li>규칙 3-7과 3-8은 skill을 불러 쓰는 규칙이므로 지웁니다. 5절도 통째로 지웁니다.</li>
+<li>규칙 3-5는 남겨 둡니다. 에이전트에게 개발 일지를 쓰게 하는 규칙이기 때문입니다. 대신 내용을 다음 한 줄로 바꿉니다. <em>작업이 끝날 때마다: 게이트 통과, DEVLOG 항목 하나, <code>git add &lt;파일 이름&gt;</code>, 커밋.</em></li>
+<li>7절은 DEVLOG와 OWNER_CHECKLIST 줄만 남깁니다. 다른 줄은 해당 문서를 만들 때 다시 넣습니다.</li>
+<li>맨 위 주석에서 AGENTS.md를 다시 만들라는 줄을 지웁니다. 명령 표의 마지막 줄도 지웁니다.</li>
+<li>규칙 3-1부터 3-4까지, 3-6, 3-9부터 3-11까지, 3-13은 남깁니다. 3-4에는 현재 실행 가능한 검사만 적고 새 검사가 생기면 추가합니다.</li>
+<li>기획안이나 원본 자료가 있으면 규칙 3-12와 7절의 해당 두 줄을 남기고 <code>templates/docs/ASSETS.md</code>와 <code>templates/docs/DESIGN_BRIEF.md</code>를 함께 복사합니다(7장). 이 규칙을 생략하면 3-10에서도 3-12를 가리키는 문장을 뺍니다.</li>
+</ul>
+<h2>언제 전체 구성으로 넘어가나</h2>
+<p>7단계에서 정적 검사와 테스트를 CI에 연결했다면 README의 ‘처음 적용하는 순서’를 참고하세요. 아래 표에 따라 필요한 항목을 하나씩 추가하고, 그때마다 해당 규칙과 문서 위치를 지침서에 함께 적습니다.</p>
+<table>
+<thead>
+<tr>
+<th>더할 것</th>
+<th>시점</th>
+<th>함께 되살릴 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ARCHITECTURE.md</code></td>
+<td>정적 검사가 통과한 뒤 (아래 프롬프트의 5일째)</td>
+<td>7절의 해당 줄</td>
+</tr>
+<tr>
+<td><code>finish-task</code> skill</td>
+<td>작업을 마무리하는 방법을 두 번째로 설명하게 됐을 때</td>
+<td>규칙 3-5의 원래 내용과 5절의 해당 줄</td>
+</tr>
+<tr>
+<td>나머지 문서</td>
+<td>2장 ‘시작하기’ 참고</td>
+<td>7절의 해당 줄</td>
+</tr>
+<tr>
+<td>AGENTS 생성 스크립트</td>
+<td>두 번째 에이전트를 쓰기 시작하는 날</td>
+<td>주석의 재생성 줄과 명령 표의 마지막 줄</td>
+</tr>
+<tr>
+<td><code>db-migration</code> skill</td>
+<td>운영 환경이 생긴 뒤 처음으로 스키마를 바꾸기 전</td>
+<td>규칙 3-7과 5절의 해당 줄</td>
+</tr>
+<tr>
+<td><code>i18n-copy</code> skill</td>
+<td>번역할 화면 문구를 처음 추가할 때</td>
+<td>규칙 3-8과 5절의 해당 줄</td>
+</tr>
+<tr>
+<td>가드</td>
+<td>모든 게이트를 통과한 결함을 처음 겪은 뒤 (5장)</td>
+<td>4절에 한 줄 추가</td>
+</tr>
+</tbody>
+</table>
+<h2>첫 주를 프롬프트로</h2>
+<pre><code>1일째. &lt;빌더&gt;에서 내보낸 파일에 비밀값이 있으면 항목 이름과 위치만 알려 주세요.
+       로컬 실행 요건을 확인하고 CLAUDE.md의 1절과 6절에 확인된 내용을 적어 주세요.
+2일째. 기존 동작을 유지하면서 정적 검사에서 나온 문제를 해결하고 변경 이유를 알려 주세요.
+3일째. 위의 첫 테스트 요청을 사용합니다.
+4일째. 푸시할 때마다 정적 검사와 테스트를 실행하도록 CI를 설정해 주세요.
+5일째. 실제 코드를 읽고 docs/ARCHITECTURE.md를 한 절씩 작성해 주세요. 7절은 제가 검토하겠습니다.
+</code></pre>
+<h2>화면 작업에 관해</h2>
+<p>Branchy Studio에서 둘째 날 커밋 41개 중 대부분이 화면 조정에 관한 것이었습니다. 그중에는 디자인 파일의 값을 그대로 옮겼다고 제목에 적은 커밋도 있습니다. 기존 시안이 있다면 첫 작업부터 그 파일을 기준으로 삼을 수 있습니다.</p>
+<blockquote>
+<p>시안과 구현 화면을 같은 크기로 나란히 보여 주세요. 위치와 간격은 수치로 비교하고, 선의 질감처럼 수치만으로 설명하기 어려운 차이는 화면에 표시해 주세요.</p>
+</blockquote>
+</section><section id="ks2" class="chapter"><h1>1. 에이전트 규율 설계</h1>
+<p>© 2026 etoile1224 · Beyond the Prototype · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p>
+<p>에이전트가 새 세션에서 Branchy를 로컬 도구로 이해하면 동료의 화면에 어떤 변화가 생기는지 놓치기 쉽습니다. 그래서 지침서는 여러 사람이 같은 서버에 접속해 대본을 편집한다는 설명으로 시작합니다.</p>
+<p><strong>이 장에서 쓰는 템플릿</strong>: <code>templates/CLAUDE.md</code> · <code>templates/scripts/sync-agents.mjs</code> · <code>templates/tests/agents-sync.test.mjs</code> · <code>templates/memory/feedback-template.md</code></p>
+<h2>다음 세션이 알아야 할 것</h2>
+<p>지침서를 쓸 때는 다음 작업에서 에이전트가 내릴 결정을 떠올려 보세요. 협업 기능이라면 테스트에 몇 명이 참여해야 하는지부터 달라집니다.</p>
+<p>세션마다 읽는 분량에는 한계가 있습니다. 반복해서 적용할 기준은 지침서에 남기고, 지난 작업의 상세한 경과는 필요할 때 찾아볼 수 있도록 연결합니다.</p>
+<h2>무엇을 넣는가</h2>
+<p>다음 네 가지와 짧은 명령 표만 넣습니다.</p>
+<ol>
+<li><strong>제품과 사용 환경.</strong> 누가 어디에서 어떤 일을 함께 하는지 적습니다.</li>
+<li><strong>작업 규칙.</strong> 작업을 어떻게 시작하고, 확인하고, 마무리하는지 적습니다. 적어 두지 않으면 다음 주에 똑같은 말을 또 하게 됩니다.</li>
+<li><strong>불변식.</strong> 어떤 경우에도 지켜져야 하는 조건입니다. 조건마다 날짜와 그 조건이 생긴 사건을 함께 적습니다. 이유를 아는 에이전트는 규칙에 적히지 않은 상황에서도 같은 원칙을 적용하기 때문입니다.</li>
+<li><strong>문서 위치.</strong> 구조, 이력, 절차를 각각 어느 문서에서 찾으면 되는지 적습니다.</li>
+</ol>
+<h2>무엇을 빼는가</h2>
+<ul>
+<li><strong>이력</strong>은 개발 일지에 적습니다.</li>
+<li><strong>파일 트리</strong>는 아키텍처 문서에 적습니다.</li>
+<li><strong>단계별 절차</strong>는 skill로 만듭니다(4장). skill은 필요할 때만 읽히므로 세션마다 컨텍스트를 차지하지 않습니다.</li>
+</ul>
+<p>Branchy의 지침서는 작업 이력과 파일 트리까지 한곳에서 찾을 수 있게 구성했습니다. 2026년 12월 11일 기준 385줄, 약 100KB 가운데 이력이 30%, 파일 트리가 42%, 작업 규칙이 15%였습니다. 20일에는 401줄, 약 156KB가 됐습니다. 세션마다 읽는 분량을 줄이려고 이 책의 템플릿에서는 이력과 트리를 분리했습니다. 이 템플릿으로 시작한 게임의 지침서는 이틀째에 116줄이었습니다.</p>
+<h2>결정을 다음 작업에도 적용하려면</h2>
+<p>되돌리기 쉬운 작업에서는 한 번 정한 기준이 다음 작업에도 적용되는지 살펴봅니다. 같은 요청이 반복되면 에이전트가 공통 절차를 정리해 제안할 수 있습니다.</p>
+<p>되돌릴 수 없는 실수는 다릅니다. 한 번 일어나기 전에 규칙부터 적어야 합니다. 데이터가 사라지는 일, 비밀값이 새는 일, 한 사용자의 데이터가 다른 사용자에게 보이는 일, 운영 DB에 잘못 쓰는 일은 겪어 보고 배울 수 있는 실수가 아닙니다. 템플릿에 몇 가지 규칙이 미리 들어 있는 것도 그래서입니다(<code>git add -A</code> 금지, 강제 푸시 금지, 채팅에 비밀값 금지, 운영에 스키마 자동 반영 금지). 0장에서 사고가 나기 전에 운영 환경부터 분리하라고 한 것도 같은 이유입니다. 여러 사람이 쓰는 제품이라면 권한과 데이터 격리도 미리 정해야 하는 쪽에 듭니다(템플릿의 규칙 3-11). 이 밖의 규칙은 실제로 겪은 일이 있을 때만 추가하세요.</p>
+<p>Branchy 기록에는 일곱 달 동안 계획을 문서로 먼저 보여 달라는 요청이 적어도 13번 나옵니다. 2026년 12월 11일부터는 에이전트가 여러 항목을 맡으면 먼저 계획과 완료 기준을 표로 제시하고 승인을 기다립니다. 다음 세션에서도 작가는 표를 보고 바로 우선순위를 정할 수 있습니다.</p>
+<p>쓸모 있는 규칙에는 무엇을 하라는 것인지, 언제 적용되는지, 언제 생겼는지, 어떤 일이 있었는지가 모두 들어 있습니다. 아래 두 규칙을 비교해 보세요.</p>
+<blockquote>
+<p>DB 쿼리를 조심한다.</p>
+</blockquote>
+<blockquote>
+<p>줄 끝 주석 뒤에 체인 메서드를 두지 않는다. (2026-12-09 — <code>//</code> 주석 뒤의 <code>.where</code>가 삼켜져서 UPDATE가 6주 동안 WHERE 없이 실행됐다.)</p>
+</blockquote>
+<h2>에이전트 둘, 원본 하나</h2>
+<p>검토용이든 예비용이든 에이전트를 하나 더 쓴다면 두 에이전트가 같은 규칙을 읽어야 합니다. 지침서 두 개를 손으로 맞춰 가며 관리하는 방법은 오래가지 못합니다. Branchy Studio에서는 두 파일이 6주 만에 60줄 넘게 달라졌고, 두 번째 에이전트는 메이저 버전이 두 번이나 바뀌기 전의 기술 스택 설명을 보고 일하고 있었습니다.</p>
+<p>그래서 한 파일만 원본으로 두고 다른 파일은 원본에서 자동으로 만들어 냅니다. <code>sync-agents.mjs</code>가 원본의 이름을 바꿔 두 번째 파일을 만들고, <code>agents-sync.test.mjs</code>는 원본을 고치고도 다시 생성하지 않았을 때 테스트를 실패시켜 알려 줍니다. 이 방법은 지침서 말고도 두루 쓸 수 있습니다. <strong>다른 문서에서 뽑아낼 수 있는 문서는 손으로 쓰지 말고 생성하고, 테스트로 어긋남을 잡습니다.</strong></p>
+<p>두 가지를 주의하세요. 첫째, 파일을 꼭 두 개로 유지해야 하는지 먼저 확인하세요. 지침서에서 다른 파일을 불러올 수 있는 도구도 있는데, 두 에이전트가 파일 하나를 같이 읽을 수 있다면 그 편이 훨씬 간단합니다. 둘째, 이 스크립트의 이름 바꾸기는 정교하지 않습니다. 따로 지정하지 않으면 ‘Claude’라는 말을 모두 바꿔 버립니다. Branchy Studio에서는 커밋 서명 규칙에 적힌 모델 이름까지 바뀌어, 존재하지 않는 이름이 들어가 있었습니다. 바뀌면 안 되는 표현은 스크립트의 <code>KEEP</code> 목록에 적어 두면 됩니다.</p>
+<p>이 장치는 두 번째 프로젝트에서 처음으로 실제 인수인계에 쓰였습니다. 한 에이전트가 하다가 멈춘 작업을 다른 에이전트가 이어받았는데, 이어받은 쪽은 같은 규칙(재현부터 한다, 게이트를 돌린 뒤에 보고한다)과 같은 개발 일지를 읽고 시작했습니다. 경과는 7장에 있습니다.</p>
+<h2>메모리: <em>나</em>와 일하는 법에 관한 규칙</h2>
+<p>지침서에는 프로젝트에 관한 규칙을 적습니다. 에이전트가 오너와 일하면서 알게 된 것, 예를 들어 지적받은 내용, 오너가 확인해 준 선호, 이미 내린 결정은 따로 메모리에 보관합니다. 사실 하나를 작은 파일 하나에 적고, 파일마다 한 줄씩 요약한 색인(<code>MEMORY.md</code>)을 세션마다 읽게 하는 방식입니다.</p>
+<p>메모리 파일은 다음 세 가지를 지켜야 쓸모가 있습니다.</p>
+<ul>
+<li><strong>무엇을 잘못했는지가 아니라, 앞으로 어떻게 할지를 적습니다.</strong></li>
+<li><strong>어떤 일이 있었는지를 남깁니다.</strong> 날짜를 적고, 가능하면 오너가 한 말을 그대로 옮깁니다.</li>
+<li><strong>확인된 결정을 기록합니다.</strong> 예를 들어 ‘퍼즐 화면은 참고 폴더의 손그림 시안을 기준으로 한다’고 적으면 다음 에이전트가 어떤 파일을 열어 무엇과 대조할지 알 수 있습니다. 한 번의 대화로 작업자의 능력이나 성향을 추측할 필요도 없습니다.</li>
+</ul>
+<h2>시작하기 (15분)</h2>
+<ol>
+<li><code>templates/CLAUDE.md</code>를 저장소 맨 위 폴더에 복사합니다. 1·6·7절과 3절의 자리표시자를 채우고, 상관없는 규칙은 지웁니다.</li>
+<li>4절(불변식)은 거의 비워 둡니다. 일하다 보면 채워집니다.</li>
+<li><code>templates/scripts/sync-agents.mjs</code>는 <code>scripts/</code>에, <code>templates/tests/agents-sync.test.mjs</code>는 <code>tests/</code>에 복사합니다. <code>node scripts/sync-agents.mjs</code>를 실행하고, 이 테스트를 평소 쓰는 테스트 명령에 포함시킵니다.</li>
+<li>다음 작업에도 적용할 결정은 에이전트가 세션을 마치기 전에 지침서나 메모리에 남깁니다.</li>
+</ol>
+</section><section id="ks3" class="chapter"><h1>2. 문서 체계</h1>
+<p>© 2026 etoile1224 · Beyond the Prototype · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p>
+<p>게임에서 배경 음악을 바꾼 뒤에도 예전 곡이 나올 수 있습니다. 타이틀 화면을 거치지 않고 에피소드를 바로 시작하는 경로에서는 어떤 파일을 불러올까요? 이 장에서는 에이전트가 이런 질문에 답할 때 필요한 문서를 살펴봅니다.</p>
+<p><strong>이 장에서 쓰는 템플릿</strong>: <code>templates/docs/ARCHITECTURE.md</code> · <code>FULLSTACK_TABLE.md</code> · <code>DEVLOG.md</code> · <code>SERVICES.md</code> · <code>DISASTER_RECOVERY.md</code> · <code>DESIGN_BRIEF.md</code> · <code>ASSETS.md</code></p>
+<h2>에이전트를 위해 왜 문서를 쓰는가</h2>
+<p>에이전트는 코드를 직접 읽을 수 있습니다. 하지만 읽는 데 시간과 비용이 들고, 세션이 바뀌면 처음부터 다시 읽어야 합니다. 한 번 알아낸 내용을 문서로 남겨 두면 다음 세션은 그 문서만 읽으면 됩니다. 게다가 문서에는 코드에 드러나지 않는 <em>이유</em>도 적을 수 있습니다.</p>
+<p>문서를 둘지 말지는 한 가지 기준으로 판단합니다. <strong>이 문서가 있으면 에이전트가 같은 내용을 다시 알아내지 않아도 되는가? 또는 일부러 그렇게 만든 부분을 에이전트가 ‘고치려’ 드는 일을 막아 주는가?</strong> 어느 쪽도 아니라면 그 문서는 필요 없습니다.</p>
+<h2>다섯 문서</h2>
+<h3>ARCHITECTURE — 지도</h3>
+<p>무엇이 어디에 있는지 알려 주는 문서입니다. 데이터 테이블, 바깥에서 부르는 인터페이스(라우트나 명령), 메시지 타입, 화면, 여러 곳이 함께 쓰는 상태를 적습니다. 무언가를 추가하거나 옮겼다면 그 변경과 같은 커밋에서 이 문서도 고칩니다.</p>
+<p>테이블과 화면 목록은 코드에서 자동으로 뽑을 수 있습니다. 사람이 검토할 부분은 각 항목의 쓰임새와 설계 이유입니다.</p>
+<p>마지막 절에는 의도한 동작 중에서 결함으로 오해하기 쉬운 것을 적습니다. 다음 세션에서 에이전트가 그 동작을 발견하면 변경을 제안하기 전에 설계 이유를 확인할 수 있습니다.</p>
+<h3>FULLSTACK_TABLE — 기능 하나에 한 줄</h3>
+<p>기능마다 한 줄을 두고, 그 기능이 거치는 층을 나란히 적습니다. 웹 제품이라면 화면, 엔드포인트, DB 테이블, 실시간 메시지가 됩니다. 내 제품에 있는 층에 맞춰 칸을 정하세요. 에이전트는 기능을 고치기 전에 해당 줄을 찾아 어디어디를 함께 고쳐야 하는지 확인합니다. ‘버튼은 잘 눌리는데 다른 사용자 화면에는 반영이 안 된다’ 같은 문제를 이 표가 막아 줍니다.</p>
+<h3>DEVLOG — 결정의 이유를 쌓아 두는 기록</h3>
+<p>작업을 하나 끝낼 때마다 항목 하나를 덧붙입니다. 왜 했는지, 무엇을 했는지, <strong>무엇을 어떤 숫자로 확인했는지</strong>, 무엇을 하지 않았는지, 커밋 해시를 적습니다. 무엇이 바뀌었는지는 Git에 남고, 왜 그렇게 결정했는지는 개발 일지에 남습니다.</p>
+<p>일지를 믿을 수 있으려면 두 가지를 지켜야 합니다. 항목에 적는 숫자는 그 세션에서 명령이 실제로 출력한 숫자여야 합니다. 그리고 ‘하지 않은 것’ 칸은 반드시 채워야 합니다.</p>
+<p>Branchy Studio의 개발 일지는 두 언어로 각각 5,000줄쯤 됩니다. 처음부터 끝까지 읽으려고 쓰는 문서가 아닙니다. 어떤 부분이 왜 그렇게 됐는지 알아야 할 때 에이전트가 검색해서 봅니다.</p>
+<h3>SERVICES — 의존하는 외부 서비스</h3>
+<p>제품이 의존하는 외부 서비스를 빠짐없이 적습니다. 서비스마다 무엇에 쓰는지, 어떤 환경 변수로 연결하는지, 그 서비스가 멈추면 무엇이 함께 멈추는지, 대시보드에서 오너만 할 수 있는 작업이 무엇인지 적습니다. 환경 변수는 값을 빼고 <em>이름</em>만 적습니다.</p>
+<h3>DISASTER_RECOVERY — 복구 절차서</h3>
+<p>문제가 터졌을 때 그대로 복사해 실행할 명령을 모아 둡니다. 명령마다 제대로 됐는지 확인하는 방법도 함께 적습니다. 이 문서에서 가장 중요한 부분은 사고 기록입니다. 어떤 일이 있었는지, 실제로 어떤 과정을 거쳐 일어났는지, 재발을 막으려고 무엇을 바꿨는지를 적습니다.</p>
+<h2>제품에 따라 더하는 문서</h2>
+<p>위의 다섯은 웹 서비스인 Branchy Studio에서 나온 목록이고, 고정된 것이 아닙니다. 두 번째 프로젝트인 Unity 게임에서는 풀스택 표를 쓰지 않았습니다. 화면과 서버와 DB를 가로지르는 기능이 없기 때문입니다. 대신 아래 두 문서가 필요했습니다. 앞에서 말한 판단 기준은 그대로입니다. 에이전트가 같은 것을 다시 알아내지 않게 해 주는가.</p>
+<h3>DESIGN_BRIEF — 기획을 글로 옮긴 사본</h3>
+<p>게임 기획안은 이미지로 된 PDF 아홉 쪽이었습니다. 에이전트는 검색할 수 있도록 내용을 옮기고, 원문에서 답을 찾을 수 없는 질문은 별도 표에 모았습니다. 퍼즐을 본편에 넣을지도 그중 하나였습니다. 작가가 결정하면 에이전트가 그날 날짜와 답을 같은 줄에 적습니다.</p>
+<h3>ASSETS — 오너가 만든 자료의 목록</h3>
+<p>원본 경로와 프로젝트에서 쓰는 이름을 나란히 적고, 자료마다 어디까지 확인했는지 표시합니다. 7장의 게임에서는 그림 28개를 모두 열어 봤고 영상 28개는 각각 중간 프레임만 확인했습니다. 이 기록만으로는 캐릭터가 움직이는지 알 수 없으므로 재생 검사가 따로 필요합니다. 빠진 자료와 임시로 넣은 자료도 구분해 둡니다.</p>
+<h2>모든 문서에 적용되는 세 가지 규칙</h2>
+<p><strong>1. 에이전트가 확인한 범위를 밝힙니다.</strong> 함수 동작을 설명할 때는 구현을 열어 보고, 실제 실행까지 확인했다면 어떤 입력으로 어떤 결과가 나왔는지 적습니다.</p>
+<p><strong>2. 코드를 고친 커밋에서 문서도 함께 고칩니다.</strong> 문서를 나중에 고치기로 하면 문서는 늘 한 달 전 코드를 설명하게 됩니다. 어떤 변경에 어떤 문서를 고쳐야 하는지는 마무리 체크리스트(4장)에 정해 두었으므로 그때마다 고민할 필요가 없습니다.</p>
+<p><strong>3. 한 가지 사실은 한 문서에만 적습니다.</strong> 같은 목록이 두 문서에 있으면 언젠가 내용이 달라집니다. 오너가 할 일의 목록이 대표적입니다. 한 문서에만 적고 다른 문서에서는 그 문서를 참조하게 하세요. Branchy Studio도 이 문제 때문에 세 군데에 흩어져 있던 오너 체크리스트를 하나로 합쳤습니다.</p>
+<h2>문서가 현재 상태와 달라졌을 때</h2>
+<p>이렇게 해도 문서는 낡습니다. 이 플레이북을 준비하면서 Branchy Studio의 문서에서 찾아낸 것만 해도 세 가지입니다. 몇 달 전에 다른 곳으로 바꾼 예전 호스팅 서비스가 여전히 언급되어 있었고, 실제로 연동한 곳과 다른 결제사가 ‘예정’이라고 적혀 있었고, 같은 튜토리얼을 두 절에서 서로 다르게 설명하고 있었습니다.</p>
+<p>다음 세 가지가 도움이 됩니다.</p>
+<ul>
+<li><strong>생성할 수 있는 문서는 생성합니다</strong>(1장).</li>
+<li><strong>가드를 걸 수 있는 곳에는 가드를 겁니다.</strong> 예를 들어 테스트용 DB의 스키마와 실제 스키마를 비교하는 테스트가 있으면, 그 테스트는 낡을 수 없는 문서 구실을 합니다.</li>
+<li><strong>모든 내용에 날짜를 붙입니다.</strong> 날짜가 있으면 내용이 틀려졌을 때 금방 알아챌 수 있습니다. 날짜가 없으면 오래된 내용도 최신처럼 보입니다.</li>
+</ul>
+<h2>시작하기</h2>
+<p>개발 일지와 아키텍처 문서부터 시작합니다. 에이전트가 실제 코드를 읽어 아키텍처 문서를 한 절씩 작성하고, 오너는 7절에 적힌 동작이 기획과 맞는지 검토합니다.</p>
+<p>나머지 문서는 필요해지는 시점에 채웁니다.</p>
+<ul>
+<li>FULLSTACK_TABLE: 둘 이상의 층(예를 들어 화면, 서버, DB)을 거치는 기능이 처음 생길 때</li>
+<li>SERVICES: 외부 서비스가 두 개로 늘어날 때</li>
+<li>DISASTER_RECOVERY: 다른 사람이 제품을 쓰기 시작하기 전</li>
+<li>DESIGN_BRIEF와 ASSETS: 오너가 기획 문서나 자료 폴더를 처음 건네준 날. 미루면 그 사이에 에이전트가 빈자리를 짐작으로 채웁니다.</li>
+</ul>
+</section><section id="ks4" class="chapter"><h1>3. 작업 흐름</h1>
+<p>© 2026 etoile1224 · Beyond the Prototype · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p>
+<p>대본을 쓰는 동안 앞뒤 대사를 조금 더 보고 싶습니다. 이 요청을 받은 에이전트는 무엇부터 재야 할까요?</p>
+<p><strong>이 장에서 쓰는 템플릿</strong>: <code>templates/docs/ROADMAP_TEMPLATE.md</code> · <code>REVIEW_RESPONSE_TEMPLATE.md</code> · <code>OWNER_CHECKLIST.md</code> · <code>templates/prompts/kickoff-prompts.md</code> · <code>templates/scripts/check-secret-shape.mjs</code></p>
+<h2>역할 나누기</h2>
+<p>작가는 한 화면에서 읽을 수 있는 대사의 양을 기준으로 삼았습니다. 에이전트는 1440×900 화면에서 대본이 몇 행까지 보이는지 재고, 변경 뒤에도 같은 조건에서 비교할 수 있도록 테스트를 준비합니다.</p>
+<p>누구의 화면을 기준으로 삼을지도 함께 정합니다. Branchy처럼 공동 편집이 가능한 제품이라면 한쪽에서 저장한 결과가 동료에게 어떻게 보이는지도 검수 범위에 들어갑니다.</p>
+<h2>1. 문서부터</h2>
+<p>할 일이 두 가지 이상이면 날짜를 붙인 문서부터 만듭니다. 할 일의 항목, 우선순위, 항목별 체크박스, 오너만 할 수 있는 일을 적고, 코드는 그다음에 손댑니다.</p>
+<p>작업 계획은 세 가지 상황에서 유용합니다.</p>
+<ul>
+<li>만들기 전에 전체 범위를 볼 수 있습니다. 우선순위가 달라져도 구현에 들어가기 전에 조정할 수 있습니다.</li>
+<li>대화가 길어지면 에이전트는 앞부분을 요약해서 줄이고(압축), 세션은 언젠가 끝납니다. 대화 내용은 사라져도 문서는 남습니다.</li>
+<li>사흘 뒤에 돌아와도 체크박스만 보면 어디까지 진행됐는지 알 수 있습니다.</li>
+</ul>
+<h2>2. 기대 결과를 먼저, 승인받고 시작</h2>
+<p>구현을 시작하기 <strong>전에</strong> 항목마다 아래 세 칸을 채웁니다.</p>
+<table>
+<thead>
+<tr>
+<th>수정 전 (잰 값)</th>
+<th>사용자가 느끼는 기대 결과</th>
+<th>달성 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1440×900에서 5행이 보임</td>
+<td>작가가 스크롤 없이 대본을 두 배쯤 본다</td>
+<td>10행 이상 보임, 네 가지 폭에서 잘린 글자 없음</td>
+</tr>
+</tbody>
+</table>
+<p>오너가 이 표를 승인해야 작업을 시작합니다. 문서를 만든 것만으로는 시작할 수 없습니다.</p>
+<p>작업이 끝나면 결과표의 같은 번호 줄에 실제 결과, 근거, 판정을 적습니다. 판정은 <strong>달성 / 부분 달성 / 목표 미달 / 미검증</strong> 가운데 하나입니다.</p>
+<p>Branchy의 2026년 12월 11일 검수 기록에서 첫 수정본은 9행으로 목표에 한 행 모자랐습니다. 행 높이를 조정한 뒤 도구 패널을 열면 10행, 닫으면 11행이 보였습니다. 글자와 버튼이 잘리는지도 네 가지 화면 크기에서 패널을 열고 닫아 총 여덟 가지 조합으로 확인했습니다. 모두 통과했습니다. 이 기준은 <code>tests/e2e/editor-geometry.spec.ts</code>에 남아 있습니다.</p>
+<p><strong>에이전트가 결과표에 함께 남길 근거</strong></p>
+<ul>
+<li>같은 테스트를 실행한 CI 결과</li>
+<li>처음 측정한 5행, 첫 수정본의 9행, 최종 결과인 10행을 같은 조건에서 비교한 기록</li>
+<li>같은 화면 크기로 찍은 전후 캡처와 아직 확인하지 않은 조건. 영상이나 소리가 중요한 작업이라면 검토할 구간도 표시합니다.</li>
+</ul>
+<p>타입 정리나 로그 개선처럼 화면에 변화가 없는 작업은 ‘체감 변화 없음’으로 적고, 어떤 문제를 예방하거나 추적할 수 있게 됐는지 덧붙입니다.</p>
+<h2>3. 리뷰에 대응하기</h2>
+<p>리뷰 결과는 사실이 아니라 주장을 모아 놓은 목록입니다. 대응 문서(템플릿 제공)에서는 이 주장들을 정해진 순서로 처리합니다.</p>
+<ol>
+<li><strong>지적을 하나씩 재현합니다.</strong> 재현되면 고칩니다. 재현되지 않은 지적도 지우지 말고, 무엇을 실행해 봤는지와 함께 남겨 둡니다.</li>
+<li><strong>같은 종류의 문제를 모두 찾습니다.</strong> 지적은 한 군데만 짚었더라도, 같은 종류의 결함이 다른 곳에도 있을 수 있습니다.</li>
+<li><strong>선택이 필요한 문제는 오너에게 넘깁니다.</strong> 가능한 선택지와 각각의 비용을 함께 정리해서 넘깁니다.</li>
+<li><strong>운영 환경을 확인합니다.</strong> 이미 생긴 피해가 있는지 읽기 전용으로 살펴봅니다.</li>
+</ol>
+<p>효과가 가장 큰 것은 2번입니다. Branchy Studio는 외부 리뷰에서 WHERE 없는 UPDATE 하나를 지적받았고, 그 지적 하나로 세 가지 작업을 했습니다. 데이터를 쓰는 문장을 전부 조사했고, 코드의 구문 트리를 읽어 같은 실수를 계속 감시하는 가드를 만들었고, 운영 데이터가 실제로 손상됐는지 오너가 확인할 수 있도록 읽기 전용 쿼리를 준비했습니다.</p>
+<h2>4. 오너만 할 수 있는 일</h2>
+<p>비밀값 입력, 운영 SQL 실행, DNS 변경처럼 오너 권한이 필요한 작업도 있습니다. 이때 에이전트는 권한 없이 확인할 수 있는 부분을 먼저 점검합니다.</p>
+<p>스토리지 연결을 확인할 때 에이전트는 직접 볼 수 없는 키를 입력 오류로 단정했습니다. 같은 진단을 네 차례 주고받았지만 원인은 다른 곳에 있었습니다. 이때 필요한 정보는 로컬과 CI에 저장된 키의 형식과 두 값이 일치하는지였습니다. <code>templates/scripts/check-secret-shape.mjs</code>는 <code>templates/secret-shapes.example.json</code>과 같은 설정을 읽고 값의 길이와 형식, 비교용 지문을 출력합니다. 원문은 출력하지 않습니다.</p>
+<p>명령줄에 값을 적으면 셸 이력에 남을 수 있습니다. 스크립트는 화면에 표시되지 않는 입력창(<code>--ask</code>), 기존 파일(<code>--from-file .env</code>), CI 환경 변수에서 값을 받습니다. 에이전트가 검사 규칙과 CI 단계를 준비하면 오너는 두 환경에서 나온 지문을 비교할 수 있습니다.</p>
+<p>이 경험에서 다음 규칙이 생겼습니다.</p>
+<ul>
+<li>오너가 할 일은 클릭하는 순서대로 적습니다. 사이트 → 메뉴 → 입력 칸 → 값이 어떻게 생겼는지 → 성공하면 무엇이 보이는지.</li>
+<li>오너 체크리스트는 한 문서에 하나만 둡니다.</li>
+<li>에이전트는 채팅으로 비밀값을 요구하지 않고, 직접 확인할 수 없는 원인을 단정하지 않습니다.</li>
+</ul>
+<h2>5. 디자인 방향이 정해져 있는가</h2>
+<p><strong>방향을 고르는 단계라면</strong> 에이전트가 구조가 다른 시안을 보여 줍니다. Branchy의 가입 버튼은 에이전트가 같은 구성 안에서 스타일만 네 차례 바꿨습니다. 배치 자체를 검토하려면 버튼을 어디에 두고 어떤 문구와 함께 보여 줄지부터 비교해야 합니다.</p>
+<p><strong>시안이 있다면</strong> 에이전트가 그 시안과 구현 화면을 대조합니다. 7장의 퍼즐 화면에서 위치는 맞았지만 손그림의 선이 단색 선으로 바뀌어 있었습니다. 다음은 그 차이를 담은 검수 메모 예시입니다.</p>
+<blockquote>
+<p>위치와 크기는 시안과 일치합니다. 선은 현재 단색으로 표시됩니다. 손그림의 질감을 반영한 뒤 같은 배율로 다시 비교하겠습니다.</p>
+</blockquote>
+<h2>6. 세 가지 끝 상태</h2>
+<p>에이전트는 응답을 마칠 때마다 <strong>끝남</strong>, <strong>막힘</strong>, <strong>기다림</strong> 가운데 어느 상태인지와 그 이유를 한 줄로 밝힙니다. 오너가 ‘왜 하다 말았어?’라고 되물을 일이 없어야 합니다.</p>
+<h2>다음 작업에 쓸 요청 예시</h2>
+<blockquote>
+<p>대본을 편집하면서 앞뒤 대사를 더 많이 보고 싶어요. 1440×900에서 온전히 보이는 행을 먼저 세고, 10행 이상 보이게 할 방법을 제안해 주세요. 제가 범위를 확인한 뒤 구현해 주세요. 결과에는 같은 크기의 전후 화면과 행 수, 글자 잘림을 확인한 화면 폭을 적어 주세요.</p>
+</blockquote>
+</section><section id="ks5" class="chapter"><h1>4. 반복 절차를 skill로</h1>
+<p>© 2026 etoile1224 · Beyond the Prototype · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p>
+<p>작업이 끝났다는 보고에 테스트 결과가 들어가려면 먼저 테스트가 실행돼야 합니다. 새 컬럼을 읽는 코드를 배포하려면 운영 DB에 그 컬럼이 있어야 합니다. 이처럼 순서가 중요한 일을 에이전트가 매번 같은 방식으로 처리하도록 절차를 파일에 담은 것이 skill입니다.</p>
+<p><strong>이 장에서 쓰는 템플릿</strong>: <code>templates/skills/finish-task/</code> · <code>db-migration/</code> · <code>i18n-copy/</code> · <code>templates/scripts/check-i18n-parity.mjs</code> · <code>check-i18n-usage.mjs</code></p>
+<h2>skill이 무엇인가</h2>
+<p>skill은 절차를 적은 파일입니다. 파일 맨 위에는 한 줄짜리 설명이 있어서, 에이전트는 이 설명을 보고 지금 이 파일을 읽어야 할지 판단합니다. 세션마다 읽히는 지침서와 달리 skill은 필요할 때만 읽힙니다. 정리하면 이렇습니다. <strong>원칙은 항상 컨텍스트에 두고, 절차는 필요할 때만 불러옵니다.</strong></p>
+<p>skill을 자동으로 불러오지 않는 에이전트에게는 파일 경로를 알려 주면 됩니다. 예를 들어 마무리 작업을 맡길 때는 <code>.claude/skills/finish-task/SKILL.md</code>를 먼저 읽어 달라고 요청합니다.</p>
+<h2>언제 skill로 만드나</h2>
+<p>다음 중 하나라도 해당하면 skill로 만듭니다.</p>
+<ul>
+<li>같은 순서를 두 번 설명했다.</li>
+<li>순서가 중요하고, 한 단계를 빠뜨리면 피해가 크다.</li>
+<li>커밋 메시지, 파일 머리말, 명령처럼 정확히 지켜야 하는 형식이 들어 있어서, 기억에 의존하면 조금씩 달라진다.</li>
+</ul>
+<p>‘고치기 전에 재현한다’ 같은 원칙이나, 사람이 직접 따라 하는 체크리스트는 skill로 만들지 <strong>않습니다</strong>.</p>
+<h2>함께 둔 세 가지</h2>
+<h3>finish-task</h3>
+<p>작업이 ‘끝났다’고 말하려면 무엇을 해야 하는지 단계별로 적은 skill입니다. 게이트 실행 → 문서 갱신 → AGENTS.md 재생성 → 파일 이름을 지정해 스테이징 → 커밋 → 푸시 → 보고 순서로 진행합니다. Branchy Studio에서는 마무리에 관한 규칙 여섯 개가 지침서 곳곳에 흩어져 있었는데, 이 skill 하나로 모았습니다.</p>
+<p>이 가운데 두 줄이 가장 많은 사고를 막아 줍니다. 하나는 <em>파일 이름을 지정해 스테이징한다</em>입니다. 작업 폴더에는 다른 세션이 하던 작업, 환경 파일, 업로드된 파일이 섞여 있으므로 전부 한꺼번에 추가하면 안 됩니다. 다른 하나는 <em>실제로 출력된 숫자를 적는다</em>입니다. 예상한 숫자를 적어서는 안 됩니다.</p>
+<h3>db-migration</h3>
+<p>새 컬럼을 추가하는 경우를 보겠습니다. 에이전트가 개발 환경에서 변경을 검증하고 운영용 SQL을 준비합니다. 이 프로젝트에서는 오너가 운영 DB에 적용하고 결과를 확인한 뒤에 에이전트가 새 컬럼을 읽는 코드를 병합합니다. 각 단계의 실행 대상과 다음 단계로 넘어갈 조건을 함께 적습니다.</p>
+<p>프로젝트별 금지 사항에는 실행을 멈춰야 하는 조건을 적습니다. 예를 들어 개발용 명령이 운영 DB를 가리키면 연결하기 전에 중단합니다.</p>
+<h3>i18n-copy</h3>
+<p>Branchy에서 화면 문구 178개가 일곱 언어 모두 영어로 보였습니다. 코드에 영문 기본값은 있었지만 번역 키가 빠져 있었습니다. 언어별 파일의 키 목록이 서로 같아도 모든 파일에서 똑같이 빠진 키는 찾을 수 없습니다. 그래서 이 절차는 코드에서 사용하는 키도 대조합니다.</p>
+<p>이 skill은 세 가지 검사를 요구합니다. 그중 두 가지는 별도 설치 없이 돌아가는 스크립트로 함께 넣어 두었고, 언어마다 JSON 파일을 하나씩 두는 프로젝트라면 바로 쓸 수 있습니다. 하나는 모든 언어 파일에 같은 키가 들어 있는지 확인합니다. 다른 하나는 코드에서 쓰는 키가 언어 파일에 실제로 있는지 확인하는데, 번역 함수의 이름과 읽을 파일 종류를 알려 주면 되므로 어떤 언어로 만든 프로젝트에서나 쓸 수 있습니다. 세 번째 검사는 번역 함수를 거치지 않고 화면에 그대로 나가는 문구를 찾는 것인데, UI 템플릿마다 파서가 달라서 넣지 못했습니다.</p>
+<p>번역을 제공하지 않는 제품에서는 이 skill을 생략할 수 있습니다. 다른 절차를 만들 때도 문제가 생긴 예시와 그 문제를 찾아낼 검사를 짝지어 두면 유용합니다.</p>
+<h2>직접 쓰기</h2>
+<pre><code>---
+name: &lt;동사-명사&gt;
+description: &lt;무엇을 위한 것이고 정확히 언제 쓰는지 — 에이전트는 이 줄을 보고 읽을지 정한다&gt;
+---
+# &lt;이름&gt; — &lt;단계들이 구현하는 규칙 한 문장&gt;
+
+&lt;순서가 왜 이런지. 두 문장.&gt;
+
+## 절차
+1. …
+
+## 금지
+- &lt;지름길&gt; — &lt;무슨 일이 있었나, 또는 생기나&gt;
+
+## 다시 확인할 사례
+- &lt;날짜&gt; — &lt;무엇&gt;
+</code></pre>
+<p>skill 하나는 한두 쪽 분량으로 씁니다. 참고 자료가 길면 옆에 별도 파일로 두고 skill에서는 그 파일을 참조하게 합니다.</p>
+<h2>적용 기록</h2>
+<p>Branchy Studio가 skill을 만든 날은 2026-12-08로, 이 플레이북을 쓰기 사흘 전입니다. skill에 담긴 절차 자체는 그보다 훨씬 전부터 지침서에 글로 적어 두고 몇 달 동안 지켜 온 것입니다. 하지만 skill이라는 <em>형식</em>으로 바꾼 지는 얼마 되지 않아서, 바꾸기 전과 후를 비교할 수치는 아직 없습니다. 지금 말할 수 있는 것은 두 가지입니다. 세션마다 읽히는 지침서에서 한 쪽 분량의 절차가 빠졌고, 절차를 고칠 때 손봐야 할 곳이 한 군데로 정리됐습니다.</p>
+<p>두 번째 프로젝트에서는 세 skill 가운데 <code>finish-task</code>만 가져갔습니다. <code>db-migration</code>과 <code>i18n-copy</code>는 데이터베이스와 번역이 없어서 넣지 않았습니다. 가져간 <code>finish-task</code>는 게이트 명령을 Unity의 것으로 바꾸고 문서 표에서 풀스택 표 줄을 뺐을 뿐, 순서는 그대로입니다. 엔진을 다루는 절차는 직접 쓰지 않고 엔진 회사가 제공하는 skill을 설치해 썼습니다. 내 제품에만 있는 절차는 직접 쓰고, 도구 사용법처럼 누구에게나 같은 절차는 가져다 쓰면 됩니다.</p>
+</section><section id="ks6" class="chapter"><h1>5. 품질 관리</h1>
+<p>© 2026 etoile1224 · Beyond the Prototype · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p>
+<p>플로우차트 라이브러리를 바꾼 뒤 정적 검사와 테스트가 모두 통과했습니다. 그런데 화면에서 위치와 크기, 안쪽 여백을 재 보니 203개 값이 달라져 있었습니다.</p>
+<p><strong>이 장에서 쓰는 템플릿</strong>: <code>templates/guards/</code> · <code>templates/prompts/cross-model-review.md</code></p>
+<h2>검사마다 답할 수 있는 질문이 다릅니다</h2>
+<p>값이 달라진 곳을 찾는 일은 자동화할 수 있습니다. 그 차이가 대본의 흐름을 읽는 데 어떤 영향을 주는지는 실제 화면을 보며 판단합니다. 이 장에서는 두 종류의 근거를 어떻게 모을지 여섯 단계로 나눠 살펴봅니다.</p>
+<h2>1. 게이트</h2>
+<p>게이트는 에이전트가 커밋하기 전에 매번 실행하는 세 가지 명령입니다. 정적 검사(타입 검사기, 컴파일러, 린터)와 단위 테스트는 항상 돌리고, 여러 사용자가 함께 쓰는 기능을 건드렸을 때는 E2E 테스트도 돌립니다.</p>
+<p>게이트가 형식에 그치지 않으려면 두 가지 규칙이 필요합니다.</p>
+<ul>
+<li><strong>에이전트는 작업 중 발견한 실패를 같은 세션에서 조사하고 수정합니다.</strong> 변경 전부터 실패했는지도 함께 기록합니다.</li>
+<li><strong>검사 결과에는 실행 기록을 붙입니다.</strong> 실행할 수 없었던 검사는 그 이유와 함께 ‘미검증’으로 표시합니다.</li>
+</ul>
+<p>E2E 테스트는 만드는 데도 돌리는 데도 시간이 많이 듭니다. 그래도 두 사용자가 동시에 무언가를 하는 상황만큼은 E2E 테스트로 확인할 가치가 있습니다. Branchy Studio에서는 브라우저 두 개를 띄워서 돌리는 테스트가 단위 테스트 수백 개로도 잡지 못한 결함들을 찾아냈습니다. 그중에는 개발자 컴퓨터의 시간대가 UTC가 아닐 때만 틀리는 시각 비교도 있었습니다.</p>
+<h2>2. 가드</h2>
+<p>가드는 코드 전체를 훑어 특정한 <em>종류</em>의 실수를 찾아내는 테스트입니다. 다음 네 가지 조건이 모두 맞을 때 만듭니다.</p>
+<ul>
+<li>결함이 정적 검사와 테스트를 통과했다.</li>
+<li>같은 실수가 다른 곳에서도 얼마든지 생길 수 있다.</li>
+<li>기계적으로 찾아낼 수 있다.</li>
+<li>이미 그 실수를 잡아 주는 린트 규칙이 없다.</li>
+</ul>
+<p>린트 규칙은 흔한 실수를 자동으로 잡아 주도록 누군가 미리 만들어 둔 검사입니다. 가드를 직접 만들기 전에 쓸 만한 린트 규칙이 있는지부터 찾아보세요. Branchy Studio는 아래 예제의 검출 함수를 직접 만들었는데, 그 쿼리 빌더용 린트 플러그인에도 같은 규칙이 있습니다.</p>
+<p>함께 넣어 둔 가드는 DB 쿼리에서 <code>.where(...)</code>가 줄 끝 주석 뒤에 붙어 버린 사고에서 나왔습니다. 문법에 맞는 코드였고, SQL로도 문제가 없었고, 테스트도 모두 통과했습니다. 그런데도 이 UPDATE는 6주 동안 테이블의 모든 행을 고치고 있었습니다.</p>
+<p>이런 종류의 실수를 잡는 가드를 두 가지 넣어 두었습니다. <code>guard-skeleton.mjs</code>는 어떤 언어로 만든 프로젝트에서나 쓸 수 있습니다. 소스 파일을 텍스트로 읽어서, WHERE 없이 SQL로 직접 쓴 UPDATE나 DELETE가 있으면 실패합니다. 내 가드를 만들 때는 이 파일에서 시작해 규칙만 바꾸면 됩니다. <code>examples/typescript-drizzle/</code>에는 Branchy Studio가 실제로 쓰는 가드가 있습니다. 코드의 구문 트리(컴파일러가 파악하는 코드의 구조)를 읽기 때문에, 텍스트 패턴으로는 볼 수 없는 쿼리 빌더 문장까지 잡아냅니다. 다만 그 스택에서만 돌아가므로, 파서를 쓰는 가드가 어떻게 생겼는지 참고하는 용도로 두었습니다.</p>
+<p>가드는 다음 다섯 부분으로 구성됩니다(<code>templates/guards/README.md</code> 참고).</p>
+<ul>
+<li>실수를 찾아내는 순수 함수(검출 함수)</li>
+<li>사고 당시의 코드 형태를 그대로 넣어 검출 함수가 제대로 잡는지 확인하는 자체 시험</li>
+<li>실제 코드 전체에 대한 검사</li>
+<li>예외로 인정한 경우와 그 이유를 적은 허용 목록</li>
+<li>어떤 사고에서 비롯됐는지 적은 머리말</li>
+</ul>
+<p>자체 시험은 생각보다 중요합니다. 아무것도 잡아내지 못하는 가드가 조용히 통과하고 있으면 가드가 아예 없는 것보다 위험합니다. 문제가 없다고 잘못 알려 주기 때문입니다.</p>
+<p><code>templates/guards/README.md</code>에는 Branchy Studio에서 만든 가드 일곱 개가 계기가 된 사고와 함께 더 실려 있습니다. 읽으면서 이렇게 자문해 보세요. <em>내가 겪은 결함 가운데 기계가 잡아낼 수 있었던 것은 무엇인가?</em></p>
+<h2>3. 결함을 처리하는 순서</h2>
+<p>결함을 처리하는 방법을 한 줄로 줄이면 다음과 같습니다.</p>
+<p><strong>지적 → 재현 → 수정 → 옛 코드에서 실패하는 테스트 → 같은 종류 전수 조사 → 기계로 잡을 수 있으면 가드 → 아니면 규칙.</strong></p>
+<p>보통은 이 화살표 중 어딘가에서 일을 멈춰 버립니다. 재현해 보지 않고 고치면 엉뚱한 곳을 고치게 됩니다. 고치기 전 코드에서 실패하는 테스트를 남기지 않으면, 같은 결함이 다시 생겨도 알 길이 없습니다. 지적받은 한 곳만 고치면 같은 종류의 결함이 다른 곳에 그대로 남습니다.</p>
+<h2>4. 다른 모델에게 리뷰받기</h2>
+<p>구현을 맡은 모델과 다른 모델에게 같은 커밋의 전체 소스를 건넵니다. 두 사람이 동시에 대본을 저장할 때 어느 쪽의 변경이 남는지처럼, 사용자가 겪을 상황을 구체적으로 적으면 리뷰어가 관련 코드를 따라가며 확인할 수 있습니다.</p>
+<p>Branchy Studio는 다른 모델에게 일곱 차례 리뷰를 받았습니다. 그중 한 번은 UPDATE 문에서 빠진 WHERE 조건을 찾아냈습니다. 2026년 12월 16일 리뷰에서 나온 29건 가운데 24건은 실행해서 재현했고, 나머지 5건은 코드에서 확인했습니다.</p>
+<p><code>templates/prompts/cross-model-review.md</code>에는 검토할 커밋을 묶는 명령과 두 가지 요청문이 있습니다. 첫 번째는 리뷰 모델에 보낼 요청입니다. 두 번째는 구현 에이전트가 항목별로 재현 결과를 남기고 같은 문제가 다른 곳에도 있는지 조사할 때 씁니다.</p>
+<h2>5. 업그레이드 뒤에는 화면을 잰다</h2>
+<p>첫머리의 203개 값은 업그레이드 전후의 화면을 같은 조건에서 측정해 찾았습니다. 검수할 때는 차이가 난 위치를 캡처 위에 표시하면 의도한 변경인지 판단하기 쉽습니다. 개발 서버와 배포용 빌드가 다르게 보일 수 있으므로 배포용 빌드에서도 비교합니다.</p>
+<h2>6. 눈과 귀로 확인해야 하는 제품</h2>
+<p>위의 다섯 가지는 모두 기계가 맞는지 틀린지 가려 줄 수 있는 것을 다룹니다. 그런데 제품에 따라서는 가장 중요한 품질이 거기에 들어 있지 않습니다. 두 번째 프로젝트인 게임에서는 컴파일과 테스트가 모두 통과한 상태에서 플레이 영상의 캐릭터 움직임이 통째로 사라져 있었습니다. 발견한 것은 영상을 본 오너였습니다.</p>
+<p>Branchy Studio에서 얻은 교훈과 같은 이야기입니다. 단위 테스트가 잡지 못한 협업 결함은 브라우저 두 개를 띄우고서야 나왔습니다. 정리하면 이렇습니다. <strong>제품마다 사용자가 실제로 겪는 것을 그대로 재현하는 확인 방법이 하나는 있어야 합니다.</strong> 여러 사람이 쓰는 웹 서비스에서는 그것이 두 사용자로 돌리는 E2E 테스트였고, 게임에서는 처음부터 끝까지 플레이한 녹화를 사람이 보고 듣는 일입니다.</p>
+<p>규칙 3-13은 확인 방법과 검토자를 함께 기록합니다.</p>
+<ul>
+<li>에이전트가 변경한 장면을 실행해 캡처나 녹화본을 남기고, 살펴볼 구간을 표시합니다.</li>
+<li>개발 일지에는 자동으로 확인한 내용과 사람이 직접 재생하거나 조작해 본 범위를 구분합니다.</li>
+<li>예를 들어 가사가 바뀌는 시점을 테스트로 확인했다면, 실제 노래를 들으며 자막과 맞춰 보는 일은 별도 항목으로 남깁니다.</li>
+<li>한 번 눈으로 찾아낸 문제는 가능하면 기계가 다시 잡게 만듭니다. 위의 녹화 문제는 고친 뒤 원본과 녹화본을 열 구간에서 비교했고, 프레임을 내보내는 부분에 테스트를 남겼습니다.</li>
+</ul>
+</section><section id="ks7" class="chapter"><h1>6. 사례 — Branchy Studio</h1>
+<p>© 2026 etoile1224 · Beyond the Prototype · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p>
+<p>대본에서 장면 번호를 다시 매길 때, 작가가 지키려는 것은 선택지와 장면 사이의 연결입니다. 번호가 아무리 가지런해도 선택지가 엉뚱한 장면으로 이어지면 이야기가 달라집니다.</p>
+<p>2025년 3월, 채팅 모델이 내놓은 수정안이 여섯 차례 연속으로 이 문제를 해결하지 못했습니다. 작가는 코드 수정을 멈추고 작업을 두 단계로 나눴습니다. 먼저 모든 노드에 순서대로 새 번호를 붙이면서 이전 번호와 새 번호를 짝지어 기록합니다. 그런 다음 그 표를 따라 각 선택지가 가리키는 번호를 일괄 변경합니다.</p>
+<h2>무엇을 만들었나</h2>
+<p>Branchy Studio는 분기형 게임 시나리오를 쓰는 웹 도구입니다. 스프레드시트 형태의 대본 편집기, 플로우차트, 막다른 길과 순환을 찾아 주는 검증 기능, 시뮬레이터, 게임 엔진용 내보내기, 번역 모드, 편집 잠금을 지원하는 실시간 협업 기능이 있습니다. 인증, 요금제, 감사 로그, 백업, 데스크톱 클라이언트를 갖춘 다중 사용자 서비스로 운영되고 있습니다. SQL 데이터베이스를 쓰는 TypeScript·React 웹 애플리케이션이고, 다른 장에 특정 도구의 이름이 나온다면 이 스택에서 쓴 도구입니다.</p>
+<p>당시 작가가 스프레드시트의 열을 짚어 설명한 규칙은 웹 편집기의 검수 질문으로도 쓸 수 있습니다. 번호를 바꾼 뒤에도 독자가 같은 선택을 하면 같은 장면에 도착하는가?</p>
+<p>2026-12-11 현재 단위·통합 테스트 959개와 E2E 시나리오 39개가 있고, 화면 문구 1,225개를 7개 언어로 제공합니다. 2026-12-09에 공개 시범 운영을 시작했습니다.</p>
+<h2>경과</h2>
+<table>
+<thead>
+<tr>
+<th>언제</th>
+<th>무엇을 했나</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025년 3월</td>
+<td>Google Sheets 안에서 돌아가는 대본 도구를 만듦. 채팅 모델과 코드를 주고받으며 붙여 넣는 방식. 3월 5일에 처음 동작했고, 3월 14일에 베타 공개(스크립트 18개, 1,944줄).</td>
+</tr>
+<tr>
+<td>2026-01-30</td>
+<td>호스팅형 코딩 에이전트로 웹 프로토타입 제작. 위의 스크립트 18개를 참고 자료로 주고 시작해 약 7시간 반 만에 첫 버전 완성.</td>
+</tr>
+<tr>
+<td>2026-04-20</td>
+<td>로컬 저장소와 터미널용 코딩 에이전트로 이전.</td>
+</tr>
+<tr>
+<td>2026년 4~6월</td>
+<td>커밋 237개. 프로토타입 플랫폼에서 독립하고 인증, 요금제, 결제, 배포를 구축.</td>
+</tr>
+<tr>
+<td>2026년 7~9월</td>
+<td>커밋 없음.</td>
+</tr>
+<tr>
+<td>2026년 10월</td>
+<td>커밋 94개. 코드 점검(감사), 게임 엔진용 내보내기 형식, 협업 안전장치, 새 뷰 네 개, 브라우저 두 개로 돌리는 테스트 추가.</td>
+</tr>
+<tr>
+<td>2026년 12월</td>
+<td>공개 시범 운영 시작. 외부 리뷰와 편집기 전체 리뷰 진행.</td>
+</tr>
+</tbody>
+</table>
+<p>첫 커밋부터 첫 게이트를 세우기까지의 처음 몇 주는 0장에서 단계별로 다뤘습니다.</p>
+<h2>채팅에서 저장소로 옮겨 간 작업</h2>
+<p><strong>2025년 3월.</strong> 작가는 스프레드시트에서 스크립트를 실행하고 코드와 로그를 채팅으로 전달했습니다. 20일 동안 오간 코딩 관련 메시지는 약 1,295건이었습니다.</p>
+<p><strong>2026년.</strong> 에이전트가 직접 파일을 열고 이전 결정은 저장소 문서에서 찾을 수 있게 됐습니다. 남아 있는 세션 12개에는 작업일 16일 동안 작가가 보낸 메시지 218건이 있습니다. 메시지 길이의 중앙값은 약 100자에서 30자로 달라졌습니다. 5월 기록은 커밋 118개 중 18개에 해당하는 작업만 담고 있어, 이 차이를 전체 기간의 변화로 해석하거나 도구와 문서의 효과를 따로 계산하기는 어렵습니다.</p>
+<blockquote>
+<p>이 장의 수치는 저장소의 Git 이력과 문서, 2026년 12월 11일 집계한 로컬 세션 기록을 기준으로 합니다. 이후 변화는 아래에 따로 적었습니다.</p>
+</blockquote>
+<h2>다음 작업에 남긴 여섯 가지 기준</h2>
+<table>
+<thead>
+<tr>
+<th>어떤 일이 있었나</th>
+<th>무엇으로 남았나</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>에이전트가 공동 편집 서비스를 로컬 도구로 전제함</td>
+<td>지침서 첫 절에 동시 접속과 협업을 명시</td>
+</tr>
+<tr>
+<td>에이전트가 검사 실패를 이번 변경과 무관하다고 세 차례 넘김</td>
+<td>발견한 세션에서 원인을 조사하고 수정</td>
+</tr>
+<tr>
+<td>작가가 구현 전에 범위와 순서를 검토하는 방식으로 진행</td>
+<td>에이전트가 계획과 기대 결과표를 먼저 제출하고 승인 후 구현</td>
+</tr>
+<tr>
+<td>플로우차트 업그레이드 후 기존 테스트는 통과했지만 화면에서 측정한 값 203개가 달라짐</td>
+<td>업그레이드 전후의 화면을 측정해 비교하는 테스트 추가</td>
+</tr>
+<tr>
+<td>외부 리뷰에서 6주 전 작성된 UPDATE에 WHERE 조건이 빠진 것을 발견</td>
+<td>구문 트리 검사, 쓰기 문장 전수 조사, 운영 데이터 읽기 전용 확인</td>
+</tr>
+<tr>
+<td>번역 키가 빠진 문구 178개가 모든 언어에서 영어로 표시됨</td>
+<td>코드에서 쓰는 번역 키의 등록 여부를 기본 검사에 추가</td>
+</tr>
+</tbody>
+</table>
+<p>기준을 어디에 남길지는 다음에 확인할 방법에 따라 달라집니다. 작업 순서는 지침서에서 읽고, 번역 키 누락처럼 코드만으로 판별할 수 있는 문제는 검사할 때마다 자동으로 찾습니다.</p>
+<h2>작업 과정에서 바뀐 점</h2>
+<p><strong>운영 DB 연결 확인(2026년 5월).</strong> 셸의 접속 문자열이 운영 DB를 가리킨 상태에서 스크립트가 실행돼 튜토리얼 콘텐츠를 복원해야 했습니다. 이 일을 계기로 마이그레이션 절차와 복구 절차서를 마련했습니다.</p>
+<p><strong>배포 뒤 로그인 불가.</strong> 마케팅용 도메인과 앱 도메인에 걸쳐 동작하는 인증이 여러 번 깨졌습니다. 매번 로컬 검사는 전부 통과한 변경이었고, 실제 서비스에서만 드러나는 문제였습니다. 이제는 배포한 뒤 운영 환경을 확인하는 일을 습관에 맡기지 않고 절차의 한 단계로 넣어 두었습니다.</p>
+<p><strong>스토리지 연결 진단(2026년 10월).</strong> 에이전트가 확인할 수 없는 키의 입력 오류를 원인으로 지목했습니다. 실제 원인은 다른 곳에 있었습니다. 이후에는 에이전트가 먼저 검증할 수 있는 항목을 정리하고, 작가가 로컬에서 값의 형식과 지문을 비교할 수 있게 했습니다. 채팅에 노출된 스토리지 토큰은 당일 교체했습니다.</p>
+<p><strong>디자인 검토(2026년 12월).</strong> 가입 버튼의 구성을 다시 검토해야 하는 상황에서 에이전트는 같은 구성에 스타일만 바꾼 결과를 네 차례 제출했습니다. 이 경험에서 3장의 시안 검토 절차가 나왔습니다.</p>
+<h2>기록에서 확인할 수 있는 작업량</h2>
+<ul>
+<li>남아 있는 기록으로 확인되는 에이전트의 실제 작업 시간은 약 33시간입니다. 전체 기간 중 일부만 집계한 값이므로, 실제로는 이보다 많습니다.</li>
+<li>여러 주제를 다룬 한 세션의 기록은 250MB였고 대화가 19회 요약됐습니다. 작업별 문서를 두면 대화가 요약된 뒤에도 결정 근거를 찾아볼 수 있습니다.</li>
+</ul>
+<h2>1.0판 이후 (2026-12-20 기준)</h2>
+<p>위의 수치는 2026-12-11에 잰 것입니다. 그 뒤 아흐레 동안 바뀐 것을 지침서와 git 이력에서 옮깁니다.</p>
+<ul>
+<li>단위·통합 테스트 1,575개, E2E 시나리오 105개, 화면 문구 1,524개 × 7개 언어. 12월 커밋은 100개, 전체는 431개입니다.</li>
+<li>제품 전체를 훑는 리뷰를 네 번 더 했고(전체 리뷰 세 번과 사용성 리뷰 한 번), 외부 모델의 리뷰를 한 번 더 받았습니다. 외부 리뷰의 지적 29건 가운데 24건이 재현됐습니다.</li>
+<li>지침서는 401줄, 약 156KB입니다. 리뷰에서 확정한 규칙이 진행 이력에 누적됐습니다.</li>
+</ul>
+<p><strong>실행 전에 접속 대상을 확인하도록 바꿨습니다(12월 17일).</strong> 5월에 마련한 절차는 DB 구조를 바꾸는 작업을 다뤘습니다. 개발 서버와 CI의 E2E 테스트는 별도 경로로 접속했고, 두 경로 모두 운영 DB를 가리키고 있었습니다. 지금은 개발용과 E2E용 DB를 분리하고, 개발 서버와 테스트, 스키마 변경 도구가 운영 DB를 가리키면 시작 단계에서 차단합니다.</p>
+<h2>다른 프로젝트로 가져갈 수 있는 것</h2>
+<p>다른 프로젝트에도 가져갈 수 있는 것은 일하는 순서입니다. 작가가 먼저 사용자가 경험할 결과를 정하면 에이전트가 현재 상태를 확인하고 검증 방법을 제안합니다. 구현이 끝나면 처음 정한 기준에 따라 결과를 함께 확인하고, 다음 작업에도 쓸 수 있는 검사는 남겨 둡니다.</p>
+<p>대본 편집기에서는 장면 번호를 바꿔도 선택지가 같은 장면으로 이어지는지가 기준이었습니다. 다음 장에서는 작가가 그 대본을 Unity로 옮깁니다. 이번에는 퍼즐을 한 번에 푸는 경로와 실패한 뒤 다시 시도하는 경로를 끝까지 재생해 봅니다.</p>
+</section><section id="ks8" class="chapter"><h1>7. 두 번째 사례 — 웹 서비스를 만든 방법으로 게임 만들기</h1>
+<p>© 2026 etoile1224 · Beyond the Prototype · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></p>
+<p>첫 에피소드에서 퍼즐을 한 번에 풀면 대본이 24줄 이어집니다. 실패한 뒤 다시 도전하면 26줄입니다. 작가가 Branchy Studio에서 쓴 두 갈래가 Unity에서도 끝까지 이어지는지 확인하는 일부터 두 프로젝트가 만났습니다.</p>
+<blockquote>
+<p>2026년 12월 19일과 20일의 Git 이력, 개발 일지, 로컬 측정 기록을 살펴봤습니다. 같은 작가가 진행한 두 번째 프로젝트로, 기록 시점에는 첫 에피소드 일부를 플레이할 수 있는 출시 전 단계였습니다.</p>
+</blockquote>
+<p><strong>이 장에서 쓰는 템플릿</strong>: <code>templates/docs/DESIGN_BRIEF.md</code> · <code>ASSETS.md</code> · <code>PLAYBOOK_METRICS.md</code> · <code>templates/scripts/playbook.mjs</code> · <code>playbook-report.mjs</code> · <code>templates/tests/playbook.test.mjs</code></p>
+<h2>무엇을 만들고 있나</h2>
+<p>《남북팬덤회담》은 대화와 수집이 중심인 여행 어드벤처 게임입니다. 남극의 펭귄과 북극의 여우가 같은 아이돌 그룹의 콘서트를 보러 서울에서 만나는 이야기이고, 혼자 플레이하는 유료 게임입니다. 서버도 계정도 없습니다. Unity 6으로 만들고 있습니다.</p>
+<p>Unity 임포터는 Branchy가 내보낸 JSON에서 첫 에피소드의 노드 26개를 그대로 읽었습니다. 패키지의 러너로 성공과 재시도 두 갈래를 모두 끝까지 재생했습니다.</p>
+<p>두 프로젝트에서 확인해야 할 항목을 나란히 놓으면 다음과 같습니다.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Branchy Studio</th>
+<th>남북팬덤회담</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>제품</td>
+<td>여러 사람이 함께 쓰는 웹 서비스</td>
+<td>혼자 하는 게임</td>
+</tr>
+<tr>
+<td>기술</td>
+<td>TypeScript, SQL 데이터베이스, 실시간 협업</td>
+<td>C#, Unity, 영상과 음원</td>
+</tr>
+<tr>
+<td>틀렸을 때의 피해</td>
+<td>원고 유실, 동시 편집 충돌, 남의 데이터 노출</td>
+<td>연출 누락, 저장 오류, 원본 그림 훼손</td>
+</tr>
+<tr>
+<td>확인하는 방법</td>
+<td>단위 테스트, 브라우저 두 개로 돌리는 E2E</td>
+<td>컴파일, 에디터 테스트, 플레이 모드, 플레이 녹화</td>
+</tr>
+<tr>
+<td>좋고 나쁨을 가르는 것</td>
+<td>정확한가, 잃어버리지 않는가</td>
+<td>보기 좋은가, 듣기 좋은가, 손에 맞는가</td>
+</tr>
+<tr>
+<td>역할 분담</td>
+<td>작가가 제품을 설계하고 에이전트가 구현과 검증을 수행</td>
+<td>작가가 대본과 시각 자료를 만들고 에이전트가 게임에 연결</td>
+</tr>
+</tbody>
+</table>
+<h2>첫날 무엇을 복사하고 무엇을 뺐나</h2>
+<p>첫 커밋(2026-12-19 16:53)에 다음이 들어갔습니다. Unity 프로젝트에 맞춰 채운 지침서, <code>docs/</code>의 문서 템플릿, AGENTS 생성 스크립트와 그 테스트, 비밀값 모양 확인 스크립트, 가드 안내문, <code>finish-task</code> skill입니다.</p>
+<p>넣지 않은 것도 있습니다. <code>db-migration</code>과 <code>i18n-copy</code> skill, i18n 검사 스크립트 두 개, 풀스택 표입니다. 데이터베이스도 번역도 아직 없어서 가리킬 대상이 없었습니다. 아무도 지키지 않는 규칙을 남겨 두지 말라는 지침서 템플릿의 첫 주의 사항을 그대로 따른 것입니다.</p>
+<p>게이트는 이름만 바꿔 옮겼습니다.</p>
+<table>
+<thead>
+<tr>
+<th>플레이북의 말</th>
+<th>Unity 프로젝트에서</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>정적 검사</td>
+<td>스크립트 재컴파일 진단 0건, 에디터 콘솔 오류 0건</td>
+</tr>
+<tr>
+<td>단위 테스트</td>
+<td>에디터 테스트(EditMode)</td>
+</tr>
+<tr>
+<td>생성 문서 검사</td>
+<td>Node 테스트(AGENTS 동기화)</td>
+</tr>
+<tr>
+<td>E2E</td>
+<td>플레이 모드에서 직접 진행해 보고 화면을 캡처</td>
+</tr>
+</tbody>
+</table>
+<p>Branchy에서 가져온 절차는 <code>finish-task</code> 하나였습니다. Unity 조작에 쓰는 skill 37개는 Unity가 제공하는 도구로 설치했습니다.</p>
+<p>첫 커밋에서 약 두 시간 뒤 에디터 테스트 5개가 추가됐습니다. 이튿날 새벽에는 에디터 테스트 29개와 Node 테스트 7개가 있었습니다. 이 시점의 검사는 로컬에서 진행했고 원격 저장소와 CI, 기기용 빌드는 아직 없었습니다.</p>
+<h2>새로 만들어야 했던 문서</h2>
+<p>2장의 다섯 문서 가운데 풀스택 표는 쓰지 않았습니다. 대신 세 문서가 새로 필요했습니다. 템플릿에 없던 것들입니다.</p>
+<p><strong>기획 요약.</strong> 작가의 기획안은 9쪽짜리 PDF였는데 글자가 그림으로만 들어 있어 검색도 복사도 되지 않았습니다. 에이전트가 이를 글로 옮겨 적은 문서를 만들었고, 규칙을 두 개 붙였습니다. 기획안에 적혀 있는 것만 적는다. 기획안에 없는 것은 맨 아래 표에 질문으로 남기고, 작가가 정하기 전에는 가정하지 않는다. 그 표에는 화면 방향, 지원 언어, 퍼즐을 본편에 넣을지 같은 질문 일곱 개가 올라갔고, 작가가 정할 때마다 날짜와 함께 답이 채워졌습니다. 이 형태를 <code>DESIGN_BRIEF.md</code>로 템플릿에 넣었습니다.</p>
+<p><strong>에셋 목록.</strong> 그림 28개와 영상 28개의 원본 위치, 프로젝트 안에서 쓰는 이름, 각 파일에 무엇이 그려져 있는지, 없는 것이 무엇인지를 적은 문서입니다. 에이전트가 직접 열어 본 것과 확인하지 못한 것도 구분해 적었습니다(‘그림은 전부, 영상은 가운데 한 장면씩 눈으로 확인했다. 음원은 듣지 못했다’). 웹 서비스에서는 없던 문서인데, 게임에서는 아키텍처 문서만큼 자주 읽혔습니다. <code>ASSETS.md</code>로 템플릿에 넣었습니다.</p>
+<p><strong>대본 안내.</strong> 대본 파일이 어디에 있고 그 안의 표기가 무슨 뜻인지를 적은 짧은 문서입니다.</p>
+<p>여기서 2장을 한 군데 고쳤습니다. 문서 다섯 가지는 고정된 목록이 아닙니다. 판단 기준은 그대로 두고, 제품에 따라 문서를 빼고 더합니다.</p>
+<h2>그대로 통한 것</h2>
+<p><strong>제품을 설명하는 첫 문단.</strong> 지침서 1절에 어떤 게임이고 무엇이 아닌지(연애 시뮬레이션도, 뽑기 게임도, 리듬 게임도 아니다)를 적었습니다. 작가가 정한 한계도 여기 들어갔습니다. 원본 그림과 영상과 대본 파일은 고치거나 지우지 않는다, 유료 플러그인을 쓰지 않는다, 무거운 프레임워크를 짜지 않는다. 그리고 ‘내용을 지어내지 않는다’는 규칙이 있습니다. 캐릭터 이름, 성격, 장소, 대사는 기획안이나 작가에게서만 나옵니다. 이야기가 있는 제품에서는 이 규칙이 Branchy Studio의 ‘여러 사람이 쓰는 서비스다’와 같은 자리를 차지합니다.</p>
+<p><strong>기대 결과표와 승인.</strong> 음악 반복과 조작을 보완하는 작업은 다섯 항목짜리 기대 결과표로 시작했습니다. 항목마다 확인한 현재 상태가 코드 그대로 인용돼 있고(설정 버튼은 <code>Debug.Log(&quot;Settings screen is not built yet.&quot;)</code>였습니다), 통과 기준이 적혀 있고, 작가의 승인(‘어 좋다 그대로 고’)이 날짜와 함께 남아 있습니다. 이 장에서 사용하는 측정 도구를 추가할 때도 같은 형식의 표로 승인을 받았습니다. 3장의 절차는 고칠 것 없이 그대로 쓰였습니다.</p>
+<p><strong>검수할 장면을 좁혀 주는 기록.</strong> 명령줄로 재생 위치를 바꾸는 테스트와 손으로 재생 막대를 끌어 보는 검사는 각각 다른 질문에 답합니다. 에이전트는 개발 일지의 ‘하지 않은 것’에 직접 끌어 보기, 실제 음원 듣기, 다른 화면 비율에서 보기 등 남은 검사를 구체적으로 적었습니다.</p>
+<p><strong>결함 처리 순서와 에이전트 인수인계.</strong> 음악 감상 화면의 가사 싱크는 한 에이전트(Claude)가 하다가 중단됐고, 다른 에이전트(Codex)가 이어받았습니다. 이어받은 쪽은 먼저 현재 상태를 테스트로 확인했습니다. 두 곡 모두 가사가 연결돼 있지 않았고, 재생을 멈춘 채 가사 줄의 시작 지점으로 이동하면 153줄 가운데 82줄이 이전 줄에 머물렀습니다. 시간을 비교하는 방식을 한 가지로 통일해 고친 뒤 회귀 테스트를 남겼고, 153줄을 모두 다시 확인했습니다. 5장의 화살표(재현, 수정, 옛 코드에서 실패하는 테스트, 같은 종류 전수 조사)가 그대로 지켜졌습니다. 두 에이전트가 같은 규칙을 읽을 수 있었던 것은 1장의 생성 스크립트 덕분입니다. 다만 이 인수인계에 시간이 얼마나 걸렸는지는 재지 못했습니다. 측정을 시작하기 전의 일입니다.</p>
+<h2>녹화본을 재생하고 시안과 대조하며 발견한 문제</h2>
+<p><strong>테스트가 통과해도 화면은 틀릴 수 있다.</strong> 플레이 영상을 녹화했는데 캐릭터의 움직임이 사라져 있었습니다. 녹화 중에 영상 재생기가 첫 프레임에서 멈춘 것입니다. 컴파일도 테스트도 통과한 상태였고, 발견한 것은 영상을 본 작가였습니다. 그 뒤 원본과 녹화본을 열 구간에서 비교하고, 게임 시간에 맞춰 프레임을 내보내도록 고쳤습니다. Branchy Studio에서 단위 테스트가 잡지 못한 결함을 브라우저 두 개로 찾아낸 일과 구조가 같습니다. 5장에 원칙으로 올렸습니다. 제품마다 사용자가 실제로 겪는 것을 그대로 재현하는 확인 방법이 하나는 있어야 하고, 게임에서는 그것이 눈으로 보고 귀로 듣는 일입니다.</p>
+<p><strong>작가가 준비한 장면이 빠졌습니다.</strong> 작가는 장면별 영상을 만들어 두었지만 에이전트는 에피소드 전체에 비행기 그림 한 장을 사용했습니다. 음악 감상 화면에서도 지정받지 않은 영상에서 소리와 표지를 가져왔습니다. 이 사례를 반영한 규칙 3-12에 따라 에이전트는 작업 전에 장면과 원본 파일을 대조합니다. 원본을 찾을 수 없어 임시 자료를 썼다면 그 위치와 교체할 대상을 표시합니다.</p>
+<p><strong>위치가 맞아도 그림은 달랐습니다.</strong> 에이전트는 참고 폴더에 있던 시안을 따르지 않고 퍼즐 화면을 만들었습니다. 네 차례 수정하는 동안 에이전트가 완료 판단에 쓴 근거는 좌표와 크기였습니다. 작가가 짚은 차이는 선 자체에 있었습니다. 손으로 그린 선을 단색 선으로 바꾸면 같은 자리에 놓아도 다른 그림이 됩니다. 그래서 검수 보고에는 시안과 나란히 놓은 화면과 아직 다른 부분을 함께 담습니다.</p>
+<p><strong>과거 기록과 현재 상태를 구분합니다.</strong> 첫 개발 일지에 적힌 ‘테스트가 아직 없다’는 당시의 기록입니다. 다음 에이전트는 최신 실행 결과에서 현재 테스트 수를 확인할 수 있습니다. 반면 마무리 절차에 남은 ‘테스트가 생기면’이라는 조건과 체크리스트의 웹 서비스 예시는 게임에 맞춰 정리할 항목입니다.</p>
+<p><strong>다음 검증 범위.</strong> 작은 휴대폰 화면에서의 가독성과 실제 마우스·터치 조작은 아직 확인하지 않았습니다. 게임 전용 가드도 이 시점에는 없습니다.</p>
+<h2>재기 시작한 것</h2>
+<p>2026년 12월 20일부터 인수인계와 수정 과정에 관한 네 가지 지표를 기록하고 있습니다.</p>
+<table>
+<thead>
+<tr>
+<th>지표</th>
+<th>무엇을 세는가</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>인수인계 시간</td>
+<td>담당 에이전트가 바뀐 뒤, 기존 상태와 다음 할 일을 파악하기까지 걸린 분</td>
+</tr>
+<tr>
+<td>같은 결함의 재발</td>
+<td>고친 것을 확인한 결함이 다시 재현된 횟수</td>
+</tr>
+<tr>
+<td>수정 보고 후 같은 기준으로 돌아온 작업</td>
+<td>에이전트가 수정을 보고한 뒤 검수에서 같은 기준이 다시 제기된 횟수</td>
+</tr>
+<tr>
+<td>통과까지 다시 낸 횟수</td>
+<td>처음 제출한 뒤 작가가 통과시킬 때까지 고쳐서 다시 낸 횟수</td>
+</tr>
+</tbody>
+</table>
+<p>설계에서 지킨 것이 세 가지 있습니다. 작가에게 일지를 쓰게 하지 않습니다. 커밋은 git 훅이 연결하고, 지적과 인수인계처럼 git이 알 수 없는 일은 에이전트가 작업 중에 명령 한 줄로 남깁니다. 대화 원문은 모으지 않습니다. 그리고 기록이 빠진 곳은 0이 아니라 ‘미확인’으로 남깁니다. 에이전트의 기술 검사 통과와 작가의 승인도 따로 셉니다. 작가가 통과시켰다고 말하지 않았으면 ‘대기’입니다.</p>
+<p>첫날 작업 4건 모두 기술 검사를 통과했고 검수는 대기 중이었습니다. 인수인계 시간은 기록이 없습니다. 해결한 결함 1건에서 재발은 없었고, 수정을 보고한 기준 1건에서 같은 피드백이 다시 나온 기록도 없습니다. 두 지표 모두 표본이 한 건이라 추세를 판단하려면 관찰이 더 필요합니다.</p>
+<p>한계도 분명합니다. 에이전트가 기록을 빠뜨리면 그 사건은 없는 것이 됩니다. 비교할 대조군이 없으니, 숫자가 좋아지더라도 플레이북 덕분이라고 말할 수는 없습니다. 측정 도구는 템플릿에 넣어 두었지만(<code>templates/docs/PLAYBOOK_METRICS.md</code>에 넣는 법이 있습니다) 하루 써 본 것이고, 보고서의 문구는 한국어로만 나옵니다.</p>
+<h2>지금 말할 수 있는 것과 없는 것</h2>
+<table>
+<thead>
+<tr>
+<th>질문</th>
+<th>지금의 근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>다른 기술 스택에서도 쓸 수 있나</td>
+<td>웹 서비스용으로 쓴 지침서, 문서, 마무리 절차, 생성 스크립트가 Unity 프로젝트에서 이름만 바꿔 쓰였습니다.</td>
+</tr>
+<tr>
+<td>다른 종류의 제품에서도 쓸 수 있나</td>
+<td>일하는 순서는 통했습니다. 문서 구성과 확인 방법은 바꿔야 했습니다.</td>
+</tr>
+<tr>
+<td>다른 에이전트로 넘길 수 있나</td>
+<td>한 번 넘겼고, 넘겨받은 쪽이 재현부터 시작해 작업을 끝냈습니다. 걸린 시간은 재지 못했습니다.</td>
+</tr>
+<tr>
+<td>다른 팀에서도 적용할 수 있나</td>
+<td>두 프로젝트를 같은 작가가 이끌었습니다. 다른 팀의 적용 사례가 더 필요합니다.</td>
+</tr>
+<tr>
+<td>장기적으로 비용이 줄어드나</td>
+<td>첫날 기록을 이후 월별 결과와 비교할 예정입니다.</td>
+</tr>
+</tbody>
+</table>
+<h3>이어받은 에이전트의 평가</h3>
+<p>가사 싱크 작업을 이어받은 Codex는 프로젝트 파일과 작업 기록, 테스트를 대조해 어떤 문서를 어디에 썼는지 정리했습니다.</p>
+<table>
+<thead>
+<tr>
+<th>플레이북에서 온 것</th>
+<th>그 에이전트가 쓴 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>지침서와 그 생성본(AGENTS)</td>
+<td>다른 에이전트가 하던 작업을 이어받는 데</td>
+</tr>
+<tr>
+<td>기획 요약</td>
+<td>캐릭터 설정과 기획 의도를 제 판단으로 바꾸지 않는 데</td>
+</tr>
+<tr>
+<td>아키텍처 문서</td>
+<td>씬, 오디오, 저장, 대본이 어떻게 이어져 있는지 파악하는 데</td>
+</tr>
+<tr>
+<td>개발 일지</td>
+<td>앞선 작업의 이유와 확인하지 않은 범위를 아는 데</td>
+</tr>
+<tr>
+<td>기대 결과표</td>
+<td>만들기 전에 검수 기준을 정하는 데</td>
+</tr>
+<tr>
+<td>회귀 테스트</td>
+<td>한 번 찾은 결함이 다시 나오지 않게 하는 데</td>
+</tr>
+<tr>
+<td>마무리 절차</td>
+<td>‘끝났다’의 기준을 맞추는 데</td>
+</tr>
+<tr>
+<td>작가용 체크리스트(<code>OWNER_CHECKLIST.md</code>)</td>
+<td>아직 템플릿 상태라 효용을 확인하지 못함</td>
+</tr>
+</tbody>
+</table>
+<p>사례도 셋을 들었습니다. 앞에서 적은 가사 싱크와 녹화 영상, 그리고 배경 음악 교체입니다. 음원 파일 하나만 바꿨다면 예전 곡이 계속 나왔을 텐데, 그 음원을 따로 먼저 불러오는 코드가 있었기 때문입니다. 그래서 타이틀 씬의 참조, 에피소드를 바로 실행하는 경로, 오디오 서비스, 씬을 다시 만드는 코드, 기존 테스트, 실제 반복 재생까지 함께 확인했습니다. 5장의 ‘같은 종류 전수 조사’가 그대로 쓰인 경우입니다.</p>
+<p>가사 싱크 수치와 녹화 경과는 개발 일지와 테스트 기록에서도 확인했습니다. 표에 적힌 문서별 용도는 작업을 이어받은 에이전트의 설명입니다. 인수인계 시간이 얼마나 줄었는지는 아직 측정하지 못했습니다.</p>
+<h2>다음 판에서 채울 것</h2>
+<ul>
+<li>휴대폰에서 돌린 첫 빌드와 거기서 나온 문제</li>
+<li>측정 기록이 몇 달 치 쌓인 뒤의 표</li>
+<li>게임 전용 가드가 생겼다면 그 계기가 된 결함</li>
+<li>다른 팀이 같은 템플릿으로 시작한 뒤 그대로 쓴 부분과 바꾼 부분</li>
+</ul>
+</section><section class="part" id="kmit"><h1>템플릿 · MIT</h1><p><code>templates/</code> 폴더의 모든 파일을 이어서 싣습니다. 복사할 때는 원본 파일과 함께 아래 저작권 표시와 허가 고지를 보관하세요.</p><p class="path">templates/LICENSE</p><pre><code>MIT License
+
+Copyright (c) 2026 etoile1224
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+</code></pre></section><section id="ks9" class="tpl"><p class="path">templates/CLAUDE.md · <a href="#kmit">MIT</a></p><div class="tplmd"><h1>&lt;제품 이름&gt; — 에이전트 지침서</h1>
+<blockquote>
+<p>Claude Code 용 에이전트 지침서.</p>
+</blockquote>
+&lt;!--
+이 템플릿을 쓰는 법
+1. &lt;자리표시자&gt;를 전부 채운다. 해당 없는 규칙은 지운다 — 아무도 지키지 않는 규칙이 남아 있으면 에이전트는 규칙을 골라 지켜도 된다고 배운다.
+2. 150줄 안팎을 넘기지 않는다. 이 파일은 세션마다 처음부터 끝까지 읽힌다. 한 줄 한 줄이 매번 컨텍스트를 쓴다.
+3. 여기에는 규칙과 위치 안내만 둔다. 이력은 DEVLOG, 파일 트리는 ARCHITECTURE, 단계별 절차는 skill에 둔다.
+4. 셋째 줄(&quot;&gt; Claude Code 용 에이전트 지침서.&quot;)은 그대로 둔다 — 생성 스크립트가 이 줄을 찾고, 없으면 실행을 거부한다.
+5. 고칠 때마다 실행:  node scripts/sync-agents.mjs   (AGENTS.md 재생성. 잊으면 테스트가 실패한다.)
+다 채웠으면 이 주석은 지운다.
+--&gt;
+<h2>1. 이 제품이 무엇인가</h2>
+<ul>
+<li><strong>&lt;한 문장: 누가 무엇을 하려고 쓰는가.&gt;</strong></li>
+<li><strong>제품 성격과 그에 따른 전제</strong>: &lt;예: &quot;여러 사용자가 같은 서버에 동시에 접속하는 SaaS. 기능·검토의 기본 가정은 '여러 사람이 동시에 쓴다'.&quot;&gt;</li>
+<li><strong>어디서 도는가</strong>: 운영 = &lt;호스팅 / DB / 스토리지 / 인증&gt;. 지금 이 폴더는 <strong>개발 환경일 뿐</strong>이다.</li>
+<li><strong>무엇이 아닌가</strong>: &lt;에이전트가 가장 잘못 짐작하기 쉬운 두세 가지 — 예: &quot;혼자 쓰는 로컬 도구가 아니다. 데스크톱 앱은 서버에 붙는 클라이언트이고, 그 안에 서버를 넣지 않는다.&quot;&gt;</li>
+</ul>
+<h2>2. 오너와 말하는 법</h2>
+<ul>
+<li>쉬운 말로 설명한다. 오너가 정한 제품 방향과 정책, 디자인 기준을 따른다. 구현 방식과 선택한 이유, 확인한 결과를 알린다.</li>
+<li>턴을 끝낼 때 상태를 한 줄로 밝힌다: <strong>끝남</strong> / <strong>막힘</strong>(무엇에, 오너가 해야 할 일인지) / <strong>기다림</strong>(무엇을, 끝나면 스스로 이어 가는지).</li>
+<li>결과가 요청과 다르면 먼저 차이를 인정한다. 작업 기록과 실제 코드를 확인하고, 에이전트가 놓친 부분을 수정해 검증한다. 확인되지 않은 원인을 오너에게 돌리지 않는다.</li>
+</ul>
+<h2>3. 작업 규칙</h2>
+<h3>3-1. 새 일은 문서부터</h3>
+<p>항목이 여럿인 일(리뷰 지적 묶음, 새 기능 트랙, 결함 묶음, 런칭 준비)은 <strong>코드를 만지기 전에</strong> <code>docs/YYYY-MM-DD_&lt;주제&gt;.md</code>를 만든다 — 항목, 우선순위, <code>[ ]</code> 체크박스, 기대 결과. 오너만 할 수 있는 일은 거기에 적고 <code>docs/OWNER_CHECKLIST.md</code>에도 옮긴다(오너가 보는 목록은 그 파일 하나다). 기대 결과표를 보여 주고 <strong>승인을 기다린다</strong> — 문서를 만들었다는 것이 시작해도 된다는 뜻은 아니다. 승인 뒤 우선순위대로 진행하고, 그 문서가 해당 트랙의 기준이 된다. 한 항목짜리 수정과 질문은 예외.</p>
+<h3>3-2. 문서는 읽은 코드만 설명한다</h3>
+<p>추측으로 문서를 쓰지 않는다. 소스를 열고, 실제 코드를 인용하고, 실제 이름을 쓴다. 읽지 않았으면 설명하지 않는다.</p>
+<h3>3-3. 지적은 재현한 뒤에 고친다</h3>
+<p>리뷰에서 나온 지적은 — 자기 것이든, 다른 모델 것이든, 사람 것이든 — 주장이다. 먼저 재현한다. 재현되는 것만 고치고, 옛 코드에서 실패하는 테스트를 남기고, <strong>같은 종류가 다른 곳에 더 있는지</strong> 찾아 무엇을 확인했는지 적는다.</p>
+<h3>3-4. 커밋 전 게이트</h3>
+<p><code>&lt;정적 검사 명령&gt;</code>(타입 검사기, 컴파일러, 린터 중 쓰는 것)과 <code>&lt;단위 테스트 명령&gt;</code>이 통과해야 한다. &lt;두 사용자·두 프로세스가 만나는 경로&gt;를 건드렸으면 <code>&lt;E2E 명령&gt;</code>도. &quot;내 변경과 무관한&quot; 실패도 같은 세션에서 고친다. 게이트 결과는 돌린 뒤에 적는다.</p>
+<h3>3-5. 작업 마무리</h3>
+<p><code>finish-task</code> skill을 따른다: 게이트 → DEVLOG → 바뀐 다른 문서 → 이 파일을 고쳤으면 AGENTS.md 재생성 → <code>git add &lt;파일 이름&gt;</code> → 커밋 → 푸시.</p>
+<h3>3-6. Git</h3>
+<ul>
+<li><code>git add</code>는 파일 이름을 적는다. <code>git add -A</code> · <code>git add .</code> 금지.</li>
+<li>커밋 메시지: <code>&lt;type&gt;(&lt;scope&gt;): &lt;요약&gt;</code> + 본문 2~3줄(왜, 무엇을, 어떻게 확인했는지).</li>
+<li><code>--force</code> 금지, <code>--no-verify</code> 금지, 푸시한 커밋 amend 금지. 훅이 실패하면 고쳐서 새 커밋.</li>
+<li>&lt;푸시 방침: 예: &quot;따로 말이 없으면 작업이 끝날 때마다 main에 푸시&quot; 또는 &quot;항상 브랜치에서 작업하고 PR을 연다&quot;.&gt;</li>
+</ul>
+<h3>3-7. 스키마 변경</h3>
+<p><code>db-migration</code> skill을 따른다. 순서는 고정이다: 브랜치 → 여러 번 돌려도 안전한 마이그레이션 → 개발 DB 적용 → 오너가 운영 DB 적용 → 병합 → 배포 → 라이브 확인. 운영 DB에 스키마를 자동으로 밀어 넣지 않는다.</p>
+<h3>3-8. 화면에 보이는 문구</h3>
+<p>&lt;번역하는 제품이면:&gt; 사용자에게 보이는 문구는 전부 <code>&lt;번역 함수&gt;</code>를 거치고, 같은 작업 안에서 &lt;N&gt;개 언어 모두에 넣는다. <code>i18n-copy</code> skill을 따른다. &lt;아니면 이 규칙과 5절의 <code>i18n-copy</code> 줄을 지운다.&gt;</p>
+<h3>3-9. 오너만 할 수 있는 일</h3>
+<p>비밀값, 운영 SQL, 대시보드, DNS, 결제. 클릭 순서로 적는다: 어느 사이트 → 어느 메뉴 → 어느 칸 → 값이 어떻게 생겼는지(길이·앞 글자) → 성공하면 무엇이 보이는지. 비밀값을 채팅에 붙여 달라고 하지 않는다. 오너 단계가 실패했을 때 &quot;값이 틀렸다&quot;고 단정하지 않는다 — 그 값은 볼 수 없다. 오너가 자기 컴퓨터에서 돌릴 수 있고 비밀값을 찍지 않는 확인 방법을 준다(<code>node scripts/check-secret-shape.mjs</code>).</p>
+<h3>3-10. 디자인 방향 검토</h3>
+<p>시안이 있으면 3-12를 따른다. 방향을 정하는 단계라면 구현 전에 배치나 조작 방식이 다른 안을 제시하고 각각의 장단점을 설명한다.</p>
+<h3>3-11. 다른 사람의 데이터</h3>
+<p>&lt;여러 사람이 쓰는 제품이면:&gt; 사용자 데이터를 읽고 쓰는 모든 경로는 그것을 볼 수 있는 사람으로 제한하고, 그 확인은 화면이 아니라 서버에서 한다. 새 라우트·쿼리·백그라운드 작업은 누가 부를 수 있는지를 밝히고, 두 번째 사용자가 거절당하는 테스트와 함께 들어간다. 삭제·내보내기·공유도 똑같이 확인한다. 한 사용자에게서 다른 사용자로 넘어가는 일인지 확실하지 않으면 멈추고 묻는다. &lt;혼자 쓰는 제품이면 이 규칙을 지운다.&gt;</p>
+<h3>3-12. 오너가 준 자료</h3>
+<p>&lt;오너가 그림·영상·음원·대본·화면 시안을 만들어 주는 제품이면:&gt; 오너가 준 자료를 쓴다. 비슷해 보이는 다른 것으로 대신 고르지 않는다. 원본 파일은 고치거나 지우지 않고, 바꿔야 하면 따로 둔 폴더에 새 파일로 만든다. 필요한 자료가 없으면 임시로 채우되, 임시라고 표시하고 <code>docs/ASSETS.md</code>에 적고 오너에게 알린다. 화면을 만들기 전에 그 화면의 시안이 있는지부터 찾는다. 시안이 있는 화면은 &quot;맞췄다&quot;고 보고하지 않고, 아직 다른 점을 나열한다. 내용(이름, 설정, 대사)은 <code>docs/DESIGN_BRIEF.md</code>나 오너에게서만 나온다. &lt;해당 없으면 이 규칙과 7절의 두 줄을 지운다.&gt;</p>
+<h3>3-13. 눈·귀·손으로 확인하는 일</h3>
+<p>게이트가 통과해도 화면과 소리는 틀릴 수 있다. 보이는 것과 들리는 것이 바뀌는 작업은 실제로 실행해서 캡처나 녹화를 남긴다. 사람이 보지 않았거나 듣지 않았거나 손으로 조작해 보지 않은 것은 DEVLOG의 &quot;하지 않은 것&quot;에 그대로 적는다 — &quot;눈으로 보지 않음&quot;, &quot;들어 보지 않음&quot;, &quot;실제 마우스·터치로 하지 않음&quot;. 확인하지 못한 것을 확인한 것처럼 쓰지 않는다.</p>
+<h2>4. 불변식</h2>
+&lt;!-- 한 줄에 하나: 규칙, 날짜, 무슨 일이 있었는지. 결함이 규칙을 드러낼 때마다 한 줄 늘린다. 가드 테스트가 생기면 그 테스트를 가리키도록 바꾼다. --&gt;
+<table>
+<thead>
+<tr>
+<th>불변식</th>
+<th>언제부터</th>
+<th>왜 (무슨 일이 있었나)</th>
+<th>무엇이 지키는가</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&lt;예: UPDATE/DELETE에는 WHERE가 있다&gt;</td>
+<td>&lt;날짜&gt;</td>
+<td>&lt;한 문장&gt;</td>
+<td>&lt;테스트 파일, 또는 &quot;검토로만&quot;&gt;</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>5. Skill (<code>.claude/skills/</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>언제</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>finish-task</code></td>
+<td>작업을 끝냈다고 말하기 직전</td>
+<td>게이트, 갱신할 문서, 커밋 형식</td>
+</tr>
+<tr>
+<td><code>db-migration</code></td>
+<td>스키마를 바꿀 때</td>
+<td>고정된 순서와 금지된 지름길</td>
+</tr>
+<tr>
+<td><code>i18n-copy</code></td>
+<td>화면에 보이는 문구를 넣거나 고칠 때</td>
+<td>언어별 절차와 문체 규칙</td>
+</tr>
+</tbody>
+</table>
+<p>같은 절차를 두 번 설명했으면 skill로 만든다. 원칙은 여기에, 순서는 거기에.</p>
+<h2>6. 명령</h2>
+<table>
+<thead>
+<tr>
+<th>목적</th>
+<th>명령</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>개발 서버</td>
+<td><code>&lt;…&gt;</code></td>
+</tr>
+<tr>
+<td>정적 검사 (타입 검사 / 컴파일 / 린트)</td>
+<td><code>&lt;…&gt;</code></td>
+</tr>
+<tr>
+<td>단위 테스트</td>
+<td><code>&lt;…&gt;</code></td>
+</tr>
+<tr>
+<td>E2E 테스트</td>
+<td><code>&lt;…&gt;</code></td>
+</tr>
+<tr>
+<td>운영 빌드</td>
+<td><code>&lt;…&gt;</code></td>
+</tr>
+<tr>
+<td>AGENTS.md 재생성</td>
+<td><code>node scripts/sync-agents.mjs</code> (<code>--check</code>는 검사만)</td>
+</tr>
+</tbody>
+</table>
+<h2>7. 무엇이 어디에 있는가</h2>
+<table>
+<thead>
+<tr>
+<th>궁금한 것</th>
+<th>문서</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>무엇을 만드는가 (기획)</td>
+<td><code>docs/DESIGN_BRIEF.md</code></td>
+</tr>
+<tr>
+<td>어떤 그림·영상·음원이 어디에 있나</td>
+<td><code>docs/ASSETS.md</code></td>
+</tr>
+<tr>
+<td>시스템이 어떻게 생겼나</td>
+<td><code>docs/ARCHITECTURE.md</code></td>
+</tr>
+<tr>
+<td>어느 화면이 어느 엔드포인트·테이블과 이어지나</td>
+<td><code>docs/FULLSTACK_TABLE.md</code></td>
+</tr>
+<tr>
+<td>무엇이 언제 왜 바뀌었나</td>
+<td><code>docs/DEVLOG.md</code></td>
+</tr>
+<tr>
+<td>어떤 외부 서비스에 기대고 있나</td>
+<td><code>docs/SERVICES.md</code></td>
+</tr>
+<tr>
+<td>고장 나면 무엇을 하나</td>
+<td><code>docs/DISASTER_RECOVERY.md</code></td>
+</tr>
+<tr>
+<td>오너가 아직 할 일은</td>
+<td><code>docs/OWNER_CHECKLIST.md</code></td>
+</tr>
+<tr>
+<td>지금 진행 중인 일은</td>
+<td>가장 최근의 <code>docs/YYYY-MM-DD_*.md</code></td>
+</tr>
+</tbody>
+</table>
+</div></section><section id="ks10" class="tpl"><p class="path">templates/memory/feedback-template.md · <a href="#kmit">MIT</a></p><div class="tplmd"><hr />
+<h2>name: &lt;짧은-영문-이름&gt;
+description: &lt;한 줄 — 무엇을 다르게 할지. 다음 세션이 이 메모가 지금 일에 해당하는지 판단할 수 있게 쓴다&gt;
+type: feedback   # user | feedback | project | reference</h2>
+<p>&lt;규칙을 한두 문장으로. 무엇이 잘못됐는지가 아니라 무엇을 할지를 쓴다.&gt;</p>
+<p><strong>Why:</strong> &lt;무슨 일이 있었는지. 날짜와, 있다면 오너가 한 말 그대로. 일반 원칙보다 실제 사건 하나가 낫다.&gt;</p>
+<p><strong>How to apply:</strong> &lt;이 규칙이 적용되는 때 — 어떤 종류의 일, 어떤 파일, 작업의 어느 시점.&gt;</p>
+&lt;!--
+메모리 파일 규칙
+- 파일 하나에 사실 하나. 같은 폴더의 색인 파일(`MEMORY.md`)에 한 줄을 더해 가리킨다. Claude Code 에서는 `~/.claude/projects/&lt;프로젝트&gt;/memory/`가 그 폴더다. 다른 에이전트를 쓰면 저장소 안에 `memory/` 폴더를 두고 지침서에 그 위치를 적는다.
+- 다음 세션의 행동을 바꿀 것만 남긴다: 지적, 확인된 방식, 변하지 않는 선호, 외부 자료의 위치.
+- 저장소에 이미 있는 것(코드 구조, 지난 수정, 커밋 이력)은 남기지 않는다.
+- 상태(&quot;오늘 X를 끝냄&quot;)는 남기지 않는다. 결정(&quot;X는 끝난 일 — 다시 꺼내지 않는다&quot;)을 남긴다.
+- 확인한 결정과 적용 범위를 기록한다. 예를 들어 퍼즐 화면에 쓸 시안이 정해졌다면 파일 위치와 비교 기준을 남긴다. 작업자의 능력이나 의도는 추측하지 않는다.
+- 규칙이 틀린 것으로 드러나면 파일을 지운다. 낡은 규칙은 규칙이 없는 것보다 나쁘다.
+--&gt;
+</div></section><section id="ks11" class="tpl"><p class="path">templates/docs/DEVLOG.md · <a href="#kmit">MIT</a></p><div class="tplmd"><h1>개발 일지</h1>
+<blockquote>
+<p>뒤에 덧붙이기만 한다. 끝난 작업 하나에 항목 하나. 에이전트가 마무리 절차(<code>finish-task</code> skill)의 일부로 쓴다. 최신이 맨 아래.
+이것이 에이전트의 &quot;왜&quot;에 대한 장기 기억이다. Git은 무엇이 바뀌었는지를 남기고, 일지는 무엇을 결정했고 무엇을 쟀는지를 남긴다.</p>
+</blockquote>
+<h2>YYYY-MM-DD — &lt;커밋 제목 그대로&gt;</h2>
+<ul>
+<li><strong>왜</strong>: &lt;요청이나 결함을 한 문장으로 — 오너의 말이 범위를 정했으면 그대로 인용&gt;</li>
+<li><strong>무엇을</strong>: &lt;건드린 파일을 묶어서. 기억할 만한 설계 결정 하나&gt;</li>
+<li><strong>확인</strong>: &lt;게이트 결과를 숫자로 — &quot;정적 검사 오류 0 · 단위 412 통과 · E2E 18 통과(2 건너뜀: 이유)&quot;. 게이트를 돌린 뒤에 쓴다. 돌리기 전에 쓰지 않는다.&gt;</li>
+<li><strong>하지 않은 것 / 뒤로 미룬 것</strong>: &lt;일부러 뺀 것과 누가 결정할지&gt;</li>
+<li><strong>커밋</strong>: <code>&lt;해시&gt;</code></li>
+</ul>
+&lt;!--
+규칙
+- &quot;확인&quot;의 숫자는 이 세션에서 명령이 찍은 숫자다.
+- &quot;하지 않은 것&quot;은 생략할 수 없다. 뺀 것이 없는 항목은 대개 살펴보지 않은 항목이다.
+- 눈으로 보거나 귀로 듣거나 손으로 조작해야 알 수 있는 것을 그렇게 확인하지 못했으면, &quot;하지 않은 것&quot;에 그대로 적는다(&quot;들어 보지 않음&quot;, &quot;실제 마우스로 끌어 보지 않음&quot;). 오너는 이 줄을 보고 직접 볼 곳을 정한다.
+- 작업이 규칙을 바꿨으면 어느 규칙인지 적고 CLAUDE.md의 그 줄을 가리킨다.
+- 두 언어로 쓴다면 파일을 둘로 나누고(DEVLOG_EN.md / DEVLOG_KOR.md) 같은 커밋에서 둘 다 쓴다. &quot;나중에 번역&quot;하는 쪽은 반드시 뒤처진다.
+--&gt;
+</div></section><section id="ks12" class="tpl"><p class="path">templates/docs/OWNER_CHECKLIST.md · <a href="#kmit">MIT</a></p><div class="tplmd"><h1>오너 체크리스트</h1>
+<blockquote>
+<p>오너가 손으로 해야 하는 일의 유일한 목록. 다른 문서는 여기를 가리키고, 따로 목록을 두지 않는다. 코드 변경이 필요한 항목은 없다 — 대시보드, 환경변수, 결정.</p>
+</blockquote>
+<h2>A. &lt;다음 마일스톤&gt; 전에, 순서대로</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>항목</th>
+<th>어디서 (사이트 → 메뉴 → 칸)</th>
+<th>값이 어떻게 생겼나</th>
+<th>완료 확인</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>&lt;환경변수 <code>X</code> 넣기&gt;</td>
+<td>&lt;호스팅 → 프로젝트 → Variables → New&gt;</td>
+<td>&lt;ISO 날짜, Z로 끝남&gt;</td>
+<td>&lt;<code>curl &lt;주소&gt;</code>에 <code>…</code>가 보임&gt;</td>
+<td>⏳</td>
+</tr>
+<tr>
+<td>2</td>
+<td>&lt;토큰 교체&gt;</td>
+<td>&lt;서비스 → API Tokens → Create → 범위 &quot;…&quot;&gt;</td>
+<td>&lt;40자, <code>abc_</code>로 시작&gt;</td>
+<td>&lt;워크플로 실행이 초록&gt;</td>
+<td>⏳</td>
+</tr>
+</tbody>
+</table>
+<h2>B. 그 뒤 곧</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>항목</th>
+<th>메모</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>C. 기다리는 결정</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>질문</th>
+<th>선택지</th>
+<th>무엇이 막혀 있나</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+&lt;!--
+규칙
+- 줄마다 오너가 에이전트에게 묻지 않고 확인할 수 있는 &quot;완료 확인&quot;이 있다.
+- &quot;값이 어떻게 생겼나&quot;는 모양이다 — 길이, 앞 글자, 형식. 값 자체는 적지 않는다.
+- 단계가 실패했을 때 에이전트는 어느 값이 틀렸는지 짐작하지 않는다. 비밀값이 아니라 지문을 찍는 확인 방법을 오너에게 준다(`scripts/check-secret-shape.mjs`).
+- 끝난 줄은 ✅ 와 날짜. 마일스톤이 끝날 때까지 지우지 않는다.
+--&gt;
+</div></section><section id="ks13" class="tpl"><p class="path">templates/docs/ARCHITECTURE.md · <a href="#kmit">MIT</a></p><div class="tplmd"><h1>아키텍처</h1>
+<blockquote>
+<p>에이전트가 무엇이든 건드리기 전에 읽는 지도. 모듈, 외부에서 부르는 인터페이스, 데이터 테이블, 메시지 타입, 여러 곳이 함께 쓰는 상태를 더하거나 빼거나 옮기는 변경과 같은 커밋에서 고친다. 구조가 그대로인 버그 수정과 문구 변경은 이 파일을 건드리지 않는다.
+규칙: 여기 있는 모든 줄은 그것이 설명하는 코드를 열어 본 뒤에 쓴 것이다.
+1절부터 4절까지는 코드에서 목록을 생성하고 설명을 덧붙인다. 5절부터 7절까지는 설계 의도와 판단 근거를 직접 적는다.
+아래 절 구성은 화면, 서버, DB가 있는 제품에 맞춘 것이다. 내 제품에 없는 절은 이름을 바꾸거나 지운다(명령줄 도구에는 4절이 없고, 라이브러리에는 3절이 없다).</p>
+</blockquote>
+<h2>0. 전체 개요</h2>
+<p>&lt;열 줄 이내: 사용자가 만지는 것 → 요청을 처리하는 것 → 데이터를 두는 곳 → 외부 서비스. 글자로 그린 작은 그림이면 충분하다.&gt;</p>
+<h2>1. 데이터 모델 (<code>&lt;스키마 또는 데이터 정의 파일 경로&gt;</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>테이블 / 컬렉션 / 파일</th>
+<th>용도</th>
+<th>주요 필드</th>
+<th>메모 (에이전트가 짐작하지 못할 제약)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>2. 인터페이스 (<code>&lt;경로&gt;</code>)</h2>
+<p>&lt;바깥에서 부르는 것 전부: HTTP 라우트, 명령, 공개 함수, 큐 소비자. 한 줄에 하나.&gt;</p>
+<table>
+<thead>
+<tr>
+<th>인터페이스 (예: 메서드 + 경로, 또는 명령)</th>
+<th>누가 부를 수 있나</th>
+<th>처리 파일</th>
+<th>읽는 것 / 쓰는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>3. 실시간 · 백그라운드 (<code>&lt;경로&gt;</code>)</h2>
+<p>&lt;메시지 타입, 작업 이름, 주기. 한 줄에 하나.&gt;</p>
+<h2>4. 화면 구조 (<code>&lt;경로&gt;</code>)</h2>
+<p>&lt;화면과 그 안의 주요 부분을 두 단계까지. 각 상태를 어느 파일이 갖는지 적는다.&gt;</p>
+<h2>5. 상태와 데이터 흐름</h2>
+<p>&lt;데이터 종류마다 기준이 되는 사본이 어디에 있는지, 화면의 임시 상태는 어디에 있는지, 무엇이 바뀌면 무엇을 새로 불러오는지.&gt;</p>
+<h2>6. 여러 곳에 걸친 시스템</h2>
+<p>&lt;로그인, 권한, 번역, 기능 게이트, 요청 제한. 각각 기준이 되는 파일 하나.&gt;</p>
+<h2>7. 틀려 보이지만 의도한 것</h2>
+<table>
+<thead>
+<tr>
+<th>무엇</th>
+<th>왜 그대로 두는가</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+&lt;!-- 7절이 가장 많은 시간을 아껴 준다. 에이전트가 의도된 것을 &quot;고치자&quot;고 할 때마다 여기에 한 줄 늘린다. --&gt;
+</div></section><section id="ks14" class="tpl"><p class="path">templates/docs/FULLSTACK_TABLE.md · <a href="#kmit">MIT</a></p><div class="tplmd"><h1>풀스택 표</h1>
+<blockquote>
+<p>기능 하나에 한 줄, 그 기능이 거치는 층마다 한 칸. 기능을 더하거나 바꾸면 같은 커밋에서 그 줄도 바꾼다.
+쓰임: 기능을 고치기 전에 그 줄을 찾는다. 변경이 닿아야 하는 층이 전부 적혀 있다.
+아래 칸 구성은 화면, 서버, DB, 실시간 갱신이 있는 제품을 예로 든 것이다. 칸 이름은 내 제품에 실제로 있는 층으로 바꾸고, 없는 층은 지운다.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>영역</th>
+<th>기능</th>
+<th>화면 (UI 파일 / 상태 모듈)</th>
+<th>서버 (엔드포인트 또는 처리 함수)</th>
+<th>데이터 (테이블.필드)</th>
+<th>실시간 (메시지 타입)</th>
+<th>게이트 (요금제 / 역할)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&lt;편집기&gt;</td>
+<td>&lt;행 드래그 순서 변경&gt;</td>
+<td><code>&lt;UI 파일&gt;</code> <code>&lt;상태 모듈&gt;</code></td>
+<td><code>&lt;엔드포인트 또는 처리 함수&gt;</code></td>
+<td><code>&lt;테이블.필드&gt;</code></td>
+<td><code>&lt;메시지&gt;</code></td>
+<td>&lt;편집자 이상&gt;</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+&lt;!-- 빈 칸이 있는 기능은 한 층에만 있는 기능이거나(그렇다고 적는다) 한 층이 빠진 것이다(어느 층인지 찾는다). --&gt;
+</div></section><section id="ks15" class="tpl"><p class="path">templates/docs/SERVICES.md · <a href="#kmit">MIT</a></p><div class="tplmd"><h1>외부 서비스</h1>
+<blockquote>
+<p>제품이 기대고 있는 바깥 서비스 전부와, 왜 쓰는지, 끊기면 무엇이 멈추는지. 서비스를 더하거나 뺄 때 <code>.env.example</code>과 보안 허용 목록(CSP · CORS를 두고 있다면)과 함께 고친다.</p>
+</blockquote>
+<h2>0. 한눈에 보기</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>서비스</th>
+<th>역할</th>
+<th>끊기면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>&lt;호스팅&gt;</td>
+<td>앱 서버</td>
+<td>사이트 전체</td>
+</tr>
+<tr>
+<td>2</td>
+<td>&lt;DB&gt;</td>
+<td>저장되는 모든 데이터</td>
+<td>로그인 뒤 전부</td>
+</tr>
+<tr>
+<td>3</td>
+<td>&lt;인증&gt;</td>
+<td>로그인, 세션</td>
+<td>아무도 로그인 못 함</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>1. &lt;서비스 이름&gt;</h2>
+<ul>
+<li><strong>무엇에 쓰나</strong>: &lt;한 문장&gt;</li>
+<li><strong>저장소 안의 설정</strong>: &lt;파일&gt;</li>
+<li><strong>환경변수</strong>: &lt;이름만 — 값은 절대 적지 않는다&gt;</li>
+<li><strong>기대고 있는 코드</strong>: &lt;파일&gt;</li>
+<li><strong>오너만 할 수 있는 대시보드 작업</strong>: &lt;목록&gt;</li>
+<li><strong>운영 메모</strong>: &lt;한도, 과금 방식, 한 번 당황했던 일&gt;</li>
+</ul>
+&lt;!-- 서비스마다 1절을 반복한다. 변수는 이름만. 값이 이 파일에 한 번이라도 들어가면 그 값은 교체한다. --&gt;
+</div></section><section id="ks16" class="tpl"><p class="path">templates/docs/DISASTER_RECOVERY.md · <a href="#kmit">MIT</a></p><div class="tplmd"><h1>장애 복구 절차서</h1>
+<blockquote>
+<p>새벽 3시에, 침착하지 않은 사람이 따라 할 수 있게 쓴다. 명령은 그대로 복사해 붙이면 되는 형태로. 절마다 성공했는지 확인하는 방법을 적는다.</p>
+</blockquote>
+<h2>1. 목표</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>목표</th>
+<th>근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>복구에 걸리는 시간(RTO)</td>
+<td>&lt;…&gt;</td>
+<td>&lt;…&gt;</td>
+</tr>
+<tr>
+<td>잃어도 되는 데이터의 범위(RPO)</td>
+<td>&lt;…&gt;</td>
+<td>&lt;백업 주기&gt;</td>
+</tr>
+</tbody>
+</table>
+<h2>2. 인프라 지도</h2>
+<p>&lt;어느 서비스가 무엇을 갖고 있는지. SERVICES.md를 가리킨다.&gt;</p>
+<h2>3. DB 복구</h2>
+<ol>
+<li>&lt;쓰기를 멈춘다 — 방법.&gt;</li>
+<li>&lt;새 브랜치/인스턴스로 복원한다 — 정확한 순서.&gt;</li>
+<li>&lt;중요한 테이블의 행 수를 확인한다 — 쿼리.&gt;</li>
+<li>&lt;앱을 새 DB로 돌린다 — 어느 변수.&gt;</li>
+<li><strong>확인</strong>: &lt;무엇이 보여야 하는지.&gt;</li>
+</ol>
+<h2>4. 잘못된 배포</h2>
+<p>&lt;되돌리는 순서. 주의: 배포에 스키마 변경이 들어 있었다면 코드만 되돌려서는 부족하다 — 무엇이 더 필요한지 적는다.&gt;</p>
+<h2>5. 업로드 파일 손실</h2>
+<p>&lt;…&gt;</p>
+<h2>6. 인증 서비스 장애</h2>
+<p>&lt;…&gt;</p>
+<h2>7. 결제 불일치 (결제사는 X라고 하는데 우리 DB는 Y)</h2>
+<p>&lt;…&gt;</p>
+<h2>8. 사후 분석에 감사 로그 쓰기</h2>
+<p>&lt;…&gt;</p>
+<h2>9. 안전한 마이그레이션</h2>
+<p>&lt;<code>db-migration</code> skill을 가리킨다.&gt;</p>
+<h2>10. 연락 순서</h2>
+<p>&lt;…&gt;</p>
+<h2>11. 사고 기록</h2>
+<h3>YYYY-MM-DD — &lt;무슨 일이 있었나&gt;</h3>
+<ul>
+<li><strong>영향</strong>: &lt;누가, 얼마나 오래, 무엇을 잃었나&gt;</li>
+<li><strong>원인</strong>: &lt;&quot;사람의 실수&quot;가 아니라 실제로 일어난 과정&gt;</li>
+<li><strong>다시 일어나지 않게 바꾼 것</strong>: &lt;가드, 규칙, 도구 — 파일 이름과 함께&gt;</li>
+</ul>
+<h2>12. 리허설</h2>
+<table>
+<thead>
+<tr>
+<th>날짜</th>
+<th>무엇을 연습했나</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+&lt;!-- 이 문서에서 가장 중요한 것은 11절이다. &quot;바꾼 것&quot;이 없는 사고는 다시 일어난다. --&gt;
+</div></section><section id="ks17" class="tpl"><p class="path">templates/docs/ROADMAP_TEMPLATE.md · <a href="#kmit">MIT</a></p><div class="tplmd"><h1>YYYY-MM-DD &lt;주제&gt;</h1>
+<blockquote>
+<p><strong>계기</strong>: &lt;오너의 요청 그대로, 또는 이 일을 시작하게 한 사건&gt;
+<strong>기준 문서</strong>: 이 트랙에 관해서는 이 문서가 기준이다.
+<strong>상태</strong>: 제안 — <em>오너가 1절의 표를 승인하기 전에는 시작하지 않는다</em></p>
+</blockquote>
+<h2>0. 범위</h2>
+<ul>
+<li><strong>한다</strong>: &lt;…&gt;</li>
+<li><strong>하지 않는다 (이유)</strong>: &lt;… — 하지 않을 일을 적어 두면 어쩌다 하게 되는 일이 없다&gt;</li>
+</ul>
+<h2>1. 기대 결과 — 코드를 만지기 전에 승인받는다</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>항목</th>
+<th>수정 전 (잰 값)</th>
+<th>사용자가 느끼는 기대 결과</th>
+<th>달성 기준 (숫자 · 테스트 · 재현 절차)</th>
+<th>우선순위</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>P0</td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td></td>
+<td>&lt;내부 작업이면 &quot;체감 변화 없음&quot;이라고 쓰고, 무엇을 막는지·무엇이 쉬워지는지 적는다&gt;</td>
+<td></td>
+<td>P1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>오너 승인</strong>: [ ] &lt;날짜&gt; 승인 — &quot;&lt;오너의 말&gt;&quot;</p>
+<h2>2. 단계</h2>
+<ul>
+<li><input type="checkbox" disabled="" /> 1. &lt;…&gt;</li>
+<li><input type="checkbox" disabled="" /> 2. &lt;…&gt;</li>
+<li><input type="checkbox" disabled="" /> 단계마다 게이트: <code>&lt;정적 검사&gt;</code> · <code>&lt;단위&gt;</code> · <code>&lt;공유 경로를 건드렸으면 E2E&gt;</code></li>
+</ul>
+<h2>3. 결과 — 끝난 뒤 채운다 (1절과 번호로 맞춘다)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>실제 결과</th>
+<th>근거 (측정값 · 테스트 이름 · 화면 캡처 · 커밋)</th>
+<th>판정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td></td>
+<td>달성 / 부분 달성 / 목표 미달 / <strong>미검증</strong></td>
+</tr>
+</tbody>
+</table>
+&lt;!-- &quot;구현 완료&quot;는 판정이 아니다. 기준을 재지 않았으면 &quot;미검증&quot;이다. 쟀는데 못 미쳤으면 &quot;목표 미달&quot;이고 숫자를 적는다. --&gt;
+<h2>4. 오너만 할 수 있는 일</h2>
+<blockquote>
+<p>이 트랙에서 새로 생긴 오너 단계. 줄마다 <code>docs/OWNER_CHECKLIST.md</code>에 옮긴다 — 오너는 그 파일을 보고 일한다. 이 절은 그 단계가 어디서 나왔는지를 남긴다.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>단계</th>
+<th>어디서</th>
+<th>완료 확인</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>5. 진행 기록</h2>
+<ul>
+<li>YYYY-MM-DD: &lt;무슨 일이 있었나, 커밋 해시&gt;</li>
+</ul>
+</div></section><section id="ks18" class="tpl"><p class="path">templates/docs/REVIEW_RESPONSE_TEMPLATE.md · <a href="#kmit">MIT</a></p><div class="tplmd"><h1>YYYY-MM-DD &lt;리뷰 이름&gt; 대응</h1>
+<blockquote>
+<p><strong>출처</strong>: &lt;누가 또는 어느 모델이, 어느 커밋을 읽고 낸 리뷰인가&gt;
+<strong>원칙</strong>: 지적은 주장이다. 코드로 재현한 뒤에 고친다. 고친 것은 옛 코드에서 실패하는 테스트를 남긴다.</p>
+</blockquote>
+<h2>0. 순서</h2>
+<ol>
+<li><strong>재현되는 것을 고친다</strong> — 데이터가 망가지거나 기능이 죽는 것부터.</li>
+<li><strong>같은 종류를 전부 찾는다</strong> — 지적은 한 곳을 가리키지만 결함은 종류다. 해당하는 곳을 전부 찾는다.</li>
+<li><strong>남길 것을 정한다</strong> — 어떤 지적은 선택의 문제다. 선택지를 붙여 오너에게 넘긴다.</li>
+<li><strong>운영에서 확인한다</strong> — 이미 생긴 피해가 있는지 읽기 전용으로.</li>
+</ol>
+<h2>1. 지적</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>지적 (리뷰어의 말, 짧게)</th>
+<th>재현됐나? 어떻게</th>
+<th>수정</th>
+<th>옛 코드에서 실패하는 테스트</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td></td>
+<td>됨 — &lt;명령 또는 절차&gt;</td>
+<td></td>
+<td><code>&lt;테스트 파일&gt;</code></td>
+<td>[ ]</td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td><strong>안 됨</strong> — &lt;무엇을 돌렸고 실제로 무엇이 나왔나&gt;</td>
+<td>없음</td>
+<td>—</td>
+<td>종결</td>
+</tr>
+</tbody>
+</table>
+&lt;!-- 재현되지 않은 항목도 확인한 환경과 결과를 남긴다. 조건이 달라지면 이 기록을 바탕으로 다시 확인할 수 있다. --&gt;
+<h2>2. 같은 종류 전수 조사</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>결함의 종류 (어느 지적에서)</th>
+<th>어떻게 찾았나</th>
+<th>결과</th>
+<th>상시 가드</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S-1</td>
+<td></td>
+<td>&lt;텍스트 검색 / 구문 트리 검사 / 파일 N개 읽기&gt;</td>
+<td>&lt;N곳 확인, M곳 수정&gt;</td>
+<td><code>&lt;테스트&gt;</code> 또는 &quot;없음 — 검토로만&quot;</td>
+</tr>
+</tbody>
+</table>
+<h2>3. 그대로 둔 것 — 오너 결정</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>항목</th>
+<th>선택지</th>
+<th>각각의 비용</th>
+<th>결정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>4. 운영 읽기 전용 확인</h2>
+<pre><code class="language-sql">-- &lt;이 쿼리가 무엇을 찾는지, &quot;0행&quot;이 무슨 뜻인지&gt;
+</code></pre>
+<h2>5. 게이트 결과 (돌린 뒤에 적는다)</h2>
+<ul>
+<li>정적 검사: · 단위: · E2E:</li>
+</ul>
+</div></section><section id="ks19" class="tpl"><p class="path">templates/docs/DESIGN_BRIEF.md · <a href="#kmit">MIT</a></p><div class="tplmd"><h1>&lt;제품 이름&gt; — 기획 요약</h1>
+<blockquote>
+<p>출처: &lt;오너가 준 기획 문서의 이름, 쪽수, 읽은 날짜, 원본이 있는 곳&gt;.
+원본이 검색하거나 복사할 수 없는 형태(그림으로 된 PDF, 슬라이드, 손그림)라면 이 문서가 그 내용을 글로 옮긴 사본이다.
+규칙: 여기에는 원본에 <strong>적혀 있는 것만</strong> 적는다. 원본에 없는 것은 맨 아래 표에 질문으로 남기고, 오너가 정하기 전에는 가정하지 않는다.</p>
+</blockquote>
+<h2>한 줄</h2>
+<p>&lt;원본의 한 줄 소개를 그대로.&gt;</p>
+<h2>개요</h2>
+<ul>
+<li>&lt;누가, 무엇을, 어디서 — 원본의 문장을 옮긴다. 다듬지 않는다.&gt;</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>종류</td>
+<td>&lt;…&gt;</td>
+</tr>
+<tr>
+<td>어디에 내놓나</td>
+<td>&lt;…&gt;</td>
+</tr>
+<tr>
+<td>어떻게 파나</td>
+<td>&lt;…&gt;</td>
+</tr>
+<tr>
+<td>지금 단계</td>
+<td>&lt;…&gt;</td>
+</tr>
+</tbody>
+</table>
+<h2>&lt;원본의 절 제목 그대로&gt;</h2>
+<p>&lt;등장인물, 화면, 흐름, 규칙 — 원본이 말한 만큼만. 이름과 순서는 원본과 글자까지 같게.&gt;</p>
+<h2>첫 빌드</h2>
+<p>&lt;원본이나 오너가 정한 첫 빌드의 범위. 누가 언제 정했는지 함께.&gt;</p>
+<h2>원본에 없는 것 (오너가 정할 것 — 정하기 전에는 가정하지 않는다)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>질문</th>
+<th>왜 필요한가</th>
+<th>결정 (날짜)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>&lt;예: 화면 방향은 가로인가 세로인가&gt;</td>
+<td>&lt;첫 화면의 구성이 달라진다&gt;</td>
+<td>&lt;비어 있으면 미정&gt;</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+&lt;!--
+규칙
+- 에이전트가 채운 것이 아니라 원본을 옮긴 것이다. 옮기면서 좋아 보이는 것을 더하지 않는다.
+- 오너가 질문에 답하면 지우지 말고 &quot;결정&quot; 칸에 날짜와 함께 적는다. 같은 줄에 뒤따르는 질문이 생기면 이어서 적는다.
+- 원본이 바뀌면 이 문서도 같은 날 고치고, 맨 위의 읽은 날짜를 바꾼다.
+- 지침서 1절은 이 문서를 가리키기만 한다. 같은 내용을 두 군데에 적지 않는다.
+--&gt;
+</div></section><section id="ks20" class="tpl"><p class="path">templates/docs/ASSETS.md · <a href="#kmit">MIT</a></p><div class="tplmd"><h1>에셋 목록 — 원본이 있는 곳과 상태</h1>
+<blockquote>
+<p>원본 위치: &lt;오너의 폴더나 드라이브. 오너가 알려 준 말을 날짜와 함께 인용&gt;.
+이 목록은 &lt;날짜&gt;에 그 폴더를 직접 열어 본 결과다. &lt;무엇을 어떻게 확인했는지 — 예: &quot;그림은 전부 열어 봤다. 영상은 가운데 한 장면씩 봤다. 음원은 듣지 못했다(길이와 파일 이름만 확인).&quot;&gt;
+아래에 없는 파일은 이 제품의 에셋으로 취급하지 않는다.</p>
+</blockquote>
+<h2>0. 프로젝트 안의 자리</h2>
+<pre><code>&lt;Assets/…&gt;
+├── &lt;Art/…&gt;          &lt;무엇이 몇 개&gt;
+├── &lt;Animations/…&gt;   &lt;…&gt;
+├── &lt;Audio/…&gt;        &lt;…&gt;
+├── &lt;References/&gt;    화면 시안 — 참고용, 화면에 직접 쓰지 않는다
+└── &lt;Derived/&gt;       원본에서 만들어 낸 파일. 원본은 고치지 않는다
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>프로젝트 안의 이름</th>
+<th>원본 이름</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;Backgrounds/BG_….png&gt;</code></td>
+<td><code>&lt;원본 파일 이름 그대로&gt;</code></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>1. &lt;종류 — 예: 캐릭터 표정&gt;</h2>
+<p>&lt;공통 규격: 크기, 길이, 배경.&gt;</p>
+<table>
+<thead>
+<tr>
+<th>파일</th>
+<th>내용</th>
+<th>기획의 어느 것에 해당하나</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;…&gt;</code></td>
+<td>&lt;직접 본 내용&gt;</td>
+<td>&lt;기획 요약의 이름. 짐작으로 맞춘 것이면 &quot;오너 확인 전&quot;&gt;</td>
+</tr>
+<tr>
+<td>(없음)</td>
+<td></td>
+<td><strong>&lt;기획에는 있는데 파일이 없는 것&gt;</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>2. &lt;종류 — 예: 화면 시안&gt;</h2>
+<table>
+<thead>
+<tr>
+<th>파일</th>
+<th>어느 화면인가</th>
+<th>이 시안을 따른 화면</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>3. 첫 빌드에 아직 없는 것</h2>
+<table>
+<thead>
+<tr>
+<th>필요한 것</th>
+<th>지금 대신 쓰는 것</th>
+<th>누가 정하나</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&lt;예: 인사하는 표정&gt;</td>
+<td>&lt;다른 표정 — 임시&gt;</td>
+<td>오너</td>
+</tr>
+</tbody>
+</table>
+&lt;!--
+규칙
+- 원본은 복사해 온다. 옮기지 않는다. 원본 파일을 고치거나 지우지 않는다 — 바꿔야 하면 Derived 폴더에 새 파일을 만든다.
+- 직접 본 것과 보지 못한 것을 구분해 적는다. 에이전트는 소리를 듣지 못한다. 들어야 알 수 있는 것은 &quot;듣지 못함&quot;이라고 쓴다.
+- 임시로 채운 자리는 3절에 적는다. 임시라는 표시 없이 다른 에셋으로 바꿔 두지 않는다.
+- 오너가 파일을 지정했으면 그 파일을 쓴다. 비슷해 보이는 다른 파일로 대신하지 않는다.
+- 파일을 더하거나 빼거나 이름을 바꿨으면 같은 커밋에서 이 문서를 고친다.
+--&gt;
+</div></section><section id="ks21" class="tpl"><p class="path">templates/docs/PLAYBOOK_METRICS.md · <a href="#kmit">MIT</a></p><div class="tplmd"><h1>플레이북 관찰 기록</h1>
+<blockquote>
+<p>선택 사항이다. 이 방법이 내 프로젝트에서 실제로 도움이 되는지 숫자로 보고 싶을 때만 넣는다. 두 번째 프로젝트(7장)에서 2026-12-20에 만들었고, 그 프로젝트에서 하루 써 본 상태 그대로다.
+넣는 법: <code>scripts/playbook.mjs</code>와 <code>scripts/playbook-report.mjs</code>를 <code>scripts/</code>에, <code>tests/playbook.test.mjs</code>를 <code>tests/</code>에 복사하고 <code>node scripts/playbook.mjs install</code>을 실행한다. <code>PlaybookMetrics/</code>는 <code>.gitignore</code>에 넣는다. 지침서에 &quot;변경 요청을 받으면 조사 전에 이 문서를 읽고 작업을 기록한다&quot;는 규칙 한 줄을 더한다. 보고서 문구는 한국어로 나온다.</p>
+</blockquote>
+<p>이 프로젝트의 작업 에이전트가 기록한다. 오너에게 입력을 요청하지 않는다. 원자료는 이 Mac의 <code>PlaybookMetrics/events.jsonl</code>에만 쌓인다. 대화, 이름, 경로, 비밀값, 미디어를 입력하지 않는다. 보고서는 같은 폴더의 <code>monthly.md</code>와 <code>tasks.csv</code>다. 원자료는 Git에 올라가지 않으므로 프로젝트를 옮길 때 별도로 보존한다.</p>
+<h2>작업 절차</h2>
+<p>변경 요청을 받으면 구현 전에 현재 작업 목록과 최근 이벤트를 확인한다. 같은 작업의 후속 피드백은 기존 ID를 재사용한다. 단순 질문과 행정용 커밋으로 새 표본을 만들지 않는다. 명령 형식은 아래와 같다.</p>
+<pre><code>node scripts/playbook.mjs ACTION TASK AGENT KEY [DETAIL]
+</code></pre>
+<p>TASK는 새 작업마다 고유한 날짜와 짧은 영문 주제, AGENT는 claude 또는 codex다. KEY와 DETAIL은 소문자 영숫자로 시작하는 96자 이하의 짧은 ID다. 점, 밑줄, 하이픈을 쓸 수 있다. 같은 사건을 재시도할 때 같은 ID를 쓰고 새로운 사건에는 새 ID를 쓴다. 각 명령은 즉시 원자료와 보고서를 갱신한다.</p>
+<table>
+<thead>
+<tr>
+<th>ACTION</th>
+<th>KEY</th>
+<th>DETAIL</th>
+<th>기록 시점</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>start</td>
+<td>feature, fix, content, tooling 등</td>
+<td>s, m, l</td>
+<td>한 영역 변경은 s, 여러 영역은 m, 여러 시스템에 걸친 마일스톤은 l로 시작 시 고정</td>
+</tr>
+<tr>
+<td>handoff</td>
+<td>h1 등</td>
+<td>생략</td>
+<td>기존 작업의 담당 에이전트가 바뀌면 새 담당이 맥락 조사 직전에 실행</td>
+</tr>
+<tr>
+<td>ready</td>
+<td>같은 h1</td>
+<td>근거 ID</td>
+<td>이전 결과와 다음 조치를 파악한 즉시 실행. 대기 포함 경과 시간이며 활동 시간과 다르다</td>
+</tr>
+<tr>
+<td>reproduced</td>
+<td>결함 ID</td>
+<td>재현 테스트나 사례 ID</td>
+<td>동일 원인과 증상을 확인한 경우에만 작업 간 동일 ID 사용. 해결 전 여러 번 재현해도 재발로 세지 않는다</td>
+</tr>
+<tr>
+<td>fixed</td>
+<td>결함 ID</td>
+<td>통과 테스트와 회차 ID</td>
+<td>재현 조건에서 해결을 검증했을 때 한 번. 다시 고쳤을 때는 새 회차 ID 사용</td>
+</tr>
+<tr>
+<td>feedback</td>
+<td>기준 ID</td>
+<td>f1 등</td>
+<td>오너 최초 지적</td>
+</tr>
+<tr>
+<td>change</td>
+<td>새 기준 ID</td>
+<td>f2 등</td>
+<td>디자인 방향이나 요구 사항이 변경된 경우</td>
+</tr>
+<tr>
+<td>reported</td>
+<td>기준 ID</td>
+<td>r1 등</td>
+<td>지적에 대한 수정 완료를 오너에게 알릴 때마다 기록</td>
+</tr>
+<tr>
+<td>repeat</td>
+<td>같은 기준 ID</td>
+<td>f3 등</td>
+<td>수정 보고 후 같은 기준을 다시 지적한 경우. 같은 보고에 한 번만 기록</td>
+</tr>
+<tr>
+<td>pass, fail</td>
+<td>검사 회차 ID</td>
+<td>검사 근거 ID</td>
+<td>기술 검사 결과. 근거와 수치는 DEVLOG에 남긴다</td>
+</tr>
+<tr>
+<td>submit</td>
+<td>r1, r2 등</td>
+<td>근거 ID</td>
+<td>실제로 검수 가능한 결과를 처음 전달하거나 수정 후 재제출할 때. 진행 보고와 커밋은 제외</td>
+</tr>
+<tr>
+<td>accept</td>
+<td>승인 사건 ID</td>
+<td>생략</td>
+<td>오너가 제출물을 명시적으로 통과시켰을 때만. 계획 승인, 화제 전환, 무응답은 제외</td>
+</tr>
+</tbody>
+</table>
+<p>검수 통과 뒤의 새 수정 작업은 새 TASK로 시작한다. 기존 결함 재발은 새 작업에서 같은 결함 ID로 재현하고, 이전 수정 보고에 대한 재지적은 그 보고가 속한 TASK에 기록한다. 증거가 모호하면 추정하지 않는다. 누락한 인수인계 시각을 소급 입력하지 않는다.</p>
+<h2>읽는 법과 복구</h2>
+<ul>
+<li>시작월(KST) 기준으로 묶으므로 과거 월도 나중에 갱신된다. 인수인계는 완료된 건별 중앙값이다. 재발과 재지적의 분모는 작업별 고유 결함과 기준 수의 합이다. 같은 결함에 여러 번 발생할 수 있어 확률로 읽지 않는다. 재제출 분포에는 승인된 작업만 포함하며 대기 작업은 따로 센다.</li>
+<li>미기록 작업은 훅의 미연결 커밋 목록으로 일부 발견할 수 있다. 에이전트가 사건을 빠뜨릴 수 있으므로 0건은 관찰한 범위에서의 값이다. 사례를 인용할 때 원자료와 근거 커밋을 대조한다. 작업 유형과 규모를 맞춰 비교하고 추세만으로 플레이북의 인과 효과를 주장하지 않는다.</li>
+<li>커밋 본문 뒤 빈 줄 다음에 <code>Playbook-Task: TASK</code>를 단독 줄로 넣는다. 로컬 post-commit 훅이 해시를 연결한다. 작업 ID가 없는 커밋은 임의로 배정하지 않는다. 훅 실패 직후 같은 HEAD에서 <code>node scripts/playbook.mjs hook</code>으로 재시도한다.</li>
+<li><code>node scripts/playbook.mjs report</code>로 재집계한다. 중단으로 .lock 폴더가 남으면 기록 프로세스가 없는지 확인한 후 빈 잠금 폴더만 해제한다. 새 체크아웃에서는 <code>node scripts/playbook.mjs install</code>로 설치한다. <code>uninstall</code>은 이 도구가 설치한 동일한 훅만 제거하고 원자료는 유지한다.</li>
+</ul>
+</div></section><section id="ks22" class="tpl"><p class="path">templates/prompts/kickoff-prompts.md · <a href="#kmit">MIT</a></p><div class="tplmd"><h1>작업을 맡길 때 쓰는 요청 예시</h1>
+<h2>여러 항목의 범위 정하기</h2>
+<pre><code>바꿀 항목은 다음과 같습니다. &lt;번호를 붙인 목록&gt;
+docs/ROADMAP_TEMPLATE.md에 따라 현재 상태를 측정하고 우선순위와 완료 기준을 적어 주세요.
+표를 먼저 보여 주시고 제가 승인하면 구현해 주세요.
+</code></pre>
+<h2>기준을 조정하고 승인하기</h2>
+<pre><code>3번의 기준을 &lt;변경할 기준&gt;으로 바꾸는 조건으로 승인합니다. 우선순위대로 진행해 주세요.
+</code></pre>
+<h2>결함 재현하기</h2>
+<pre><code>재생을 멈추고 가사 한 줄의 시작 시점으로 이동하면 이전 줄이 남아 있습니다.
+해당 줄로 바로 바뀌어야 합니다. 먼저 현상을 재현하고 원인을 확인해 주세요.
+수정 전에는 실패하는 테스트를 남기고 두 곡의 모든 줄을 다시 검사해 주세요.
+</code></pre>
+<h2>디자인 검토하기</h2>
+<pre><code>참고 폴더의 퍼즐 시안과 같은 배율로 구현 화면을 보여 주세요.
+위치와 크기, 선의 질감을 나눠 비교하고 차이가 남은 곳을 표시해 주세요.
+</code></pre>
+<h2>오너 권한이 필요한 단계 정리하기</h2>
+<pre><code>먼저 확인할 수 있는 부분을 점검해 주세요. 제 권한이 필요한 단계는 사이트, 메뉴, 입력란, 값의 형식, 성공 확인 방법 순서로 정리해 주세요. 비밀값은 로컬에서만 입력하겠습니다.
+</code></pre>
+<h2>세션 마무리하기</h2>
+<pre><code>finish-task 절차를 실행하고 완료, 막힘, 대기 중 현재 상태와 근거를 알려 주세요.
+</code></pre>
+<h2>수정 결과를 다음 작업에 반영하기</h2>
+<pre><code>&lt;요청한 내용&gt;과 &lt;실제 결과&gt;가 다릅니다. 원인을 확인하고 수정한 뒤 같은 조건에서 다시 검증해 주세요.
+다음 작업에도 적용할 기준이 있으면 지침서나 메모리에 남기고 위치를 알려 주세요.
+</code></pre>
+</div></section><section id="ks23" class="tpl"><p class="path">templates/prompts/cross-model-review.md · <a href="#kmit">MIT</a></p><div class="tplmd"><h1>다른 모델에게 리뷰받기</h1>
+<p>구현을 맡은 모델과 다른 모델에게 특정 커밋의 전체 소스를 검토해 달라고 요청한다. 리뷰 결과에는 문제가 발생하는 조건과 사용자에게 미치는 영향, 확인 방법을 함께 받는다.</p>
+<h2>1. 묶기</h2>
+<pre><code class="language-bash">git archive --format=zip -o review-$(date +%F)-$(git rev-parse --short HEAD).zip HEAD
+</code></pre>
+<p>파일 이름에 커밋 해시를 넣는다. 지적은 특정 시점의 코드를 가리킨다. zip을 어디로든 보내기 전에 환경 파일이나 비밀값이 git에 올라가 있지 않은지 확인한다.</p>
+<h2>2. 다른 모델에게 보낼 요청</h2>
+<pre><code>첨부한 파일은 &lt;제품 종류&gt;의 커밋 &lt;해시&gt;에 해당하는 전체 소스입니다.
+데이터 유실, 동시 편집 충돌, 다른 사용자의 데이터 노출을 우선 검토해 주세요.
+그 밖에 사용자에게 큰 영향을 주는 문제도 포함해 주세요.
+
+영향이 큰 순서대로 관련 파일과 줄 번호, 발생 조건, 사용자에게 보이는 결과,
+재현 절차를 적어 주세요. 코드에서 확인한 내용과 추가 검증이 필요한 부분을 구분해 주세요.
+</code></pre>
+<h2>3. 구현 에이전트에게 보낼 요청</h2>
+<pre><code>다른 모델이 커밋 &lt;해시&gt;를 검토한 결과입니다.
+docs/REVIEW_RESPONSE_TEMPLATE.md에 항목별로 재현 절차와 결과를 기록해 주세요.
+재현된 문제는 수정하고, 수정 전 코드에서 실패하는 테스트를 남겨 주세요.
+재현되지 않은 항목도 확인한 조건과 코드에서 찾은 근거를 적어 주세요.
+같은 문제가 다른 경로에도 있는지 조사하고, 자동으로 검사할 수 있는 항목을 제안해 주세요.
+</code></pre>
+<h2>4. 리뷰를 후속 검사로 연결한 사례</h2>
+<p>Branchy Studio에서는 다른 모델이 UPDATE 문에서 WHERE 조건이 빠진 것을 발견했다. 구현 에이전트는 다른 쓰기 경로도 조사하고, 같은 문제가 다시 생기면 잡아내는 검사를 추가했다(5장).</p>
+</div></section><section id="ks24" class="tpl"><p class="path">templates/skills/finish-task/SKILL.md · <a href="#kmit">MIT</a></p><div class="tplmd"><hr />
+<h2>name: finish-task
+description: 작업 마무리 체크리스트. 기능·수정·리팩토링을 끝냈다고 말하기 직전에 쓴다 — 게이트를 돌리고, 문서를 고치고, AGENTS.md를 다시 만들고, 파일 이름을 적어 스테이징하고, 커밋하고 푸시한다.</h2>
+<h1>finish-task</h1>
+<p>작업이 끝났다는 것은 게이트가 통과했고, 문서가 코드와 맞고, 커밋이 푸시됐다는 뜻이다. 그 전에는 끝난 것이 아니다.</p>
+<h2>1. 게이트 — 돌리고, 출력을 읽는다</h2>
+<pre><code class="language-bash">&lt;정적 검사 명령&gt;        # 타입 검사, 컴파일, 린트 중 쓰는 언어에 있는 것
+&lt;단위 테스트 명령&gt;
+</code></pre>
+<ul>
+<li>두 사용자·두 프로세스가 함께 쓰는 것(저장, 잠금, 동기화, 권한)을 건드렸으면 <code>&lt;E2E 명령&gt;</code>도.</li>
+<li>작업 중 발견한 실패는 같은 세션에서 조사하고 수정한다. 진행할 수 없으면 실패한 검사와 원인을 기록하고 막힘으로 보고한다.</li>
+<li>찍힌 숫자를 적는다. 예상한 결과를 적지 않는다.</li>
+</ul>
+<h2>2. 문서</h2>
+<table>
+<thead>
+<tr>
+<th>문서</th>
+<th>언제 고치나</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docs/DEVLOG.md</code></td>
+<td>항상. 항목 하나, 예시 항목의 모양대로. 규칙은 그 파일 끝의 주석에 있다.</td>
+</tr>
+<tr>
+<td><code>docs/FULLSTACK_TABLE.md</code></td>
+<td>기능을 더했거나 바꿨을 때.</td>
+</tr>
+<tr>
+<td><code>docs/ARCHITECTURE.md</code></td>
+<td>모듈·인터페이스·데이터 테이블·메시지 타입·함께 쓰는 상태를 더하거나 빼거나 옮겼을 때.</td>
+</tr>
+<tr>
+<td>해당 트랙의 로드맵 문서</td>
+<td><code>[ ]</code> → <code>[x]</code>, 결과표 채우기, 커밋 해시.</td>
+</tr>
+<tr>
+<td><code>docs/SERVICES.md</code></td>
+<td>외부 서비스나 환경변수를 더하거나 뺐을 때.</td>
+</tr>
+<tr>
+<td><code>docs/OWNER_CHECKLIST.md</code></td>
+<td>오너만 할 수 있는 일이 남았을 때.</td>
+</tr>
+<tr>
+<td><code>docs/DISASTER_RECOVERY.md</code></td>
+<td>사고가 있었거나 복구 절차가 바뀌었을 때.</td>
+</tr>
+<tr>
+<td><code>docs/DESIGN_BRIEF.md</code>, <code>docs/ASSETS.md</code></td>
+<td>이 문서를 쓰는 프로젝트에서 기획 결정이나 원본 자료, 임시 자료가 바뀌었을 때.</td>
+</tr>
+<tr>
+<td><code>CLAUDE.md</code></td>
+<td>규칙이나 불변식이 바뀌었을 때. 그다음 3번.</td>
+</tr>
+</tbody>
+</table>
+<p>관찰 기록을 쓰는 경우 <code>docs/PLAYBOOK_METRICS.md</code>에 따라 작업 커밋 본문 뒤에 빈 줄을 두고 <code>Playbook-Task: TASK</code>를 적는다. TASK는 해당 작업 ID로 바꾼다.</p>
+<h2>3. AGENTS.md 재생성 (CLAUDE.md를 고쳤을 때만)</h2>
+<pre><code class="language-bash">node scripts/sync-agents.mjs
+</code></pre>
+<h2>4. 파일 이름을 적어 스테이징</h2>
+<pre><code class="language-bash">git status
+git add &lt;파일&gt; &lt;파일&gt; …
+</code></pre>
+<p><code>git add -A</code> · <code>git add .</code> 금지. 먼저 <code>git status</code>를 읽는다. 환경 파일, 업로드, 빌드 산출물, 다른 세션이 하던 작업은 이 커밋에 들어가지 않는다.</p>
+<h2>5. 커밋</h2>
+<pre><code class="language-bash">git commit -m &quot;$(cat &lt;&lt;'MSG'
+&lt;type&gt;(&lt;scope&gt;): &lt;요약, 72자 이내&gt;
+
+&lt;왜 이 변경이 필요했나.&gt;
+&lt;무엇을 했고 어떻게 확인했나 — 게이트 숫자.&gt;
+MSG
+)&quot;
+</code></pre>
+<p>훅이 실패하면 원인을 고치고 새 커밋을 만든다. <code>--no-verify</code> 금지, 푸시한 커밋 amend 금지.</p>
+<h2>6. 푸시</h2>
+<p><code>CLAUDE.md</code> §3-6의 푸시 방침을 따른다(작업 브랜치를 푸시하거나, 푸시하고 PR을 연다).</p>
+<pre><code class="language-bash">git push origin &lt;현재 브랜치&gt;
+</code></pre>
+<p>리모트가 없으면 건너뛰고 그렇다고 알린다.</p>
+<h2>7. 보고</h2>
+<p>한 줄: 무엇을 했는지, 게이트 숫자, 커밋 해시, 상태 — 끝남 / 막힘 / 기다림.</p>
+</div></section><section id="ks25" class="tpl"><p class="path">templates/skills/db-migration/SKILL.md · <a href="#kmit">MIT</a></p><div class="tplmd"><hr />
+<h2>name: db-migration
+description: DB 스키마 변경 절차. 테이블이나 컬럼을 더하거나 바꿀 때 쓴다 — 브랜치, 여러 번 돌려도 안전한 마이그레이션, 개발 DB 적용, 오너가 운영 DB 적용, 그다음 병합·배포. 도구가 운영 스키마를 자동으로 바꾸게 두지 않는다.</h2>
+<h1>db-migration — 브랜치 → 오너가 마이그레이션 적용 → 병합</h1>
+<blockquote>
+<p>아래의 <strong>순서</strong>가 규칙이고, 어떤 DB와 언어를 쓰든 그대로 적용된다. 명령은 예시다. &quot;마이그레이션&quot;이라고 적은 자리에는 프로젝트에서 쓰는 방식을 넣는다. 손으로 쓴 SQL 파일일 수도 있고, 프레임워크의 마이그레이션 도구(Django, Rails, Prisma, Alembic, Flyway 등)일 수도 있다.</p>
+</blockquote>
+<p>운영 DB에는 새 컬럼을 읽는 코드가 배포되기 <strong>전에</strong> 그 컬럼이 있어야 한다. 데이터에 접근하는 계층은 대개 자기가 아는 컬럼을 쿼리마다 전부 나열한다. 그래서 새 코드가 옛 스키마를 만나면 그 테이블을 쓰는 요청이 전부 실패한다. 아래 순서가 고정인 이유다.</p>
+<h2>절차</h2>
+<ol>
+<li><strong>브랜치</strong> <code>feat/&lt;이름&gt;</code>에서 작업한다. 배포 브랜치에서 하지 않는다. 푸시하면 자동으로 배포되는 구성이라면 푸시가 곧 릴리스다.</li>
+<li>스키마 정의(<code>&lt;스키마 또는 모델 파일&gt;</code>)를 고친다.</li>
+<li>마이그레이션을 쓴다(<code>&lt;마이그레이션 폴더&gt;/YYYY-MM-DD_&lt;이름&gt;</code>, 또는 마이그레이션 도구가 만들어 주는 파일).
+<ul>
+<li>여러 번 돌려도 안전해야 한다. SQL을 직접 쓴다면 <code>ADD COLUMN IF NOT EXISTS</code>, <code>CREATE TABLE IF NOT EXISTS</code>, <code>CREATE INDEX IF NOT EXISTS</code>를 쓴다. 적용 이력을 기록하는 마이그레이션 도구를 쓰면 같은 보장을 받는다.</li>
+<li>머리말 주석을 단다: 목적, 날짜, &quot;배포 전에 운영 DB에서 실행&quot;, 개발 DB 실행 명령.</li>
+<li><strong>더하기만 한다. 그리고 옛 코드가 버틸 수 있게 더한다.</strong> 스키마는 이전 버전의 앱이 아직 돌고 있을 때 들어간다. 새 컬럼은 비워 둘 수 있거나 기본값이 있어야 한다. 기본값 없는 필수 컬럼은 옛 코드의 INSERT를 전부 깨뜨린다. 먼저 선택 컬럼으로 넣고, 배포하고, 값을 채운 뒤에 필수로 바꾼다. 컬럼을 지우거나 타입을 바꾸면 되돌릴 때 DB도 복원해야 한다. 그건 오너가 따로 결정할 일이다.</li>
+</ul>
+</li>
+<li><strong>개발 DB에 적용</strong>한다. 먼저 시험 실행을 한다. 마이그레이션을 돌리는 도구는 실행 전에 대상 호스트를 출력해야 한다(출력하지 않으면 접속 문자열에서 호스트를 직접 뽑아 먼저 출력한다). 개발 DB인지 확인한 뒤 실제로 돌린다. 접속 문자열이 운영을 가리키는 셸에서는 절대 돌리지 않는다.</li>
+<li><strong>테스트용 스키마</strong>(테스트 DB의 초기 설정이나 픽스처)에도 같은 컬럼을 넣는다. 테스트용 스키마와 실제 스키마를 비교하는 테스트가 있으면 빠뜨렸을 때 실패한다. 없으면 지금 만든다.</li>
+<li>게이트를 돌린다: 정적 검사, 단위 테스트, 영향받는 경로의 E2E 테스트. 브랜치에 커밋한다.</li>
+<li><strong>오너 단계</strong> — 운영 적용은 오너만 한다. 메시지 하나로 넘긴다: 파일 경로나 명령, 어디서 돌리는지, &quot;적용하면 알려 달라&quot;. 그 전에는 병합하지 않는다.</li>
+<li>오너가 적용했다고 알리면 → 병합 → 배포 → <strong>라이브 확인 한 번</strong>(새 컬럼을 읽는 요청이 성공하는지) → 커밋 해시를 해당 트랙의 로드맵 문서에 적는다.</li>
+<li>문서를 고친다: ARCHITECTURE 1절의 표, FULLSTACK_TABLE의 줄, 로드맵. 그다음 <code>finish-task</code>.</li>
+</ol>
+<h2>금지</h2>
+<ul>
+<li>운영 스키마를 코드 정의에 맞춰 자동으로 바꾸는 도구(<code>&lt;자동 동기화 명령&gt;</code>. 데이터 접근 라이브러리에 흔히 &quot;push&quot;나 &quot;sync&quot;라는 이름으로 들어 있다). 컬럼이나 테이블 삭제를 제안할 수 있다.</li>
+<li>새 백업 없이 하는 큰 마이그레이션. 백업 작업을 먼저 손으로 한 번 돌린다.</li>
+<li>쓰기가 계속 들어오는 상태에서 하는 파괴적인 변경. 먼저 읽기 전용 모드로 바꾼다.</li>
+</ul>
+<h2>스키마가 고정되지 않은 DB를 쓴다면</h2>
+<p>먼저 넣을 컬럼은 없지만 같은 규칙이 다른 모습으로 적용된다. 새 코드가 배포되기 전에 저장된 데이터가 새 코드가 기대하는 모양이 되어 있어야 하고, 옛 코드는 그 새 모양에서도 계속 동작해야 한다.</p>
+<h2>이 프로젝트만의 금지</h2>
+&lt;!-- 한 줄에 하나, 이유와 함께. Branchy Studio의 예: &quot;locks.sheet_id에 외래 키를 걸지 않는다 — 잠금 키가 조합 문자열이라 외래 키가 거부한다.&quot; --&gt;
+<ul>
+<li></li>
+</ul>
+</div></section><section id="ks26" class="tpl"><p class="path">templates/skills/i18n-copy/SKILL.md · <a href="#kmit">MIT</a></p><div class="tplmd"><hr />
+<h2>name: i18n-copy
+description: 화면에 보이는 문구의 절차와 문체 규칙. 사용자가 보는 문구를 넣거나 고칠 때 쓴다 — 모든 언어를 함께 맞추고, 언어별 문체 규칙을 담는다.</h2>
+<h1>i18n-copy</h1>
+<blockquote>
+<p>절차와 문체 규칙은 어떤 번역 라이브러리를 쓰든 그대로 적용된다. 아래의 <code>&lt;t('ns.key')&gt;</code>는 쓰는 라이브러리의 번역 호출을 가리키는 자리표시자다.</p>
+</blockquote>
+<h2>문구가 있는 곳</h2>
+<ul>
+<li><code>&lt;언어 파일 경로&gt;</code>. 언어 순서: <code>&lt;en → … &gt;</code>.</li>
+<li>번역 호출: <code>&lt;t('ns.key')&gt;</code>. 문구 안의 자리표시자: <code>&lt;{{name}}&gt;</code>.</li>
+</ul>
+<h2>절차</h2>
+<ol>
+<li>코드에서는 번역 호출로 키를 가리키고, 기준 언어 파일에 값을 넣는다.</li>
+<li><strong>같은 커밋에서</strong> 나머지 언어 전부에 같은 키를 넣는다. 번역이 확실하지 않으면 기준 언어 문구를 그대로 넣되 키는 반드시 둔다. &quot;나중에 번역&quot;하는 일은 없다.</li>
+<li>확인한다.
+<pre><code class="language-bash">&lt;키 일치 검사&gt;        # 모든 언어의 키 집합이 같은가&lt;사용 키 검사&gt;        # 코드에서 쓰는 키가 기준 언어에 있는가&lt;하드코딩 검사&gt;       # 번역 호출을 거치지 않고 화면에 나가는 문구가 없는가
+</code></pre>언어 파일이 언어마다 하나씩 있는 JSON이라면 앞의 둘은 함께 넣어 둔 스크립트로 한다. <code>node scripts/check-i18n-parity.mjs &lt;언어 폴더&gt; &lt;기준 언어&gt;</code>와 <code>node scripts/check-i18n-usage.mjs &lt;소스 폴더&gt; &lt;기준 언어 파일&gt; --fn=&lt;번역 함수 이름&gt; --ext=&lt;파일 확장자&gt;</code>다(템플릿에서 복사한다. Node로 돌지만 어떤 언어로 만든 프로젝트든 읽는다). 셋째는 쓰는 UI 템플릿의 파서가 필요하다. 그것을 갖추기 전에는 건드린 파일에서 따옴표 안의 문구와, 화면에 보이는 문구가 들어가는 속성(입력 칸 안내문, 제목, 화면 낭독기용 이름표)을 눈으로 훑는다. 세 검사 모두, 그것이 없어서 결함이 몇 달씩 남아 있었던 뒤에 만들었다.</li>
+<li>일지에 적는다: &quot;i18n <code>&lt;ns&gt;.*</code> N 키 × M 언어&quot;.</li>
+</ol>
+<h2>문체 규칙</h2>
+<ul>
+<li><strong>모든 언어에서 한 가지 말로 두는 것</strong>: &lt;요금제 이름, 화면과 문서가 함께 부르는 기능 이름&gt;.</li>
+<li><strong>개념 하나에 말 하나, 언어마다.</strong> 용어집을 여기에 둔다.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>개념</th>
+<th>&lt;언어 A&gt;</th>
+<th>&lt;언어 B&gt;</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>언어별 말투</strong>: &lt;높임 수준, 호칭&gt;.</li>
+<li><strong>번역하지 말고 그 언어로 쓴다.</strong> 그 언어로 처음부터 쓴 것처럼 읽혀야 한다. 소리 내어 읽어 본다. 다른 언어 문장을 옮긴 티가 나면 다시 쓴다.</li>
+</ul>
+<h2>번역 검증 사례</h2>
+<p>Branchy Studio의 JavaScript 번역 라이브러리에서 확인한 사례다. 프로젝트에서 사용하는 라이브러리에 맞춰 검증 항목을 추가한다.</p>
+<ul>
+<li>키와 함께 넘긴 기본 문구 — <code>t('key', 'English')</code> — 는 번역이 아니다. 키가 등록되지 않아 모든 언어에서 그 기본 문구가 보인다.</li>
+<li><code>t('key') || '대체 문구'</code>처럼 쓴 대체는, 없는 키에 대해 라이브러리가 키 이름을 돌려주면 작동하지 않는다. 키 이름은 빈 값이 아니기 때문이다.</li>
+<li>빈 값으로 넘어오는 숫자는 형식을 입히기 전에 처리하지 않으면 화면에 &quot;null&quot;이라는 글자로 찍힌다. Branchy Studio에서는 숫자로 보낼 수 없었던 무제한 한도가 그랬다.</li>
+</ul>
+</div></section><section id="ks27" class="tpl"><p class="path">templates/guards/README.md · <a href="#kmit">MIT</a></p><div class="tplmd"><h1>가드</h1>
+<p>가드는 어떤 <strong>종류</strong>의 실수가 코드 어디에든 나타나면 실패하는 테스트다. 함수 하나를 시험하는 테스트가 아니다. 결함을 겪은 뒤, 다시 일어나지 않게 할 방법이 &quot;조심하자&quot;밖에 없을 때 만든다.</p>
+<h2>언제 만드나</h2>
+<p>아래 넷이 모두 참일 때 만든다.</p>
+<ol>
+<li>정적 검사와 기존 테스트를 통과했다.</li>
+<li>같은 실수를 내일 다른 파일에서 또 할 수 있다.</li>
+<li>기계로 잡아낼 수 있다. 소스 텍스트, 구문 트리, 파일 목록, 빌드 결과물 중 하나를 읽으면 드러난다.</li>
+<li>그 실수를 잡아 주는 기존 린트 규칙이 없다. 먼저 찾아본다. 누군가 관리하고 있는 규칙이 직접 쓴 검출 함수보다 낫다.</li>
+</ol>
+<h2>구조</h2>
+<p>구조는 어느 언어에서나 같다. 달라지는 것은 검출 함수뿐이다.</p>
+<ol>
+<li><strong>검출 함수</strong>: 순수 함수. <code>소스 텍스트 → 위반 목록</code>.</li>
+<li><strong>자체 시험</strong>: 사고를 일으킨 바로 그 모양을 검출 함수에 넣고 잡히는지 확인한다. 이것이 없으면 가드가 아무것도 잡지 못하면서 조용히 통과할 수 있다.</li>
+<li><strong>전체 검사</strong>: 실제 코드 전체에 검출 함수를 돌리고 목록이 비어 있는지 확인한다.</li>
+<li><strong>허용 목록</strong>: <code>위반 → 이유</code>. 예외는 있을 수 있지만 하나하나 적어 둔다.</li>
+<li><strong>머리말 주석</strong>: 날짜와 무슨 일이 있었는지. 다음에 읽는 사람이 이 테스트를 지우면 안 되는 이유를 알아야 한다.</li>
+</ol>
+<h2>이 폴더에 있는 것</h2>
+<table>
+<thead>
+<tr>
+<th>파일</th>
+<th>쓸 수 있는 곳</th>
+<th>검출 함수가 코드를 읽는 방법</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>guard-skeleton.mjs</code></td>
+<td>어떤 언어로 만든 프로젝트든. 실행할 때만 Node가 필요하다.</td>
+<td>텍스트로 읽고 패턴으로 찾는다. 여기서 시작한다. 예제 규칙(WHERE 없이 SQL로 직접 쓴 UPDATE·DELETE) 하나가 들어 있는 완성된 가드이고, <code>detect()</code>와 <code>SELF_TEST</code>만 내 규칙으로 바꾸면 된다.</td>
+</tr>
+<tr>
+<td><code>examples/typescript-drizzle/sql-where-guard.test.ts</code></td>
+<td>TypeScript, 테스트 러너 Vitest, Drizzle식 쿼리 빌더를 쓰는 프로젝트.</td>
+<td>TypeScript 파서로 구문 트리를 읽는다. 파서를 쓰는 검출 함수가 어떻게 생겼는지 보여 주려고 둔 예제이고, 다른 스택에 그대로 옮길 수는 없다. 이 쿼리 빌더에는 같은 검사를 해 주는 린트 플러그인이 있으니, 같은 스택이라면 그 플러그인을 쓴다.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>텍스트로 읽을까, 파서로 읽을까?</strong> 실수가 글자 그대로 드러나면 텍스트 패턴으로 충분하다. 금지한 호출, SQL 문자열에서 빠진 절, 엉뚱한 위치에 놓인 파일이 그런 경우다. 어떤 메서드 호출이 어떻게 이어져 있는지처럼 코드의 구조를 봐야 알 수 있는 실수라면 그 언어의 파서를 쓴다. 널리 쓰는 언어에는 테스트에서 부를 수 있는 파서가 있다(Python의 <code>ast</code>, Go의 <code>go/ast</code>, Ruby의 Prism이나 Ripper, TypeScript 컴파일러 API). 에이전트에게 그 파서로 검출 함수를 쓰게 하고, 나머지 네 부분은 그대로 둔다.</p>
+<h2>Branchy Studio의 다른 가드 (파일은 없고, 착안용)</h2>
+<p>Branchy Studio는 TypeScript 웹 애플리케이션이라 아래에는 웹 기술 이름이 섞여 있다. 그 밑에 깔린 실수의 종류는 어느 스택에나 있다.</p>
+<table>
+<thead>
+<tr>
+<th>가드</th>
+<th>계기가 된 사고</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>스타일시트를 불러오는 순서 고정</td>
+<td>프레임워크 업그레이드가 CSS 레이어 순서를 뒤집었다. 글꼴과 강조색이 운영에서만 바뀌었다.</td>
+</tr>
+<tr>
+<td>생성 파일 = 생성 스크립트의 출력</td>
+<td>손으로 맞추던 지침서 두 개가 6주 만에 60줄 넘게 어긋났다.</td>
+</tr>
+<tr>
+<td>테스트용 DB 스키마 = 실제 스키마</td>
+<td>앱에는 넣고 테스트용 스키마에는 빠뜨린 컬럼 하나가 무관한 테스트들을 알아보기 어려운 오류로 깨뜨렸다.</td>
+</tr>
+<tr>
+<td>코드에서 쓰는 번역 키가 기준 언어에 있다</td>
+<td>인라인 기본값만 둔 호출 178개가 모든 언어에서 영어로 보였다.</td>
+</tr>
+<tr>
+<td>화면 문구가 번역 함수를 거친다</td>
+<td>코드에 직접 적은 문구가 여러 번의 눈 검사를 빠져나갔다.</td>
+</tr>
+<tr>
+<td>권한 있는 라우터의 라우트 목록 고정</td>
+<td>관리자 라우터에 라우트 17개, 테스트 0개. 권한 검사 없는 새 라우트가 나갈 수 있었다.</td>
+</tr>
+<tr>
+<td>사용자 데이터를 도는 그래프 순회에 재귀 금지</td>
+<td>재귀로 짠 순환 검출이 10,000행에서 스택을 넘겼다.</td>
+</tr>
+</tbody>
+</table>
+</div></section><section id="ks28" class="tpl"><p class="path">templates/guards/guard-skeleton.mjs · <a href="#kmit">MIT</a></p><pre><code>#!/usr/bin/env node
+/**
+ * guard-skeleton — 어떤 언어로 만든 프로젝트에서든 돌릴 수 있는 가드.
+ *
+ * 가드는 코드 전체를 훑어 특정한 종류의 실수를 찾아내는 검사다(이 폴더의
+ * README.md 참고). 이 파일은 예제 규칙 하나가 들어 있는, 그대로 동작하는
+ * 가드다. 규칙만 내 것으로 바꿔 쓸 수 있게 다섯 부분으로 나눠 두었다.
+ *
+ *   1. detect()      순수 함수. 소스 텍스트 → 위반 목록
+ *   2. SELF_TEST     사고가 났던 바로 그 모양과, 올바른 모양
+ *   3. 전체 검사     실제 파일 전부에 detect() 를 돌린다
+ *   4. ALLOWED       예외. 하나하나 이유를 적는다
+ *   5. 이 머리말     무슨 일이 있었는지. 누가 이 가드를 지우지 않게 하려고 적는다
+ *
+ *   node guards/guard-skeleton.mjs            # 자체 시험 후 전체 검사. 위반이 있으면 exit 1
+ *   node guards/guard-skeleton.mjs src db     # ROOTS 대신 이 폴더들을 검사
+ *
+ * 실행하려면 Node 18 이상이 필요하고, 그 밖에는 아무것도 필요 없다. 프로젝트가
+ * 어떤 언어로 되어 있든 상관없다. 소스 파일을 텍스트로 읽기 때문이다.
+ *
+ * 예제 규칙: SQL 로 직접 쓴 UPDATE·DELETE 에 WHERE 가 없는 경우.
+ * 계기: 이 플레이북의 바탕이 된 프로젝트(Branchy Studio)에서 UPDATE 하나가
+ * 6주 동안 WHERE 없이 실행됐다. WHERE 절이 주석 뒤에 가려져 있었고, 테스트는
+ * 전부 통과했다. 이 규칙은 SQL 이 텍스트로 적힌 곳(.sql 파일, 코드 안의 SQL
+ * 문자열)에서 같은 종류의 문장을 찾는다.
+ *
+ * 텍스트만 읽는 가드가 볼 수 없는 것 (초록불을 믿기 전에 알아 둘 것):
+ *   - 쿼리 빌더나 ORM 으로 만든 문장(`db.update(t).set(...)`). 이것은 SQL
+ *     텍스트가 아니라 코드다. 쓰는 언어의 파서로 검출 함수를 써야 한다.
+ *     examples/typescript-drizzle/ 에 그런 예제가 있다.
+ *   - 실행 중에 조각을 이어 붙여 만드는 SQL("UPDATE " + table + ...).
+ *   - 소문자 키워드. CASE_INSENSITIVE 를 켜면 잡지만, "update the set" 같은
+ *     영어 문장도 함께 걸린다.
+ *   - ";" 없이 여러 줄에 걸친 문자열. MAX_STATEMENT 글자까지만 읽으므로,
+ *     뒤따르는 코드에 있는 WHERE 를 이 문장의 것으로 볼 수 있다.
+ * 실수가 텍스트가 아니라 코드의 구조에 달려 있다면 검출 함수를 파서로 쓴다.
+ * 나머지 네 부분은 그대로 둔다.
+ */
+import { readFileSync, readdirSync, statSync, existsSync, realpathSync } from "node:fs";
+import { resolve, join, relative, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+
+/** 검사할 폴더. 실행하는 위치 기준. 명령줄 인자로 바꿀 수 있다. */
+const ROOTS = ["."];
+/** 읽을 파일 종류. 내 프로젝트에 맞게 더하거나 뺀다. */
+const EXTENSIONS = /\.(sql|py|rb|go|java|kt|cs|php|rs|ex|exs|swift|js|mjs|cjs|ts|tsx|jsx)$/;
+const SKIP_DIRS = new Set(["node_modules", ".git", "dist", "build", "vendor", "target", ".venv", "venv", "__pycache__", "guards"]);
+/** `파일: 문장` → 이 문장이 모든 행을 건드려도 되는 이유. 경로는 / 로 적는다. */
+const ALLOWED = {
+  // "db/maintenance/reset-demo.sql: DELETE FROM demo_events": "demo table is wiped on purpose every night",
+};
+const CASE_INSENSITIVE = false;
+const MAX_STATEMENT = 400;
+
+/** 순수 함수: 소스 텍스트 → WHERE 없이 SQL 로 적힌 UPDATE/DELETE 마다 { line, statement }. */
+export function detect(text) {
+  const flags = CASE_INSENSITIVE ? "gi" : "g";
+  // 테이블 이름: 그냥 쓴 것(users, public.users) 또는 따옴표로 감싼 것("users", `users`, [users]).
+  const name = '(?:[\\w.]+|"[^"\\n]+"|`[^`\\n]+`|\\[[^\\]\\n]+\\])';
+  const head = new RegExp(`\\b(?:UPDATE\\s+${name}\\s+SET\\b|DELETE\\s+FROM\\s+${name})`, flags);
+  const where = new RegExp("\\bWHERE\\b", CASE_INSENSITIVE ? "i" : "");
+  const found = [];
+  for (const m of text.matchAll(head)) {
+    // 문장은 첫 ";" 까지(없으면 MAX_STATEMENT 글자까지)로 본다.
+    let rest = text.slice(m.index + m[0].length, m.index + m[0].length + MAX_STATEMENT);
+    const semi = rest.indexOf(";");
+    if (semi &gt;= 0) rest = rest.slice(0, semi);
+    // SQL 이 이 줄의 문자열 안에 있으면 그 문자열이 닫히는 곳에서 멈춘다.
+    const lineStart = text.lastIndexOf("\n", m.index) + 1;
+    const before = text.slice(lineStart, m.index);
+    const quote = [...before].reverse().find((c) =&gt; c === '"' || c === "'" || c === "`");
+    if (quote &amp;&amp; before.split(quote).length % 2 === 0) {
+      for (let i = 0; i &lt; rest.length; i++) {
+        if (rest[i] === "\\") { i++; continue; }
+        if (rest[i] === quote) { rest = rest.slice(0, i); break; }
+      }
+    }
+    // SQL 주석 안의 WHERE 는 WHERE 가 아니다. 사고가 바로 이 모양이었다.
+    rest = rest.replace(/--[^\n]*/g, "").replace(/\/\*[\s\S]*?\*\//g, "");
+    if (!where.test(rest)) {
+      const line = text.slice(0, m.index).split("\n").length;
+      found.push({ line, statement: m[0].replace(/\s+/g, " ") });
+    }
+  }
+  return found;
+}
+
+/** 사고의 모양은 잡혀야 하고 올바른 모양은 통과해야 한다. 이것이 없으면 가드가 아무것도 못 잡으면서 조용히 통과할 수 있다. */
+const SELF_TEST = [
+  { name: "WHERE hidden behind a SQL comment (the incident)", text: "UPDATE sheets SET deleted_at = NULL -- WHERE project_id = $1\n;", offenders: 1 },
+  { name: "no WHERE at all, inside a string", text: 'db.execute("DELETE FROM sessions")\nlog("where")', offenders: 1 },
+  { name: "scoped update", text: "UPDATE sheets SET deleted_at = NULL WHERE project_id = $1;", offenders: 0 },
+  { name: "scoped delete inside a string with a quoted value", text: `run("DELETE FROM users WHERE email = 'a@b.c'")`, offenders: 0 },
+];
+
+function selfTest() {
+  const failed = SELF_TEST.filter((c) =&gt; detect(c.text).length !== c.offenders);
+  for (const c of failed) console.error(`guard self-test FAILED: ${c.name} — expected ${c.offenders}, got ${detect(c.text).length}`);
+  return failed.length === 0;
+}
+
+function walk(dir, out = []) {
+  for (const name of readdirSync(dir)) {
+    if (SKIP_DIRS.has(name)) continue;
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) walk(p, out);
+    else if (EXTENSIONS.test(name)) out.push(p);
+  }
+  return out;
+}
+
+// 심볼릭 링크로 실행해도 동작하도록 양쪽 모두 realpath 로 비교한다.
+const isMain =
+  !!process.argv[1] &amp;&amp;
+  existsSync(process.argv[1]) &amp;&amp;
+  realpathSync(resolve(process.argv[1])) === realpathSync(fileURLToPath(import.meta.url));
+if (isMain) {
+  if (!selfTest()) process.exit(1);
+  const roots = process.argv.slice(2).length ? process.argv.slice(2) : ROOTS;
+  const files = roots.flatMap((r) =&gt; (existsSync(r) ? walk(resolve(process.cwd(), r)) : []));
+  // 가드를 지키는 검사: 폴더가 틀리면 아무것도 읽지 않고 통과해 버린다.
+  if (files.length === 0) {
+    console.error(`guard: no source files found under ${roots.join(", ")} — wrong folder, or EXTENSIONS does not match your project.`);
+    process.exit(1);
+  }
+  const offenders = [];
+  for (const f of files) {
+    const rel = relative(process.cwd(), f).split(sep).join("/");
+    for (const o of detect(readFileSync(f, "utf8"))) {
+      if (!(`${rel}: ${o.statement}` in ALLOWED)) offenders.push(`${rel}:${o.line}: ${o.statement}`);
+    }
+  }
+  if (offenders.length === 0) {
+    console.log(`guard: OK — self-test passed, ${files.length} files read, no UPDATE/DELETE without WHERE.`);
+    process.exit(0);
+  }
+  console.error(`guard: ${offenders.length} statement(s) with no WHERE:`);
+  for (const o of offenders) console.error(`  ${o}`);
+  console.error("If one really means every row, add it to ALLOWED with the reason.");
+  process.exit(1);
+}
+</code></pre></section><section id="ks29" class="tpl"><p class="path">templates/guards/examples/typescript-drizzle/sql-where-guard.test.ts · <a href="#kmit">MIT</a></p><pre><code>/**
+ * 쿼리 빌더로 나가는 모든 UPDATE / DELETE에는 WHERE가 있다.
+ *
+ * 계기: 복원 함수 하나가 6주 동안 WHERE 없는 UPDATE를 실행했다. `.where(...)`가
+ * 같은 줄의 줄 끝 `//` 주석 뒤에 있었기 때문이다. 타입 검사는 통과했고, 쿼리는
+ * 올바른 SQL 이었고, 테이블의 지워졌던 행이 전부 되살아났다. 저장소 zip을 읽은
+ * 다른 모델이 찾아냈다.
+ *
+ * 이 테스트는 실제 구문 트리를 따라간다 — 주석에 속지 않는다. 호출 체인에
+ * `.where`가 없는 `db|tx.update(...)` / `.delete(...)`가 있으면 실패한다.
+ * 정말로 "모든 행"을 뜻하는 문장은 이유와 함께 ALLOWED에 넣는다.
+ *
+ * 복사하기 전에: 이미 ESLint를 쓰고 있다면 쓰는 쿼리 빌더의 린트 플러그인에
+ * 이 규칙이 있는지 먼저 본다(Drizzle에는 있다). 있으면 그것을 쓴다. 이 파일은
+ * 가드를 어떻게 짜는지 보여 주려고 둔 것이다.
+ *
+ * Drizzle식 체인(`db.update(t)…`, `tx.delete(t)…`)과 Vitest 기준. 한계를 알고 쓴다:
+ *   - RECEIVERS에 맞는 이름만 본다(`this.db`, `ctx.db`는 못 본다 — 실제 코드에
+ *     맞게 패턴을 넓힌다).
+ *   - 메서드 이름은 `update` / `delete`만(Kysely의 `updateTable` / `deleteFrom`,
+ *     Knex의 `knex('t').del()`은 검출 함수를 따로 써야 한다).
+ *   - 직접 쓴 SQL 문자열과 .js/.mjs 파일은 보지 않는다.
+ *   - 저장소 루트에서 돌린다(ROOTS는 상대 경로, ALLOWED의 키는 OS가 찍는 경로).
+ */
+import { describe, it, expect } from "vitest";
+import ts from "typescript";
+import fs from "node:fs";
+import path from "node:path";
+
+const ROOTS = ["server", "scripts"];
+const RECEIVERS = /^(db|tx|trx)$/;
+/** `파일:수신자.메서드(테이블)` → 모든 행을 건드려도 되는 이유. */
+const ALLOWED: Record&lt;string, string&gt; = {};
+
+function sourceFiles(dir: string, out: string[] = []): string[] {
+  if (!fs.existsSync(dir)) return out;
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) sourceFiles(p, out);
+    else if (/\.tsx?$/.test(e.name)) out.push(p);
+  }
+  return out;
+}
+
+export function unscopedWrites(file: string, text: string): string[] {
+  const sf = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
+  const found: string[] = [];
+  const visit = (n: ts.Node) =&gt; {
+    if (
+      ts.isCallExpression(n) &amp;&amp;
+      ts.isPropertyAccessExpression(n.expression) &amp;&amp;
+      (n.expression.name.text === "update" || n.expression.name.text === "delete") &amp;&amp;
+      RECEIVERS.test(n.expression.expression.getText(sf))
+    ) {
+      const chain: string[] = [];
+      let top: ts.Node = n;
+      while (
+        top.parent &amp;&amp;
+        ((ts.isPropertyAccessExpression(top.parent) &amp;&amp; top.parent.expression === top) ||
+          (ts.isCallExpression(top.parent) &amp;&amp; top.parent.expression === top))
+      ) {
+        if (ts.isPropertyAccessExpression(top.parent)) chain.push(top.parent.name.text);
+        top = top.parent;
+      }
+      if (!chain.includes("where")) {
+        const table = n.arguments.map((a) =&gt; a.getText(sf)).join(",");
+        found.push(`${file}:${n.expression.expression.getText(sf)}.${n.expression.name.text}(${table})`);
+      }
+    }
+    ts.forEachChild(n, visit);
+  };
+  visit(sf);
+  return found;
+}
+
+describe("쓰기에는 범위가 있다", () =&gt; {
+  it("검출 함수는 줄 끝 주석에 속지 않는다 (사고가 난 바로 그 모양)", () =&gt; {
+    const swallowed = `await db.update(sheets).set({ deletedAt: null }) // note .where(eq(sheets.projectId, id));`;
+    const scoped = `await db.update(sheets).set({ deletedAt: null }).where(eq(sheets.projectId, id));`;
+    expect(unscopedWrites("x.ts", swallowed)).toEqual(["x.ts:db.update(sheets)"]);
+    expect(unscopedWrites("x.ts", scoped)).toEqual([]);
+    expect(unscopedWrites("x.ts", `await tx.delete(locks);`)).toEqual(["x.ts:tx.delete(locks)"]);
+  });
+
+  it("WHERE 없는 UPDATE·DELETE 가 없다", () =&gt; {
+    const files = ROOTS.flatMap((r) =&gt; sourceFiles(r));
+    // 가드를 지키는 줄: ROOTS가 틀리면 아무것도 읽지 않고 통과해 버린다.
+    expect(files.length).toBeGreaterThan(0);
+    const offenders = files
+      .flatMap((f) =&gt; unscopedWrites(f, fs.readFileSync(f, "utf8")))
+      .filter((o) =&gt; !(o in ALLOWED));
+    expect(offenders).toEqual([]);
+  });
+});
+</code></pre></section><section id="ks30" class="tpl"><p class="path">templates/scripts/sync-agents.mjs · <a href="#kmit">MIT</a></p><pre><code>#!/usr/bin/env node
+/**
+ * sync-agents — regenerate AGENTS.md from CLAUDE.md.
+ *
+ * CLAUDE.md is the only hand-edited copy. AGENTS.md is this script's output:
+ * the same text with "Claude" replaced by the other agent's name, except
+ *   (a) `.claude/` paths, which are real filesystem paths, and
+ *   (b) the header line, which has to say the file is generated.
+ *
+ * 왜 있는가: Branchy Studio에서 두 파일을 손으로 맞추다가 6주 만에 60줄 넘게
+ * 어긋났다. 두 번째 에이전트는 낡은 규칙으로 일하고 있었고 아무도 몰랐다.
+ *
+ *   node scripts/sync-agents.mjs            # rewrite AGENTS.md
+ *   node scripts/sync-agents.mjs --check    # exit 1 if AGENTS.md is stale
+ *
+ * Before you adopt this: if both agents can read the same file — for example
+ * a CLAUDE.md that only imports AGENTS.md, where your tools support imports —
+ * share one file and skip this script. Generate only when the two texts really
+ * have to differ. Check your agents' current documentation.
+ *
+ * No dependencies. Node 18+.
+ */
+import { readFileSync, writeFileSync, existsSync, realpathSync } from "node:fs";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+/** The other agent's name. Change if your second agent is not Codex. */
+export const OTHER_AGENT = "Codex";
+
+/**
+ * Phrases that contain "Claude" and must NOT be renamed — product and model
+ * names, API names, anything that is a fact about the world rather than about
+ * which agent is reading. The blanket replacement is blunt: in the project this
+ * came from it turned a commit-attribution line into "Codex Fable 5.2".
+ * List every such phrase your CLAUDE.md uses.
+ */
+export const KEEP = ["Claude API", "Claude Agent SDK", "Claude Opus", "Claude Sonnet", "Claude Haiku", "Claude Fable"];
+
+/** The exact header line in CLAUDE.md (the script refuses to run without it). */
+export const HEADER_SRC = "&gt; Claude Code 용 에이전트 지침서.";
+export const HEADER_OUT =
+  `&gt; ${OTHER_AGENT} 용 에이전트 지침서. **생성물** — 원본은 \`CLAUDE.md\`. CLAUDE.md 를 고친 뒤 \`node scripts/sync-agents.mjs\` 로 다시 만든다. 이 파일은 손으로 고치지 않는다.`;
+
+const KEEP_RE = new RegExp(KEEP.map((k) =&gt; k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&amp;")).join("|") || "(?!)", "g");
+
+/** Pure: CLAUDE.md text → AGENTS.md text. Throws if the header anchor is missing. */
+export function generateAgents(claude) {
+  if (!claude.includes(HEADER_SRC)) {
+    throw new Error(`sync-agents: header line not found in CLAUDE.md — expected: ${HEADER_SRC}`);
+  }
+  const HEADER_TOKEN = "\u0000H\u0000";
+  const PATH_TOKEN = "\u0000P\u0000";
+  return claude
+    .replace(HEADER_SRC, HEADER_TOKEN)
+    .replaceAll(".claude/", PATH_TOKEN)
+    .replace(KEEP_RE, (m) =&gt; `\u0000K${KEEP.indexOf(m)}\u0000`)
+    .replaceAll("Claude Code", OTHER_AGENT)
+    .replaceAll("Claude", OTHER_AGENT)
+    .replaceAll(PATH_TOKEN, ".claude/")
+    .replace(/\u0000K(\d+)\u0000/g, (_, i) =&gt; KEEP[Number(i)])
+    .replaceAll(HEADER_TOKEN, HEADER_OUT);
+}
+
+// realpath on both sides: when invoked through a symlink the plain comparison is
+// false and the script would exit 0 having done nothing.
+const isMain =
+  !!process.argv[1] &amp;&amp;
+  existsSync(process.argv[1]) &amp;&amp;
+  realpathSync(resolve(process.argv[1])) === realpathSync(fileURLToPath(import.meta.url));
+if (isMain) {
+  const root = process.cwd();
+  const claudePath = resolve(root, "CLAUDE.md");
+  const agentsPath = resolve(root, "AGENTS.md");
+  const next = generateAgents(readFileSync(claudePath, "utf8"));
+  if (process.argv.includes("--check")) {
+    const current = existsSync(agentsPath) ? readFileSync(agentsPath, "utf8") : "";
+    if (current !== next) {
+      console.error("sync-agents: AGENTS.md is stale — run `node scripts/sync-agents.mjs`.");
+      process.exit(1);
+    }
+    console.log("sync-agents: AGENTS.md in sync.");
+  } else {
+    writeFileSync(agentsPath, next);
+    console.log("sync-agents: AGENTS.md regenerated from CLAUDE.md.");
+  }
+}
+</code></pre></section><section id="ks31" class="tpl"><p class="path">templates/tests/agents-sync.test.mjs · <a href="#kmit">MIT</a></p><pre><code>/**
+ * AGENTS.md must be the generated twin of CLAUDE.md.
+ *
+ * Run with:  node --test tests/agents-sync.test.mjs
+ * (or move the two assertions into your own test runner — the point is that
+ * the normal test command fails when CLAUDE.md was edited and AGENTS.md was not.)
+ */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, existsSync } from "node:fs";
+import { resolve } from "node:path";
+import { generateAgents, OTHER_AGENT } from "../scripts/sync-agents.mjs";
+
+const root = process.cwd();
+const claude = readFileSync(resolve(root, "CLAUDE.md"), "utf8");
+const agentsPath = resolve(root, "AGENTS.md");
+const agents = existsSync(agentsPath) ? readFileSync(agentsPath, "utf8") : null;
+
+test("AGENTS.md equals generateAgents(CLAUDE.md)", () =&gt; {
+  assert.ok(agents !== null, "AGENTS.md 가 없다 — 실행: node scripts/sync-agents.mjs");
+  const expected = generateAgents(claude);
+  if (agents !== expected) {
+    const have = agents.split("\n");
+    const want = expected.split("\n");
+    const n = Math.max(have.length, want.length);
+    let i = 0;
+    while (i &lt; n &amp;&amp; have[i] === want[i]) i++;
+    assert.fail(
+      `AGENTS.md 가 ${i + 1} 번째 줄에서 어긋난다:\n  지금: ${have[i]}\n  기대: ${want[i]}\n실행: node scripts/sync-agents.mjs`,
+    );
+  }
+});
+
+test("filesystem paths stay literal and the file says it is generated", () =&gt; {
+  const out = generateAgents(claude);
+  const count = (s) =&gt; s.split(".claude/").length - 1;
+  assert.equal(count(out), count(claude), "`.claude/` 경로는 바뀌면 안 된다");
+  assert.ok(!out.includes(`.${OTHER_AGENT.toLowerCase()}/`));
+  assert.ok(out.split("\n")[2].includes("생성물"), "머리말이 생성물임을 밝혀야 한다");
+});
+</code></pre></section><section id="ks32" class="tpl"><p class="path">templates/scripts/check-secret-shape.mjs · <a href="#kmit">MIT</a></p><pre><code>#!/usr/bin/env node
+/**
+ * check-secret-shape — tell the owner whether their secrets LOOK right,
+ * without printing any of them.
+ *
+ * Why this exists: in the project this came from, an afternoon went to four
+ * round trips over one storage credential. The agent kept concluding "the
+ * value is wrong" about a value it could not see. What ended it was a local
+ * check that printed each value's length, a short fingerprint and any shape
+ * problem — so two copies could be compared (laptop vs CI secret) and the
+ * usual mistakes (trailing newline, the wrong one of two similar keys,
+ * a truncated paste) showed up at once.
+ *
+ * Three ways to give it the values. None of them puts a secret in your shell
+ * history, in chat, or on screen.
+ *
+ *   1. Type or paste each value at a hidden prompt (nothing is echoed):
+ *        node scripts/check-secret-shape.mjs --ask
+ *
+ *   2. Point it at a file you already keep them in (KEY=VALUE lines). It reads
+ *      only the names listed in secret-shapes.json and prints none of them:
+ *        node scripts/check-secret-shape.mjs --from-file .env
+ *
+ *   3. Values already in the environment — this is how it runs in CI:
+ *        node scripts/check-secret-shape.mjs
+ *      GitHub Actions step (the secrets never appear in the log):
+ *        - run: node scripts/check-secret-shape.mjs
+ *          env:
+ *            API_KEY: ${{ secrets.API_KEY }}
+ *            API_SECRET: ${{ secrets.API_SECRET }}
+ *
+ * Do NOT run it as `API_KEY=abc… node scripts/…` — a value typed on the
+ * command line is saved in your shell history.
+ *
+ * To find out whether the copy on your laptop and the copy in CI are the same
+ * value, run it in both places and compare the sha256 column.
+ *
+ * The shapes file defaults to ./secret-shapes.json; pass another path as the
+ * first plain argument. Without --from-file it never opens a .env by itself.
+ *
+ * secret-shapes.json:
+ *   {
+ *     "API_KEY":  { "length": 32, "charset": "hex", "note": "Dashboard → API → Access Key ID" },
+ *     "API_SECRET": { "length": 64, "charset": "hex", "notLength": { "40": "that is the token, not the secret key" } },
+ *     "WEBHOOK_SECRET": { "prefix": "whsec_", "minLength": 20 },
+ *     "DATABASE_URL": { "prefix": "postgres", "url": true, "hostMustNotContain": ["prod"] }
+ *   }
+ * Every field is optional. charset: "hex" | "base64" | "alnum".
+ * For a URL only the HOST is printed (never user, password, path or query).
+ *
+ * The fingerprint is the first 8 hex chars of SHA-256 — enough to tell two
+ * copies apart, not a way to hide a short or guessable value. Do not post the
+ * output publicly.
+ *
+ * Exit 0 = every listed variable is set and matches its shape. Exit 1 otherwise.
+ * No dependencies. Node 18+.
+ */
+import { createHash } from "node:crypto";
+import { readFileSync, existsSync, realpathSync } from "node:fs";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const CHARSETS = {
+  hex: /^[0-9a-fA-F]+$/,
+  base64: /^[A-Za-z0-9+/_-]+=*$/,
+  alnum: /^[A-Za-z0-9]+$/,
+};
+
+/** Pure: (name, raw value, shape) → { ok, line }. Never returns the value. */
+export function checkShape(name, raw, shape = {}) {
+  if (raw === undefined || raw === "") return { ok: false, line: `✗ ${name}: not set` };
+  const trimmed = raw.trim();
+  const fp = createHash("sha256").update(raw).digest("hex").slice(0, 8);
+  const facts = [`length ${raw.length}`, `sha256 ${fp}`];
+  const problems = [];
+  if (trimmed !== raw) problems.push("HAS LEADING/TRAILING WHITESPACE OR NEWLINE");
+  if (/^["'].*["']$/.test(trimmed)) problems.push("is wrapped in quotes");
+  if (shape.length != null &amp;&amp; trimmed.length !== shape.length) problems.push(`expected ${shape.length} chars`);
+  if (shape.minLength != null &amp;&amp; trimmed.length &lt; shape.minLength) problems.push(`expected at least ${shape.minLength} chars`);
+  if (shape.notLength &amp;&amp; shape.notLength[String(trimmed.length)]) problems.push(shape.notLength[String(trimmed.length)]);
+  if (shape.charset) {
+    const re = CHARSETS[shape.charset];
+    if (!re) problems.push(`unknown charset "${shape.charset}" in shapes file`);
+    else if (!re.test(trimmed)) problems.push(`contains characters outside ${shape.charset}`);
+  }
+  if (shape.prefix &amp;&amp; !trimmed.startsWith(shape.prefix)) problems.push(`expected to start with "${shape.prefix}"`);
+  if (shape.url) {
+    try {
+      const host = new URL(trimmed).host;
+      facts.push(`host ${host}`);
+      for (const bad of shape.hostMustNotContain ?? []) {
+        if (host.includes(bad)) problems.push(`host contains "${bad}"`);
+      }
+    } catch {
+      problems.push("is not a valid URL");
+    }
+  }
+  const ok = problems.length === 0;
+  const note = !ok &amp;&amp; shape.note ? `  ↳ where to find it: ${shape.note}` : "";
+  return { ok, line: `${ok ? "✓" : "✗"} ${name}: ${[...facts, ...problems].join(", ")}${note ? "\n" + note : ""}` };
+}
+
+// realpath on both sides so a symlinked invocation still runs.
+const isMain =
+  !!process.argv[1] &amp;&amp;
+  existsSync(process.argv[1]) &amp;&amp;
+  realpathSync(resolve(process.argv[1])) === realpathSync(fileURLToPath(import.meta.url));
+/** Pure: text of a KEY=VALUE file → { KEY: value }. `export `, quotes and # comments are handled; nothing is printed. */
+export function parseEnvFile(text) {
+  const out = {};
+  for (const line of text.split(/\r?\n/)) {
+    const m = line.match(/^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=(.*)$/);
+    if (!m) continue;
+    let v = m[2].trim();
+    const q = v[0];
+    if ((q === '"' || q === "'") &amp;&amp; v.endsWith(q) &amp;&amp; v.length &gt;= 2) v = v.slice(1, -1);
+    out[m[1]] = v;
+  }
+  return out;
+}
+
+/** Ask for each value without echoing it. With piped input (no terminal) it reads one line per name. */
+async function askHidden(names) {
+  const values = {};
+  if (!process.stdin.isTTY) {
+    const lines = readFileSync(0, "utf8").split(/\r?\n/);
+    names.forEach((n, i) =&gt; { if (lines[i] !== undefined &amp;&amp; lines[i] !== "") values[n] = lines[i]; });
+    return values;
+  }
+  process.stdin.setRawMode(true);
+  process.stdin.resume();
+  process.stdin.setEncoding("utf8");
+  try {
+    for (const name of names) {
+      process.stdout.write(`${name} (hidden, Enter to skip): `);
+      values[name] = await new Promise((done) =&gt; {
+        let buf = "";
+        const onData = (chunk) =&gt; {
+          for (const ch of chunk) {
+            if (ch === "\r" || ch === "\n") { process.stdin.off("data", onData); process.stdout.write("\n"); return done(buf); }
+            if (ch === "\u0003") { process.stdin.setRawMode(false); process.exit(130); }
+            if (ch === "\u007f" || ch === "\b") buf = buf.slice(0, -1);
+            else buf += ch;
+          }
+        };
+        process.stdin.on("data", onData);
+      });
+      if (values[name] === "") delete values[name];
+    }
+  } finally {
+    process.stdin.setRawMode(false);
+    process.stdin.pause();
+  }
+  return values;
+}
+
+if (isMain) {
+  const args = process.argv.slice(2);
+  const ask = args.includes("--ask");
+  const envIdx = args.indexOf("--from-file");
+  const envFile = envIdx &gt;= 0 ? args[envIdx + 1] : null;
+  const plain = args.filter((a, i) =&gt; !a.startsWith("--") &amp;&amp; i !== envIdx + 1 || (envIdx &lt; 0 &amp;&amp; !a.startsWith("--")));
+  const file = resolve(process.cwd(), plain[0] ?? "secret-shapes.json");
+  if (!existsSync(file)) {
+    console.error(`check-secret-shape: ${file} not found — create it (format in this script's header).`);
+    process.exit(1);
+  }
+  const shapes = JSON.parse(readFileSync(file, "utf8"));
+  const names = Object.keys(shapes);
+  let source = process.env;
+  let from = "the environment";
+  if (envFile) {
+    const p = resolve(process.cwd(), envFile);
+    if (!existsSync(p)) {
+      console.error(`check-secret-shape: --from-file ${p} not found.`);
+      process.exit(1);
+    }
+    source = parseEnvFile(readFileSync(p, "utf8"));
+    from = envFile;
+  } else if (ask) {
+    source = await askHidden(names);
+    from = "the hidden prompt";
+  }
+  console.log(`Secret shape check — values from ${from}. Values are never printed; compare the sha256 column between machines.`);
+  let allOk = true;
+  for (const name of names) {
+    const r = checkShape(name, source[name], shapes[name]);
+    console.log(r.line);
+    if (!r.ok) allOk = false;
+  }
+  process.exit(allOk ? 0 : 1);
+}
+</code></pre></section><section id="ks33" class="tpl"><p class="path">templates/secret-shapes.example.json · <a href="#kmit">MIT</a></p><pre><code>{
+  "API_KEY": { "length": 32, "charset": "hex", "note": "Dashboard → API → Access Key ID" },
+  "API_SECRET": { "length": 64, "charset": "hex", "notLength": { "40": "that is the token value, not the secret key shown next to it" } },
+  "WEBHOOK_SECRET": { "prefix": "whsec_", "minLength": 20 },
+  "DATABASE_URL": { "prefix": "postgres", "url": true, "hostMustNotContain": ["prod"] }
+}
+</code></pre></section><section id="ks34" class="tpl"><p class="path">templates/scripts/check-i18n-parity.mjs · <a href="#kmit">MIT</a></p><pre><code>#!/usr/bin/env node
+/**
+ * check-i18n-parity — every locale has exactly the keys the reference locale has.
+ *
+ * For projects that keep one JSON file per locale:
+ *   locales/en.json, locales/ko.json, …        (nested or flat keys, both fine)
+ *
+ *   node scripts/check-i18n-parity.mjs                    # ./locales, reference en
+ *   node scripts/check-i18n-parity.mjs src/locales ko     # another folder / reference
+ *
+ * Exit 0 when every file has the same key set as the reference; exit 1 with a
+ * per-locale list of missing and extra keys otherwise. Also fails on a value
+ * that is an empty string — an empty translation renders as nothing.
+ *
+ * Why this exists: "add the key to the other languages later" does not happen.
+ * In the project this came from, keys left in English in three locales lived
+ * for months before a parity check made the build fail on them.
+ *
+ * It runs on Node but only reads the locale files, so the project can be in
+ * any language. If your strings are not JSON (YAML, .po, .strings, a code
+ * module), keep the comparison (flattenKeys + the diff) and replace
+ * loadLocale(), or export them to JSON first.
+ * No dependencies. Node 18+.
+ */
+import { readFileSync, readdirSync, existsSync, realpathSync } from "node:fs";
+import { resolve, join, basename } from "node:path";
+import { fileURLToPath } from "node:url";
+
+export function flattenKeys(obj, prefix = "", out = new Map()) {
+  for (const [k, v] of Object.entries(obj ?? {})) {
+    const path = prefix ? `${prefix}.${k}` : k;
+    if (v !== null &amp;&amp; typeof v === "object" &amp;&amp; !Array.isArray(v)) flattenKeys(v, path, out);
+    else out.set(path, v);
+  }
+  return out;
+}
+
+/** Pure: { locale: object } + reference name → { locale: { missing, extra, empty } } for locales with problems. */
+export function parityReport(locales, reference) {
+  const ref = flattenKeys(locales[reference]);
+  const report = {};
+  for (const [name, data] of Object.entries(locales)) {
+    const keys = flattenKeys(data);
+    const missing = [...ref.keys()].filter((k) =&gt; !keys.has(k));
+    const extra = name === reference ? [] : [...keys.keys()].filter((k) =&gt; !ref.has(k));
+    const empty = [...keys].filter(([, v]) =&gt; v === "").map(([k]) =&gt; k);
+    if (missing.length || extra.length || empty.length) report[name] = { missing, extra, empty };
+  }
+  return report;
+}
+
+function loadLocale(file) {
+  return JSON.parse(readFileSync(file, "utf8"));
+}
+
+// realpath on both sides so a symlinked invocation still runs.
+const isMain =
+  !!process.argv[1] &amp;&amp;
+  existsSync(process.argv[1]) &amp;&amp;
+  realpathSync(resolve(process.argv[1])) === realpathSync(fileURLToPath(import.meta.url));
+if (isMain) {
+  const dir = resolve(process.cwd(), process.argv[2] ?? "locales");
+  const reference = process.argv[3] ?? "en";
+  if (!existsSync(dir)) {
+    console.error(`check-i18n-parity: folder not found: ${dir}`);
+    process.exit(1);
+  }
+  const locales = {};
+  for (const f of readdirSync(dir).filter((f) =&gt; f.endsWith(".json")).sort()) {
+    locales[basename(f, ".json")] = loadLocale(join(dir, f));
+  }
+  if (!locales[reference]) {
+    console.error(`check-i18n-parity: reference locale "${reference}" not found in ${dir}`);
+    process.exit(1);
+  }
+  const report = parityReport(locales, reference);
+  const refCount = flattenKeys(locales[reference]).size;
+  if (Object.keys(report).length === 0) {
+    console.log(`check-i18n-parity: OK — ${Object.keys(locales).length} locales × ${refCount} keys.`);
+    process.exit(0);
+  }
+  for (const [name, r] of Object.entries(report)) {
+    console.error(`\n[${name}]`);
+    if (r.missing.length) console.error(`  missing (${r.missing.length}): ${r.missing.join(", ")}`);
+    if (r.extra.length) console.error(`  not in ${reference} (${r.extra.length}): ${r.extra.join(", ")}`);
+    if (r.empty.length) console.error(`  empty value (${r.empty.length}): ${r.empty.join(", ")}`);
+  }
+  console.error(`\ncheck-i18n-parity: FAILED — reference "${reference}" has ${refCount} keys.`);
+  process.exit(1);
+}
+</code></pre></section><section id="ks35" class="tpl"><p class="path">templates/scripts/check-i18n-usage.mjs · <a href="#kmit">MIT</a></p><pre><code>#!/usr/bin/env node
+/**
+ * check-i18n-usage — every key the code passes to t() exists in the reference locale.
+ *
+ *   node scripts/check-i18n-usage.mjs                         # ./src, ./locales/en.json
+ *   node scripts/check-i18n-usage.mjs client/src locales/en.json
+ *
+ * It runs on Node but reads your source as text, so the project can be in any
+ * language. Tell it what your translation call looks like and which files to read:
+ *   --fn=t,translate      names of the translation function (default: t)
+ *   --ext=py,html         file extensions to read (default: js, ts, jsx, tsx, vue, svelte …)
+ *   Python + gettext:     node scripts/check-i18n-usage.mjs app locales/en.json --fn=_,gettext --ext=py,html
+ *   Ruby on Rails:        node scripts/check-i18n-usage.mjs app locales/en.json --fn=t --ext=rb,erb
+ * The reference locale has to be JSON with nested or flat keys. If yours is
+ * YAML, .po or something else, export it to JSON first or replace the one
+ * line that loads it.
+ *
+ * Why this exists: a parity check compares the locales with each other. A call
+ * like  t('menu.newFolder', 'New Folder')  whose key was never registered
+ * passes parity and shows its English default in EVERY language. In the
+ * project this came from, 178 such calls had accumulated before a check like
+ * this one was added to the standard gate.
+ *
+ * What it sees: t('key') / t("key") / i18n.t('key') / t(`key`) with a plain
+ * string, found by pattern — no parser, so it runs on source files in any
+ * language without dependencies. For a template key such as t(`error.${code}`) it
+ * checks the fixed head: at least one reference key must start with "error.".
+ *
+ * What it does NOT see (know this before you trust a green result):
+ *   - keys built from variables or concatenation: t(prefix + name), t(KEYS.save)
+ *   - a translation function under another name — pass it with --fn
+ *   - calls written without parentheses (Ruby's  t 'key'), or split so that
+ *     the opening quote is not right after "t("
+ * It also does not find user-visible text that never goes through t() at all;
+ * that needs a parser for your UI templates and is not included here.
+ *
+ * A key counts as present when the reference has it, or one of its plural
+ * forms (key_one, key_other, …). Exit 0 / 1. No dependencies. Node 18+.
+ */
+import { readFileSync, readdirSync, statSync, existsSync, realpathSync } from "node:fs";
+import { resolve, join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+import { flattenKeys } from "./check-i18n-parity.mjs";
+
+const DEFAULT_NAMES = ["t"];
+const DEFAULT_EXTENSIONS = ["js", "mjs", "cjs", "ts", "mts", "jsx", "tsx", "vue", "svelte"];
+const SKIP_DIRS = new Set(["node_modules", "dist", "build", ".git"]);
+const PLURALS = ["_zero", "_one", "_two", "_few", "_many", "_other"];
+const KEY_SHAPE = /^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)*$/;
+
+/** Pure: source text → [{ key, dynamicHead }] for every t() call with a literal first argument. */
+export function usedKeys(text, fnNames = DEFAULT_NAMES) {
+  const names = fnNames.map((n) =&gt; n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&amp;")).join("|");
+  const re = new RegExp(`(?&lt;![A-Za-z0-9_$])(?:[A-Za-z0-9_$]+\\.)?(?:${names})\\(\\s*(['"\`])((?:\\\\.|(?!\\1).)*)\\1`, "g");
+  const out = [];
+  for (const m of text.matchAll(re)) {
+    const [, quote, body] = m;
+    if (quote === "`" &amp;&amp; body.includes("${")) {
+      const head = body.slice(0, body.indexOf("${"));
+      if (head &amp;&amp; /^[A-Za-z0-9_.-]+$/.test(head)) out.push({ key: body, dynamicHead: head });
+    } else if (KEY_SHAPE.test(body)) {
+      out.push({ key: body, dynamicHead: null });
+    }
+  }
+  return out;
+}
+
+/** Pure: is this use covered by the reference key set? */
+export function isPresent(use, refKeys) {
+  if (use.dynamicHead) return [...refKeys].some((k) =&gt; k.startsWith(use.dynamicHead));
+  return refKeys.has(use.key) || PLURALS.some((s) =&gt; refKeys.has(use.key + s));
+}
+
+function walk(dir, extensions, out = []) {
+  for (const name of readdirSync(dir)) {
+    if (SKIP_DIRS.has(name)) continue;
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) walk(p, extensions, out);
+    else if (extensions.has(name.slice(name.lastIndexOf(".") + 1))) out.push(p);
+  }
+  return out;
+}
+
+/** "--fn=a,b" → ["a", "b"]; missing flag → fallback. */
+function listFlag(args, flag, fallback) {
+  const hit = args.find((a) =&gt; a.startsWith(`--${flag}=`));
+  if (!hit) return fallback;
+  return hit.slice(flag.length + 3).split(",").map((s) =&gt; s.trim().replace(/^\./, "")).filter(Boolean);
+}
+
+// realpath on both sides so a symlinked invocation still runs.
+const isMain =
+  !!process.argv[1] &amp;&amp;
+  existsSync(process.argv[1]) &amp;&amp;
+  realpathSync(resolve(process.argv[1])) === realpathSync(fileURLToPath(import.meta.url));
+if (isMain) {
+  const args = process.argv.slice(2);
+  const plain = args.filter((a) =&gt; !a.startsWith("--"));
+  const fnNames = listFlag(args, "fn", DEFAULT_NAMES);
+  const extensions = new Set(listFlag(args, "ext", DEFAULT_EXTENSIONS));
+  const src = resolve(process.cwd(), plain[0] ?? "src");
+  const refFile = resolve(process.cwd(), plain[1] ?? "locales/en.json");
+  for (const p of [src, refFile]) {
+    if (!existsSync(p)) {
+      console.error(`check-i18n-usage: not found: ${p}`);
+      process.exit(1);
+    }
+  }
+  const refKeys = new Set(flattenKeys(JSON.parse(readFileSync(refFile, "utf8"))).keys());
+  const files = walk(src, extensions);
+  const missing = [];
+  let uses = 0;
+  for (const f of files) {
+    for (const use of usedKeys(readFileSync(f, "utf8"), fnNames)) {
+      uses++;
+      if (!isPresent(use, refKeys)) missing.push(`${relative(process.cwd(), f)}: ${use.key}`);
+    }
+  }
+  if (files.length === 0) {
+    console.error(`check-i18n-usage: no .${[...extensions].join(" / .")} files under ${src} — wrong folder, or pass --ext=…`);
+    process.exit(1);
+  }
+  if (missing.length === 0) {
+    console.log(`check-i18n-usage: OK — ${uses} ${fnNames.join("/")}() calls in ${files.length} files, all present in the reference locale.`);
+    process.exit(0);
+  }
+  console.error(`check-i18n-usage: ${missing.length} key(s) used in code but not in the reference locale:`);
+  for (const m of missing) console.error(`  ${m}`);
+  process.exit(1);
+}
+</code></pre></section><section id="ks36" class="tpl"><p class="path">templates/scripts/playbook.mjs · <a href="#kmit">MIT</a></p><pre><code>import {execFileSync} from 'node:child_process';
+import {appendFileSync,existsSync,mkdirSync,readFileSync,renameSync,rmdirSync,unlinkSync,writeFileSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {render} from './playbook-report.mjs';
+
+const git=(...args)=&gt;execFileSync('git',args,{encoding:'utf8'}).trim();
+process.chdir(git('rev-parse','--show-toplevel'));
+const [action,task,agent,key,detail='-']=process.argv.slice(2);
+const dir='PlaybookMetrics', log=join(dir,'events.jsonl');
+const id=/^[a-z0-9][a-z0-9._-]{0,95}$/;
+function hook() {
+  if(resolve(git('rev-parse','--git-path','hooks'))!==resolve(git('rev-parse','--git-common-dir'),'hooks'))
+    throw Error('Custom hooksPath in use');
+  const file=resolve(git('rev-parse','--git-path','hooks/post-commit'));
+  const marker='# playbook-metrics-v1';
+  const content=['#!/bin/sh',marker,
+    'nodebin='+JSON.stringify(process.execPath),
+    '[ -x "$nodebin" ] || nodebin=node',
+    '"$nodebin" scripts/playbook.mjs hook || echo "Playbook metrics failed. Retry node scripts/playbook.mjs hook" &gt;&amp;2',
+    'exit 0',''].join('\n');
+  if(existsSync(file)) {
+    if(readFileSync(file,'utf8')!==content) throw Error('Existing post-commit preserved');
+    if(action==='uninstall') unlinkSync(file);
+  } else if(action==='install') {
+    mkdirSync(resolve(file,'..'),{recursive:true});
+    writeFileSync(file,content,{flag:'wx',mode:0o755});
+  }
+}
+if(action==='install'||action==='uninstall') hook();
+mkdirSync(dir,{recursive:true,mode:0o700});
+const lock=join(dir,'.lock');
+for(let i=0;;i++) {
+  try {mkdirSync(lock); break;}
+  catch(e) {
+    if(e.code!=='EEXIST'||i&gt;=200) throw e;
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,25);
+  }
+}
+try {
+  const events=existsSync(log)?readFileSync(log,'utf8').trim().split('\n').filter(Boolean).map(x=&gt;JSON.parse(x)):[];
+  let e;
+  if(action==='hook') {
+    const hash=git('rev-parse','HEAD');
+    const trailer=git('show','-s','--format=%(trailers:key=Playbook-Task,valueonly)',hash);
+    e={task:id.test(trailer)?trailer:'-',agent:'git',action:'commit',key:hash,detail:'-'};
+  } else if(!['install','uninstall','report'].includes(action)) {
+    if(![task,key].every(v=&gt;v &amp;&amp; id.test(v)) || !['claude','codex'].includes(agent) ||
+      (detail!=='-'&amp;&amp;!id.test(detail)) || action==='commit' || process.argv.length&gt;7)
+      throw Error('Usage: node scripts/playbook.mjs ACTION TASK codex|claude KEY [DETAIL]');
+    if(['reported','repeat','reproduced','fixed'].includes(action)&amp;&amp;detail==='-') throw Error('Evidence ID required');
+    if(action==='start'&amp;&amp;!['s','m','l'].includes(detail)) throw Error('Size s/m/l required');
+    e={task,agent,action,key,detail};
+  }
+  if(e) {
+    const prior=events.find(x=&gt;x.task===e.task &amp;&amp; (e.action==='start'?x.action==='start':
+      x.action===e.action &amp;&amp; x.key===e.key &amp;&amp; x.detail===e.detail));
+    if(prior) {
+      if(prior.key!==e.key||prior.detail!==e.detail||prior.agent!==e.agent) throw Error('Conflicting event');
+      e=null;
+    } else {
+      e.at=new Date().toISOString();
+      events.push(e);
+    }
+  }
+  const result=render(events);
+  if(e) appendFileSync(log,JSON.stringify(e)+'\n',{mode:0o600});
+  for(const [name,data] of [['monthly.md',result.markdown],['tasks.csv',result.csv]]) {
+    const file=join(dir,name);
+    writeFileSync(file+'.tmp',data);
+    renameSync(file+'.tmp',file);
+  }
+  if(action!=='hook') console.log(events.length+' events · '+dir+'/monthly.md');
+} finally { rmdirSync(lock); }
+</code></pre></section><section id="ks37" class="tpl"><p class="path">templates/scripts/playbook-report.mjs · <a href="#kmit">MIT</a></p><pre><code>// Rows are start-month cohorts. Later evidence updates the original cohort.
+const month = iso =&gt; new Date(Date.parse(iso) + 9 * 3600000).toISOString().slice(0,7);
+const unknown = '미확인';
+const total = xs =&gt; xs.reduce((a,b) =&gt; a+b, 0);
+function median(xs) {
+  if (!xs.length) return unknown;
+  xs.sort((a,b) =&gt; a-b);
+  return +((xs[(xs.length-1)&gt;&gt;1]+xs[xs.length&gt;&gt;1])/2).toFixed(2);
+}
+export function summarize(events) {
+  const tasks = new Map(), defects = new Map(), unlinked = [];
+  for (const {task,at,agent,action,key,detail} of events) {
+    if (action === 'start') {
+      if(tasks.has(task)) throw Error('Duplicate task '+task);
+      tasks.set(task,{task,month:month(at),kind:key,size:detail,agent,commits:[],
+        minutes:[],pending:null,fixes:new Set(),recurrences:0,reported:new Set(),criteria:new Set(),
+        repeats:0,rounds:0,review:unknown,gate:unknown});
+      continue;
+    }
+    const t = tasks.get(task);
+    if (!t &amp;&amp; action==='commit') { unlinked.push(key); continue; }
+    if (!t) throw Error('Unknown task '+task);
+    const requireState = ok =&gt; { if (!ok) throw Error('Invalid transition '+task+' '+action+' '+key); };
+    switch(action) {
+      case 'commit': t.commits.push(key); break;
+      case 'handoff':
+        requireState(!t.pending &amp;&amp; agent!==t.agent);
+        t.pending={at,key}; t.agent=agent; break;
+      case 'ready': {
+        requireState(t.pending?.key===key &amp;&amp; t.agent===agent);
+        const delta=Date.parse(at)-Date.parse(t.pending.at);
+        requireState(delta&gt;=0);
+        t.minutes.push(+(delta/60000).toFixed(2)); t.pending=null; break;
+      }
+      case 'fixed':
+        requireState(!defects.has(key));
+        defects.set(key,t); t.fixes.add(key); break;
+      case 'reproduced':
+        // Attribute recurrence to the last verified fix, even across tasks.
+        if (defects.has(key)) { defects.get(key).recurrences++; defects.delete(key); }
+        break;
+      case 'reported': t.reported.add(key); t.criteria.add(key); break;
+      case 'repeat':
+        requireState(t.reported.has(key)); t.reported.delete(key); t.repeats++; break;
+      case 'submit':
+        requireState(t.review!== '통과');
+        t.rounds++; t.review='대기'; break;
+      case 'accept': requireState(t.review==='대기'); t.review='통과'; break;
+      case 'pass': case 'fail': t.gate=action; break;
+      case 'feedback': case 'change': break;
+      default: throw Error('Invalid action '+action);
+    }
+  }
+  return {rows:[...tasks.values()],unlinked};
+}
+
+export function render(events) {
+  const {rows,unlinked}=summarize(events);
+  const csv=[['시작월_KST','작업','유형','규모','최종담당','인수_분','인수미완료','해결결함수','재발','수정보고기준수','재지적','기술검사','오너검수','재제출','커밋']];
+  const cohorts=new Map();
+  for (const t of rows) {
+    if (!cohorts.has(t.month)) cohorts.set(t.month,[]);
+    cohorts.get(t.month).push(t);
+    t.targets = t.criteria.size;
+    csv.push([t.month,t.task,t.kind,t.size,t.agent,t.minutes.join('|')||unknown,+!!t.pending,
+      t.fixes.size,t.fixes.size?t.recurrences:unknown,t.targets,t.targets?t.repeats:unknown,
+      t.gate,t.review,t.rounds?t.rounds-1:unknown,t.commits.join('|')||unknown]);
+  }
+  const md=['# 7장 · 플레이북 관찰 기록','',
+    '작업 시작월 기준(KST). 후속 검수와 재발은 원래 작업에 반영됩니다. 미확인은 평균과 분포에서 제외합니다.',
+    '재발·재지적은 관찰한 사건 수 / 대상 수입니다. 기록이 없는 사건과 인과 효과는 추정하지 않습니다.','',
+    '미연결 커밋 '+unlinked.length+'건 '+unlinked.join(' ')];
+  for (const [m,ts] of cohorts) {
+    const times=ts.flatMap(t=&gt;t.minutes);
+    const approved=ts.filter(t=&gt;t.review==='통과');
+    const dist=new Map();
+    for(const t of approved) dist.set(t.rounds-1,(dist.get(t.rounds-1)||0)+1);
+    const count=f=&gt;ts.filter(f).length;
+    const sum=f=&gt;total(ts.map(f));
+    md.push('','## '+m+' · '+ts.length+'건','',
+      '- 인수인계 중앙값 '+median(times)+' (분) · 완료 '+times.length+'건 · 미완료 '+count(t=&gt;t.pending)+'건',
+      '- 재발 '+sum(t=&gt;t.recurrences)+' / 해결한 결함 '+sum(t=&gt;t.fixes.size)+' · 대상 기록 없는 작업 '+count(t=&gt;!t.fixes.size),
+      '- 재지적 '+sum(t=&gt;t.repeats)+' / 수정 보고 기준 '+sum(t=&gt;t.targets)+' · 대상 기록 없는 작업 '+count(t=&gt;!t.targets),
+      '- 오너 통과 '+approved.length+' · 대기 '+count(t=&gt;t.review==='대기')+' · 미확인 '+count(t=&gt;!t.rounds),
+      '- 통과까지 재제출 분포 '+([...dist].map(([n,c])=&gt;n+'회 '+c+'건').join(', ')||unknown),
+      '- 기술 검사 미확인 '+count(t=&gt;t.gate===unknown)+' · 커밋 미연결 작업 '+count(t=&gt;!t.commits.length),'',
+      '| 작업 | 유형 · 규모 | 기술 검사 | 오너 검수 | 근거 커밋 |','|---|---|---|---|---|',
+      ...ts.map(t=&gt;'| '+[t.task,t.kind+' · '+t.size,t.gate,t.review,t.commits.map(h=&gt;h.slice(0,9)).join(', ')||unknown].join(' | ')+' |'));
+  }
+  return {markdown:md.join('\n')+'\n',csv:'\uFEFF'+csv.map(row=&gt;row.join(',')).join('\r\n')+'\r\n'};
+}
+</code></pre></section><section id="ks38" class="tpl"><p class="path">templates/tests/playbook.test.mjs · <a href="#kmit">MIT</a></p><pre><code>import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,readFileSync,existsSync,writeFileSync,cpSync} from 'node:fs';
+import {execFileSync,execFile} from 'node:child_process';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {promisify} from 'node:util';
+import {render,summarize} from '../scripts/playbook-report.mjs';
+
+const event=(action,key='one',agent='codex',min=0,task='a')=&gt;({
+  task,action,key,agent,at:new Date(Date.UTC(2026,0,31,14,58+min)).toISOString(),detail:'s'
+});
+const first=event('start','fix');
+test('handoff across KST month boundary and missing end',()=&gt;{
+  const es=[first,event('handoff','h','claude')];
+  assert.match(render(es).markdown,/미완료 1건/);
+  es.push(event('ready','h','claude',3));
+  assert.match(render(es).markdown,/중앙값 3 /);
+  assert.match(render(es).markdown,/2026-01/);
+});
+test('only a verified fix can recur, once per fix across tasks',()=&gt;{
+  const es=[first,event('reproduced'),event('reproduced'),event('fixed')];
+  assert.equal(summarize(es).rows[0].recurrences,0);
+  es.push(event('start','fix','codex',1,'b'),event('reproduced','one','codex',2,'b'),event('reproduced'));
+  assert.equal(summarize(es).rows[0].recurrences,1);
+});
+test('changed requirements and initial feedback are separate from repeats',()=&gt;{
+  const es=[first,event('feedback'),event('reported'),event('change')];
+  assert.equal(summarize(es).rows[0].repeats,0);
+  assert.equal(summarize([...es,event('repeat')]).rows[0].repeats,1);
+  assert.throws(()=&gt;summarize([first,event('repeat')]));
+});
+test('only explicit acceptance counts, separate from technical pass',()=&gt;{
+  for(const n of [0,2]) {
+    const es=[first,event('pass')];
+    for(let i=0;i&lt;=n;i++) es.push(event('submit','r'+i));
+    assert.match(render(es).markdown,/대기 1/);
+    es.push(event('accept'));
+    assert.match(render(es).markdown,new RegExp(n+'회 1건'));
+  }
+});
+test('local hook, concurrent tasks, retry, feedback without commits, restore and protect existing hook',async()=&gt;{
+  const cwd=mkdtempSync(join(tmpdir(),'playbook-'));
+  const opts={cwd,encoding:'utf8',stdio:'pipe'};
+  const git=(...args)=&gt;execFileSync('git',args,opts);
+  const run=(...args)=&gt;execFileSync(process.execPath,['scripts/playbook.mjs',...args],opts);
+  const read=f=&gt;readFileSync(join(cwd,f),'utf8');
+  git('init','-q');
+  for(const n of ['playbook','playbook-report']) cpSync('scripts/'+n+'.mjs',join(cwd,'scripts',n+'.mjs'));
+  run('install'); run('install');
+  await Promise.all(['a','b'].map(k=&gt;promisify(execFile)(process.execPath,['scripts/playbook.mjs','start',k,'codex','fix','s'],{cwd})));
+  git('-c','user.name=Test','-c','user.email=test@example.invalid','-c','commit.gpgsign=false','commit','--allow-empty','-m','test','-m','Playbook-Task: a');
+  const log='PlaybookMetrics/events.jsonl';
+  assert.equal(read(log).trim().split('\n').length,3);
+  run('hook');
+  assert.match(read('PlaybookMetrics/tasks.csv'),new RegExp('a,fix,.*'+git('rev-parse','HEAD').trim()));
+  run('reported','a','codex','sound','r1');
+  for(let i=0;i&lt;2;i++) run('repeat','a','codex','sound','f2');
+  assert.match(read('PlaybookMetrics/monthly.md'),/재지적 1 /);
+  assert.equal(read(log).trim().split('\n').length,5);
+  run('uninstall');
+  const hook='.git/hooks/post-commit';
+  assert.ok(!existsSync(join(cwd,hook)));
+  writeFileSync(join(cwd,hook),'existing');
+  assert.throws(()=&gt;run('install'));
+  assert.equal(read(hook),'existing');
+});
+</code></pre></section></main><script>
+const nav=document.querySelector('nav'),button=document.querySelector('header button'),other=document.querySelector('#switch'),base=other.href;
+function toggle(on){nav.classList.toggle('open',on);button.setAttribute('aria-expanded',on)}
+button.onclick=()=>toggle(!nav.classList.contains('open'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggle(false);button.focus()}});
+nav.onclick=()=>toggle(false);
+function sync(){const id=location.hash.slice(1);other.href=base+(id?'#'+(document.documentElement.lang==='ko'?'e':'k')+id.slice(1):'');for(const a of nav.querySelectorAll('a'))a.classList.toggle('selected',a.hash===location.hash)}
+addEventListener('hashchange',sync);sync();
+</script></body></html>
