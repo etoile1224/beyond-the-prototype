@@ -3327,4 +3327,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){toggle(false);butto
 nav.onclick=()=>toggle(false);
 function sync(){const id=location.hash.slice(1);other.href=base+(id?'#'+(document.documentElement.lang==='ko'?'e':'k')+id.slice(1):'');for(const a of nav.querySelectorAll('a'))a.classList.toggle('selected',a.hash===location.hash)}
 addEventListener('hashchange',sync);sync();
-</script></body></html>
+</script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6324234bb1b5497c9d6b55289d3d8be2"}'></script>
+</body></html>

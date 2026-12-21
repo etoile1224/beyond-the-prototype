@@ -31,4 +31,6 @@ Do not edit files, install tools or deploy anything. Wait for my review of the p
 <script>init();document.querySelectorAll('.tools button').forEach(b=>b.onclick=()=>{history.pushState(null,'','?lang='+b.value+location.hash);setLang(b.value)})</script><script>
 const copy=document.querySelector('#copy'),original=copy.innerHTML;let timer;
 copy.onclick=async()=>{const el=document.querySelector('.prompt[lang="'+document.documentElement.lang+'"]'),ko=document.documentElement.lang==='ko';try{await navigator.clipboard.writeText(el.innerText);copy.textContent=ko?'복사 완료 ✓':'Copied ✓'}catch{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);copy.textContent=ko?'선택한 글을 복사하세요':'Copy the selection'}clearTimeout(timer);timer=setTimeout(()=>copy.innerHTML=original,2400)};
-</script></body></html>
+</script>
+<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6324234bb1b5497c9d6b55289d3d8be2"}'></script>
+</body></html>
